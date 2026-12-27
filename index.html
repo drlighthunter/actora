@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IR Justify (India) - Insurance Justification Letter Generator</title>
+<style>
+:root{--bg:#0b1220;--card:#121b2e;--muted:#8ea0bf;--text:#e8eefc;--accent:#4fd1c5;--accent2:#7aa2ff;--warn:#f6ad55;--danger:#fc8181;--ok:#68d391;--line:#22314f}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,#0b1220,#0f1730);color:var(--text)}
+header{padding:18px 20px;border-bottom:1px solid var(--line);background:#0b1220cc;backdrop-filter:blur(6px);position:sticky;top:0;z-index:5}
+h1{margin:0;font-size:20px} .sub{color:var(--muted);font-size:13px;margin-top:4px}
+.wrap{max-width:1400px;margin:0 auto;padding:16px;display:grid;grid-template-columns:420px 1fr;gap:16px}
+@media(max-width:1000px){.wrap{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h2{margin:0 0 10px 0;font-size:15px;color:#d7e6ff}
+label{display:block;font-size:12px;color:var(--muted);margin:8px 0 4px}
+input,select,textarea{width:100%;background:#0c1426;color:var(--text);border:1px solid #2a3a5d;border-radius:8px;padding:9px;font-size:13px}
+textarea{min-height:72px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{background:#1a2a4a;color:var(--text);border:1px solid #35507f;padding:9px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+button.primary{background:#1f6f78;border-color:#2a9aa5} button:hover{filter:brightness(1.1)}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;background:#1a2742;color:#bcd0f5;border:1px solid #2e4066;margin:2px}
+.pill.ok{color:#b7f5ce;border-color:#2f7a54;background:#163126}.pill.warn{color:#ffd9a8;border-color:#8a5a22;background:#2f2416}
+.kv{font-size:12px;color:var(--muted);line-height:1.5}
+.kv b{color:#dbe8ff}
+#letter{white-space:pre-wrap;background:#0a1120;border:1px solid #2a3a5d;border-radius:8px;padding:14px;min-height:420px;font-size:13px;line-height:1.55;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.small{font-size:11px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.list{margin:6px 0 0 18px;padding:0;color:#d2def5;font-size:12px;line-height:1.6}
+.list li{margin:3px 0}
+a{color:#8ecbff}
+.banner{background:#18233b;border:1px solid #32486f;border-radius:8px;padding:10px;font-size:12px;color:#cfe0ff;margin-bottom:10px}
+.warnbox{background:#2a2114;border:1px solid #7a5a2a}
+.footer{padding:10px 16px;color:#8ea0bf;font-size:11px;text-align:center}
+.search{margin-bottom:8px}
+.tag{cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <h1>IR Justify (India) — Insurance / TPA Justification Letter Generator</h1>
+  <div class="sub">Offline, self-contained, no LLM, no PHI upload. Built for Indian Interventional Radiologists facing insurance pushback. Verify all clinical/coding details before submission.</div>
+</header>
+<div class="wrap">
+  <div class="card">
+    <h2>1) Case & Procedure</h2>
+    <label>Search procedure</label>
+    <input id="search" class="search" placeholder="Type: PAE, TARE, varicose, TACE, uterine, ablation..." oninput="renderProcList()">
+    <label>Procedure (evidence-backed)</label>
+    <select id="procedure" onchange="onProcChange()"></select>
+    <div id="procMeta" style="margin-top:8px"></div>
+
+    <h2 style="margin-top:14px">2) Patient / Claim details (kept local)</h2>
+    <div class="row">
+      <div><label>Letter type</label>
+        <select id="letterType"><option>Pre-authorization / Cashless request</option><option>Appeal against denial</option><option>Reconsideration / Second review</option><option>Medical necessity certificate</option></select></div>
+      <div><label>Date</label><input id="date" type="date"></div>
+    </div>
+    <div class="row">
+      <div><label>Patient name (or initials)</label><input id="patientName" placeholder="e.g., Mr. XYZ / initials"></div>
+      <div><label>Age / Sex</label><input id="ageSex" placeholder="e.g., 62/M"></div>
+    </div>
+    <div class="row">
+      <div><label>UHID / Policy / Claim No.</label><input id="policy" placeholder="Policy / TPA / Claim ID"></div>
+      <div><label>Insurer / TPA name</label><input id="insurer" placeholder="e.g., ABC TPA / Insurer"></div>
+    </div>
+    <label>Diagnosis (clinical)</label>
+    <input id="diagnosis" placeholder="e.g., Symptomatic BPH with LUTS refractory to medical therapy">
+    <div class="row">
+      <div><label>Relevant ICD-10 (optional)</label><input id="icd" placeholder="e.g., N40.1"></div>
+      <div><label>Procedure code (local/ICD-PCS/CPT placeholder)</label><input id="procCode" placeholder="Hospital package / code"></div>
+    </div>
+    <label>Key clinical summary (symptoms, duration, severity)</label>
+    <textarea id="clinical" placeholder="Duration, symptom scores (IPSS/IIEF, CEAP/VCSS, pain score), bleeding, functional impact, QoL..."></textarea>
+    <label>Relevant imaging/labs/findings</label>
+    <textarea id="imaging" placeholder="USG/Doppler/CT/MRI findings, size/volume, anatomy, bilirubin, Child-Pugh, creatinine, etc."></textarea>
+    <label>Conservative/alternative treatments tried & why inadequate/contraindicated</label>
+    <textarea id="failed" placeholder="e.g., alpha-blocker + 5-ARI for 6 months with persistent IPSS 24; anticoagulation contraindicated; not surgical candidate due to..."></textarea>
+    <label>Why IR procedure is requested (specific to this patient)</label>
+    <textarea id="rationale" placeholder="Minimally invasive, organ-preserving, lower morbidity vs surgery, day-care feasible, specific anatomy favors IR approach..."></textarea>
+    <div class="row">
+      <div><label>Urgency</label>
+        <select id="urgency"><option>Elective (planned)</option><option>Early (within 1-2 weeks)</option><option>Urgent (within 24-72h)</option><option>Emergency / limb or life saving</option></select></div>
+      <div><label>Treating IR / Hospital</label><input id="doctor" placeholder="Dr. Name, Dept, Hospital, City"></div>
+    </div>
+    <label>Denial reason to rebut (for appeal)</label>
+    <select id="denial"><option value="">-- select common denial reason --</option></select>
+    <label>Custom denial text (paste insurer wording, optional)</label>
+    <textarea id="denialText" placeholder="Paste the insurer/TPA denial reason here..."></textarea>
+    <div class="btns">
+      <button class="primary" onclick="generate()">Generate letter</button>
+      <button onclick="copyLetter()">Copy letter</button>
+      <button onclick="window.print()">Print / Save PDF</button>
+      <button onclick="resetForm()">Reset</button>
+    </div>
+    <div class="small" style="margin-top:8px">Tip: fill only what you have. The generator will produce a clean letter with available facts and attach the evidence pack for the selected procedure.</div>
+  </div>
+
+  <div>
+    <div class="card">
+      <h2>3) Generated justification letter</h2>
+      <div id="letter">Select a procedure, fill case details, then click "Generate letter".</div>
+    </div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="card">
+        <h2>4) Evidence pack (on-demand)</h2>
+        <div id="evidence"></div>
+      </div>
+      <div class="card">
+        <h2>5) Attachments checklist & Indian payer tips</h2>
+        <div id="tips"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="footer">IR Justify (India) v1.0 — local-only documentation aid. Not medical advice. Not a payer guarantee. Verify against current society guidelines and insurer/IRDAI/GIPSA policy. © MIT.</div>
+<script>
+// Evidence DB: public guideline links (verify current version before submission).
+// Notes are general, evidence-oriented talking points; clinician must confirm applicability.
+const P = (org,title,url,note='') => ({org,title,url,note});
+const PROCEDURES = [
+  {id:'pae', cat:'Embolization / Mens health', name:'Prostatic Artery Embolization (PAE) for BPH/LUTS',
+   indications:['Symptomatic BPH/LUTS refractory/intolerant to medical therapy','Large prostate or poor surgical candidate','Patient preference for minimally invasive organ-preserving option','Recurrent urinary retention/hematuria of prostatic origin (selected)'],
+   denials:['Termed experimental/investigational','Cosmetic/not medically necessary','Surgery (TURP) should be done instead','Lack of long-term evidence'],
+   rebuttals:{
+     'Termed experimental/investigational':'PAE is supported by society guidance and growing randomized/long-term evidence for symptomatic BPH; it is an established minimally invasive alternative in appropriate patients.',
+     'Cosmetic/not medically necessary':'Indication is functional urinary obstruction/LUTS/retention/hematuria affecting health and QoL, not cosmetic.',
+     'Surgery (TURP) should be done instead':'PAE is a recognized alternative when medical therapy fails or surgery is unsuitable/declined; offers lower invasiveness and symptom relief with prostate/sexual-function preservation goals.',
+     'Lack of long-term evidence':'Multiple prospective and comparative studies show durable symptom improvement; decision should be individualized with documented failed medical therapy and shared decision-making.'
+   },
+   guidelines:[
+     P('CIRSE','CIRSE Standards of Practice on Prostatic Artery Embolisation','https://link.springer.com/article/10.1007/s00270-019-02379-3','Indications, technique, outcomes, safety.'),
+     P('SIR','SIR Guidelines and Statements (PAE / genitourinary embolization resources)','https://www.sirweb.org/in-practice/guidelines-and-statements/','See embolization/men’s health sections; SIR carrier advocacy letters available.'),
+     P('SIR','SIR Carrier Advocacy Coverage Letter - PAE (member resource/news)','https://www.sirweb.org/publications/news/updated-carrier-advocacy-coverage-letters/','Coverage/appeal support context.'),
+     P('NICE (UK)','Prostate artery embolisation for lower urinary tract symptoms caused by benign prostatic hyperplasia','https://www.nice.org.uk/guidance/ipg611','Evidence-based interventional procedure guidance.')
+   ],
+   codes:'ICD-10: N40.x; Procedure: hospital package / IR embolization code (confirm local).',
+   attachments:['Urology/IR consult note','IPSS/uroflow/PVR records','USG/MRI prostate volume','PSA/renal function','Medication trial record (alpha blocker/5-ARI)','Anesthesia/fitness note if surgery high-risk','Prior denial letter (for appeal)']},
+
+  {id:'uae', cat:'Embolization / Womens health', name:'Uterine Artery Embolization (UAE/Fibroid Embolization) for symptomatic fibroids/adenomyosis',
+   indications:['Symptomatic fibroids (menorrhagia, bulk/pressure, pain, anemia)','Adenomyosis with symptoms','Failed/contraindicated medical therapy','Uterus-preserving alternative to hysterectomy/myomectomy'],
+   denials:['Not medically necessary / elective','Experimental','Hysterectomy preferred / not covered','Fertility concerns used as denial'],
+   rebuttals:{
+     'Not medically necessary / elective':'Symptomatic fibroids cause anemia, bleeding, pain and functional impairment; treatment is medically necessary.',
+     'Experimental':'UAE is an established, guideline-supported treatment for symptomatic uterine fibroids with robust evidence.',
+     'Hysterectomy preferred / not covered':'UAE is a uterus-preserving, minimally invasive alternative with shorter recovery; choice depends on patient factors and informed preference.',
+     'Fertility concerns used as denial':'Fertility/pregnancy considerations require individualized counseling; UAE is appropriate for many symptomatic patients seeking uterine preservation.'
+   },
+   guidelines:[
+     P('CIRSE','Uterine Artery Embolization for Symptomatic Leiomyomata (CIRSE/Quality assurance context)','https://link.springer.com/article/10.1007/s00270-014-1031-x','Quality improvement/standards context.'),
+     P('ACR/SIR','ACR-SIR Practice Parameter / quality resources for uterine fibroid embolization','https://www.sirweb.org/in-practice/guidelines-and-statements/','See SIR guidelines/statements and ACR parameters.'),
+     P('NICE (UK)','Heavy menstrual bleeding: assessment and management (includes UAE)','https://www.nice.org.uk/guidance/ng88','Recommends UAE as option for fibroids >=3cm.'),
+     P('RCOG/NICE context','Uterine artery embolisation for fibroids','https://www.nice.org.uk/guidance/ipg367','Interventional procedure guidance.')
+   ],
+   codes:'ICD-10: D25.x/D26.x/N92.x; Procedure: UAE (confirm local package).',
+   attachments:['Gyn consult','USG/MRI pelvis with fibroid mapping','CBC/ferritin (anemia)','Prior medical therapy record','Pap smear/endometrial assessment as indicated','Prior denial letter']},
+
+  {id:'tace', cat:'Interventional Oncology', name:'Transarterial Chemoembolization (TACE) for HCC/liver tumors',
+   indications:['Unresectable/intermediate-stage HCC (BCLC B / bridging/downstaging per MDT)','Symptom/bleeding control or tumor control in selected cases','Not suitable for resection/ablation alone'],
+   denials:['Experimental/unproven','Not medically necessary / palliative only','Systemic therapy only required'],
+   rebuttals:{
+     'Experimental/unproven':'TACE is a standard-of-care locoregional therapy in appropriately selected HCC within established guidelines and MDT decisions.',
+     'Not medically necessary / palliative only':'TACE provides tumor control, bridging/downstaging to transplant/resection, and survival benefit in selected populations.',
+     'Systemic therapy only required':'Treatment selection is stage- and patient-specific; guidelines support TACE for defined HCC subsets and as part of multimodality care.'
+   },
+   guidelines:[
+     P('CIRSE','CIRSE Standards of Practice on Hepatic Transarterial Chemoembolisation','https://link.springer.com/article/10.1007/s00270-021-02968-1','Indications, technique, complications, follow-up.'),
+     P('EASL','EASL Clinical Practice Guidelines: Management of HCC','https://easl.eu/publication/management-of-hepatocellular-carcinoma/','Locoregional therapy role including TACE.'),
+     P('AASLD','AASLD Guidance on HCC','https://www.aasld.org/practice-guidelines','HCC management framework.'),
+     P('BCLC','BCLC Strategy for Prognosis Prediction and Treatment Recommendation','https://www.bclc-network.com/','Stage-based treatment selection.')
+   ],
+   codes:'ICD-10: C22.0/C78.7; Procedure: hepatic chemoembolization (confirm local).',
+   attachments:['MDT/tumor board note','Triphasic CT/MRI report','AFP, LFTs, INR, CBC, Child-Pugh/MELD','ECOG/PS','Prior treatments','Denial letter']},
+
+  {id:'tare', cat:'Interventional Oncology', name:'Transarterial Radioembolization (TARE / Y-90) for HCC/liver-dominant tumors',
+   indications:['Unresectable HCC not suitable for TACE/ablation or as selected alternative','Portal vein invasion in selected HCC cases (per guideline/center protocol)','Bridging/downstaging/segmentectomy/radiation lobectomy concepts in selected cases','Liver-dominant metastases (e.g., colorectal) in selected lines per MDT'],
+   denials:['Experimental/investigational','Not covered / category exclusion','TACE preferred only'],
+   rebuttals:{
+     'Experimental/investigational':'Y-90/TARE is an established locoregional therapy with guideline support in selected HCC and metastatic settings; evidence and indications should be documented per patient.',
+     'Not covered / category exclusion':'Medical necessity is based on tumor board recommendation, liver-dominant disease, anatomy/vascular suitability, and lack of better alternatives.',
+     'TACE preferred only':'TARE may be preferable in specific scenarios (e.g., portal vein thrombosis, larger/segmental disease, outpatient single-session needs) per MDT.'
+   },
+   guidelines:[
+     P('CIRSE','CIRSE Standards/IR oncology resources (TARE context via IO) ','https://www.cirse.org/publications/standards-of-practice/cirse-documents/','See IO/embolization guidance; pair with disease-specific evidence.'),
+     P('SIR','SIR Patient appeal letters / carrier advocacy (includes TARE/Y-90)','https://www.sirweb.org/publications/news/patient-appeal-letters-available-for-ir-care/','Patient appeal support for denials.'),
+     P('EASL','EASL HCC guideline (locoregional therapies incl. TARE in selected cases)','https://easl.eu/publication/management-of-hepatocellular-carcinoma/','Framework for HCC.'),
+     P('NCCN (reference)','NCCN Guidelines (HCC/colon - TARE in selected settings)','https://www.nccn.org/guidelines','Check current disease-specific version; cite per access.')
+   ],
+   codes:'ICD-10: C22.0/C78.7; Procedure: Y-90 radioembolization (confirm local).',
+   attachments:['Tumor board note','Mapping angiography/dosimetry plan','CT/MRI/PET as applicable','Prior therapy lines','LFTs/Child-Pugh/MELD','Denial letter']},
+
+  {id:'ablation', cat:'Interventional Oncology', name:'Percutaneous Thermal Ablation (RFA/MWA/Cryo) of liver/lung/kidney/bone tumors',
+   indications:['Oligometastatic or primary tumor amenable to ablation','Not surgical candidate or prefers minimally invasive option','Adjunct to surgery/systemic therapy','Pain/palliation (bone)'],
+   denials:['Experimental','Surgery required','Not indicated for this tumor size/number'],
+   rebuttals:{
+     'Experimental':'Percutaneous ablation is guideline-supported for selected primary and metastatic tumors (liver, lung, renal, bone) with established safety/efficacy.',
+     'Surgery required':'Ablation is appropriate when surgery is contraindicated/high-risk, for parenchymal preservation, or as part of oligometastatic strategy.',
+     'Not indicated for this tumor size/number':'Indication depends on size, location, number, organ function and MDT plan; provide lesion-specific measurements and rationale.'
+   },
+   guidelines:[
+     P('CIRSE','CIRSE Standards of Practice on Thermal Ablation of Liver Tumours','https://link.springer.com/article/10.1007/s00270-020-02471-z','Liver ablation standards.'),
+     P('CIRSE','CIRSE Standards of Practice on Thermal Ablation of Primary and Secondary Lung Tumours','https://link.springer.com/article/10.1007/s00270-020-02432-6','Lung ablation.'),
+     P('CIRSE','CIRSE Standards of Practice on Percutaneous Ablation of Small Renal Cell Carcinoma','https://link.springer.com/article/10.1007/s00270-016-1531-y','Small RCC ablation.'),
+     P('CIRSE','CIRSE Standards of Practice on Thermal Ablation of Bone Tumours','https://link.springer.com/article/10.1007/s00270-022-03126-x','Bone tumor ablation/palliation.')
+   ],
+   codes:'ICD-10: tumor-specific (C22.0/C34.x/C64.x/C79.x etc.); Procedure: percutaneous ablation (confirm local).',
+   attachments:['Imaging showing lesion size/location','MDT note','Biopsy/pathology if available','Fitness/surgical opinion','Coagulation/renal labs','Prior treatment history']},
+
+  {id:'varicose', cat:'Venous', name:'Endovenous Ablation (Laser/RFA/Glue/Mechanochemical) for symptomatic varicose veins',
+   indications:['Symptomatic varicose veins (pain, heaviness, edema, skin changes, ulcer)','CEAP C2-C6 with reflux on duplex','Failed conservative management (stockings, lifestyle, meds) when appropriate','Recurrent varicose veins/post-surgical recurrence'],
+   denials:['Cosmetic','Conservative treatment not tried','Not medically necessary for CEAP C2','Experimental (for specific modality)'],
+   rebuttals:{
+     'Cosmetic':'Symptoms/skin changes/ulceration (CEAP clinical class) and duplex-proven reflux establish medical necessity; cosmetic concern is secondary.',
+     'Conservative treatment not tried':'Documented trial of compression/lifestyle/medical management with persistent symptoms or progression; provide duration and response.',
+     'Not medically necessary for CEAP C2':'Persistent symptomatic C2 with documented reflux and functional impairment can be medically necessary after conservative trial per payer policy.',
+     'Experimental (for specific modality)':'Endovenous thermal ablation is established standard of care; non-thermal modalities have growing evidence—cite modality-specific evidence and society guidance.'
+   },
+   guidelines:[
+     P('CIRSE/ESVS context','CIRSE venous intervention resources / endovascular venous practice','https://www.cirse.org/publications/standards-of-practice/cirse-documents/','See venous-related standards.'),
+     P('ESVS','ESVS 2022 Clinical Practice Guidelines on the Management of Chronic Venous Disease','https://esvs.org/guidelines/','Strong guideline basis for ablation.'),
+     P('NICE (UK)','Varicose veins: diagnosis and management (NG168)','https://www.nice.org.uk/guidance/ng168','Endothermal ablation first-line for suitable reflux.'),
+     P('SIR','SIR venous/embolization guidance resources','https://www.sirweb.org/in-practice/guidelines-and-statements/','Practice resources.')
+   ],
+   codes:'ICD-10: I83.x; Procedure: endovenous ablation (confirm local).',
+   attachments:['Duplex venous reflux report (map)','CEAP/VCSS score/photos of skin changes/ulcer','Compression trial record','Doppler DVT screen as needed','Prior denial letter']},
+
+  {id:'pev', cat:'Venous / Womens health', name:'Pelvic Venous Disorder / Ovarian Vein Embolization for pelvic congestion syndrome',
+   indications:['Chronic pelvic pain of venous origin with imaging evidence of reflux/obstruction','Symptomatic pelvic varices','Failed conservative/medical management'],
+   denials:['Experimental','Pain not proven venous','Not medically necessary'],
+   rebuttals:{
+     'Experimental':'Embolization for pelvic venous disorders is supported by society standards and evidence in appropriately selected patients.',
+     'Pain not proven venous':'Provide imaging (USG Doppler/MRV/CTV/venography) showing reflux/venous dilation and clinical correlation after exclusion of other causes.',
+     'Not medically necessary':'Chronic pelvic pain impacts function/QoL; minimally invasive embolization is appropriate after workup and failed conservative care.'
+   },
+   guidelines:[
+     P('CIRSE','CIRSE Standards of Practice for the Endovascular Treatment of Pelvic Venous Disorders in Women','https://link.springer.com/article/10.1007/s00270-026-04700-3','2026 standards.'),
+     P('SIR','SIR Guidelines/Statements (venous embolization)','https://www.sirweb.org/in-practice/guidelines-and-statements/','See embolization/venous.')
+   ],
+   codes:'ICD-10: I86.2/N94.89 (as applicable); Procedure: ovarian/pelvic vein embolization.',
+   attachments:['Gyn/urology/IR assessment','Duplex/MRV/CTV findings','Pain score and duration','Exclusion of other pelvic pathology','Conservative therapy record']},
+
+  {id:'pad', cat:'Arterial', name:'Peripheral Arterial Angioplasty/Stenting for critical/limiting limb ischemia',
+   indications:['CLTI with rest pain/tissue loss/gangrene (Rutherford 4-6)','Lifestyle-limiting claudication after supervised exercise/medical therapy (selected)','Limb salvage'],
+   denials:['Not medically necessary','Trial of exercise/meds required','Stent/angioplasty experimental for level'],
+   rebuttals:{
+     'Not medically necessary':'CLTI threatens limb; revascularization is limb-salvage and medically necessary.',
+     'Trial of exercise/meds required':'For CLTI, urgent revascularization is indicated; for claudication, document failed conservative therapy and functional limitation.',
+     'Stent/angioplasty experimental for level':'Endovascular revascularization is standard of care per global guidelines; device/technique choice is anatomy- and operator-dependent.'
+   },
+   guidelines:[
+     P('CIRSE','CIRSE Standards of Practice on Below-the-Knee Revascularisation','https://link.springer.com/article/10.1007/s00270-021-02891-5','BTK revascularization.'),
+     P('CIRSE','CIRSE Guidelines on Endovascular Treatment in Aortoiliac Arterial Disease','https://link.springer.com/article/10.1007/s00270-013-0741-9','Aortoiliac.'),
+     P('ESVS','ESVS 2024 Peripheral Arterial and Aortic Diseases Guidelines (and CLTI guidance)','https://esvs.org/guidelines/','Comprehensive PAD/CLTI guidance.'),
+     P('SIR','SIR PAD/Peripheral arterial resources','https://www.sirweb.org/in-practice/guidelines-and-statements/','Practice resources.')
+   ],
+   codes:'ICD-10: I70.2x/I70.4x; Procedure: angioplasty/stenting (confirm local).',
+   attachments:['ABI/TBI/duplex/CTA/MRA','Wound photos/classification (WIfI)','Diabetes/renal status','Prior medical/exercise therapy','Surgical/vascular consult']},
+
+  {id:'dvt_pe', cat:'Venous thromboembolism', name:'Catheter-Directed Thrombolysis/Thrombectomy for DVT/PE (selected)',
+   indications:['Acute iliofemoral DVT with severe symptoms/limb threat (phlegmasia) in selected patients','High/intermediate-high risk PE with deterioration or contraindication to systemic lysis (selected)','Preservation of venous function / limb salvage'],
+   denials:['Systemic anticoagulation only','Experimental','Not indicated'],
+   rebuttals:{
+     'Systemic anticoagulation only':'Selected patients benefit from catheter-directed therapy for rapid clot reduction, limb salvage, or hemodynamic compromise per guidelines.',
+     'Experimental':'Catheter-directed therapies are recognized options in selected PE/DVT populations within society guidelines and institutional protocols.',
+     'Not indicated':'Provide risk stratification, hemodynamics, clot burden, bleeding risk, and rationale for endovascular approach.'
+   },
+   guidelines:[
+     P('CIRSE','CIRSE Standards of Practice on Endovascular Treatment of Acute Pulmonary Embolism','https://link.springer.com/article/10.1007/s00270-025-04312-3','Acute PE endovascular management.'),
+     P('SIR','SIR IVC filter/venous thromboembolism guidance resources','https://www.sirweb.org/in-practice/guidelines-and-statements/','VTE resources.'),
+     P('ESC/ERS','ESC/ERS Guidelines for diagnosis and management of acute PE','https://www.escardio.org/Guidelines','Risk-stratified PE management.')
+   ],
+   codes:'ICD-10: I26.x/I82.4x; Procedure: CDT/thrombectomy.',
+   attachments:['CTPA/duplex','Echo/troponin/BNP (PE)','Hemodynamics','Bleeding risk assessment','Consent/shared decision note']},
+
+  {id:'bleed', cat:'Emergency embolization', name:'Emergency Embolization for Acute Hemorrhage (GI, trauma, obstetric, post-op, visceral)',
+   indications:['Active bleeding with hemodynamic instability or transfusion requirement','Endoscopy/surgery not feasible or failed','Pseudoaneurysm/active extravasation on imaging'],
+   denials:['Should be managed surgically/conservatively','Not pre-authorized (emergency)'],
+   rebuttals:{
+     'Should be managed surgically/conservatively':'Endovascular embolization is rapid, organ-preserving and often first-line/lifesaving in appropriate bleeding; clinical urgency and imaging evidence support it.',
+     'Not pre-authorized (emergency)':'Emergency/lifesaving procedure; retrospective authorization requested per policy. Delay would risk life/organ loss.'
+   },
+   guidelines:[
+     P('CIRSE','CIRSE Standards of Practice for the Provision of Emergency IR Care on a 24/7 Basis','https://link.springer.com/article/10.1007/s00270-025-04321-2','Emergency IR service standards.'),
+     P('CIRSE','Quality Improvement Guidelines for Endovascular Treatment of Traumatic Hemorrhage','https://link.springer.com/article/10.1007/s00270-012-0339-7','Trauma hemorrhage.'),
+     P('CIRSE','CIRSE Standards of Practice on Bronchial Artery Embolisation','https://link.springer.com/article/10.1007/s00270-022-03127-w','Hemoptysis example.'),
+     P('CIRSE','CIRSE Standards of Practice on Gynaecological and Obstetric Haemorrhage','https://cvirendovasc.springeropen.com/articles/10.1186/s42155-020-00174-7','Obstetric/gyn hemorrhage.')
+   ],
+   codes:'ICD-10: cause-specific (K92.2/R04.2/O72.x/S36.x etc.); Procedure: embolization.',
+   attachments:['ER notes/vitals/transfusion record','CT angio/DSA findings','Hemoglobin trend','Surgical/endoscopy note if any','Retrospective emergency justification']},
+
+  {id:'biliary', cat:'Non-vascular', name:'Percutaneous Transhepatic Biliary Drainage/Stenting (PTBD)',
+   indications:['Obstructive jaundice/cholangitis with failed or inaccessible ERCP','Biliary access for stenting/drainage in malignant/benign obstruction','Sepsis control'],
+   denials:['ERCP should be done','Not necessary'],
+   rebuttals:{
+     'ERCP should be done':'ERCP failed/not feasible (anatomy, proximal/hilar block, altered anatomy). PTBD is guideline-supported for biliary decompression.',
+     'Not necessary':'Biliary obstruction with cholangitis/jaundice is dangerous; drainage is medically necessary to treat/prevent sepsis and enable therapy.'
+   },
+   guidelines:[
+     P('CIRSE','CIRSE Standards of Practice on Percutaneous Transhepatic Cholangiography, Biliary Drainage and Stenting','https://link.springer.com/article/10.1007/s00270-021-02903-4','PTC/PTBD/stenting standards.'),
+     P('SIR','SIR quality improvement guidelines for percutaneous transhepatic biliary drainage','https://www.sirweb.org/in-practice/guidelines-and-statements/','See non-vascular interventions.')
+   ],
+   codes:'ICD-10: K83.1/K80.x/C24.x; Procedure: PTBD/stent.',
+   attachments:['Bilirubin/LFTs','USG/CT/MRCP','ERCP report (failed/not possible)','Fever/sepsis notes/cultures','Oncology plan']},
+
+  {id:'nephrostomy', cat:'Non-vascular', name:'Percutaneous Nephrostomy / Ureteric Stent (PCN)',
+   indications:['Obstructive uropathy/hydronephrosis with infection or rising creatinine','Ureteric obstruction (stone/tumor/stricture)','Access for antegrade stenting'],
+   denials:['Not necessary / can wait','Retrograde stent preferred'],
+   rebuttals:{
+     'Not necessary / can wait':'Obstruction with infection/AKI risks sepsis and permanent renal loss; urgent decompression is necessary.',
+     'Retrograde stent preferred':'Retrograde approach failed/not feasible/unsafe; percutaneous decompression is established standard.'
+   },
+   guidelines:[
+     P('CIRSE','CIRSE Standards of Practice on Nephrostomy and Ureteric Stent Placement and Exchange','https://link.springer.com/article/10.1007/s00270-025-04328-9','2026 nephrostomy/ureteric stent standards.'),
+     P('SIR','SIR Quality Improvement Guidelines for Percutaneous Nephrostomy','https://www.jvir.org/article/S1051-0443(15)01397-7/fulltext','QI guideline.')
+   ],
+   codes:'ICD-10: N13.x/N20.0; Procedure: PCN/ureteric stent.',
+   attachments:['Creatinine/KFT','USG/CT KUB','Urine culture/fever notes','Urology note','Prior attempt record']},
+
+  {id:'biopsy', cat:'Non-vascular', name:'Image-Guided Percutaneous Biopsy/Drainage',
+   indications:['Tissue diagnosis needed for oncology treatment planning','Undrained abscess/collection'],
+   denials:['Not necessary','Open biopsy preferred'],
+   rebuttals:{
+     'Not necessary':'Histopathology/microbiology is required to guide definitive therapy; imaging-guided approach is minimally invasive and standard.',
+     'Open biopsy preferred':'Percutaneous image-guided biopsy/drainage has lower morbidity/cost and is guideline-supported.'
+   },
+   guidelines:[
+     P('CIRSE','CIRSE Guidelines on Percutaneous Needle Biopsy (PNB)','https://link.springer.com/article/10.1007/s00270-017-1658-5','Biopsy guideline.'),
+     P('SIR','SIR Quality Improvement Guidelines for Percutaneous Drainage/Aspiration','https://www.jvir.org/article/S1051-0443(09)02464-X/fulltext','Drainage QI.')
+   ],
+   codes:'ICD-10: site-specific; Procedure: biopsy/drainage.',
+   attachments:['Imaging','Coagulation profile','Consent','Prior inconclusive diagnostics']},
+
+  {id:'vertebro', cat:'MSK / Pain', name:'Vertebral Augmentation (Vertebroplasty/Kyphoplasty) for painful vertebral fracture',
+   indications:['Painful osteoporotic/malignant vertebral compression fracture refractory to medical therapy','Immobilizing pain with MRI/STIR edema or bone scan positivity'],
+   denials:['Conservative management sufficient','Experimental'],
+   rebuttals:{
+     'Conservative management sufficient':'Document failed adequate analgesia/bracing/rest and persistent disabling pain; augmentation provides rapid pain relief and mobility.',
+     'Experimental':'Vertebral augmentation is supported by society guidance for selected patients with painful fractures.'
+   },
+   guidelines:[
+     P('CIRSE','CIRSE Guidelines on Percutaneous Vertebral Augmentation','https://link.springer.com/article/10.1007/s00270-017-1574-8','Vertebral augmentation guideline.'),
+     P('SIR','SIR Standards/Practice parameters for vertebral augmentation','https://www.sirweb.org/in-practice/guidelines-and-statements/','SIR guidance.')
+   ],
+   codes:'ICD-10: M80.x/M84.48; Procedure: vertebroplasty/kyphoplasty.',
+   attachments:['MRI/STIR or DEXA/bone scan','Pain score & mobility limitation','Analgesic trial record','Spine surgeon/IR note']},
+
+  {id:'genicular', cat:'MSK / Pain', name:'Genicular Artery Embolization (GAE) for knee OA pain (selected)',
+   indications:['Moderate-severe knee OA pain refractory to conservative therapy','Not candidate for/deferring TKR'],
+   denials:['Experimental/investigational','Not standard of care'],
+   rebuttals:{
+     'Experimental/investigational':'GAE has emerging evidence and society practice resources; for Indian payers, frame as medically necessary minimally invasive option after failed conservative care with documented disability. Confirm local payer policy.',
+     'Not standard of care':'Acknowledge evolving evidence; provide trial failure, imaging, pain scores, orthopedic opinion, and request case-by-case consideration.'
+   },
+   guidelines:[
+     P('SIR','SIR GAE resources/guidance page','https://www.sirweb.org/in-practice/guidelines-and-statements/','Check latest GAE guidance/position.'),
+     P('Evidence note','Use peer-reviewed GAE studies in appeal packet','https://pubmed.ncbi.nlm.nih.gov/?term=genicular+artery+embolization+knee+osteoarthritis','Attach key PubMed abstracts; verify relevance.')
+   ],
+   codes:'ICD-10: M17.x; Procedure: genicular artery embolization (confirm local).',
+   attachments:['X-ray/MRI knee','Pain score/WOMAC','NSAID/physio/injection trial record','Ortho opinion','Denial letter']},
+
+  {id:'portal', cat:'Portal hypertension', name:'TIPS / Portal Vein Embolization / BRTO (portal interventions)',
+   indications:['Refractory ascites/variceal bleeding (TIPS)','Preoperative FLR augmentation (PVE/DVE)','Gastric varices with shunt (BRTO) per anatomy'],
+   denials:['High risk/not necessary','Experimental (selected)'],
+   rebuttals:{
+     'High risk/not necessary':'Procedure indicated per guideline for specific complication of portal hypertension or to enable curative surgery; risk mitigated by selection and IR expertise.',
+     'Experimental (selected)':'TIPS/PVE/BRTO are established in appropriate indications with society standards.'
+   },
+   guidelines:[
+     P('CIRSE','CIRSE Standards of Practice on Transjugular Intrahepatic Portosystemic Shunts','https://link.springer.com/article/10.1007/s00270-024-03866-y','TIPS standards.'),
+     P('CIRSE','CIRSE Standards of Practice on Portal Vein Embolization and Double Vein Embolization/Liver Venous Deprivation','https://link.springer.com/article/10.1007/s00270-024-03743-8','PVE/DVE.')
+   ],
+   codes:'ICD-10: K74.x/I85.x/R18.8; Procedure: TIPS/PVE/BRTO.',
+   attachments:['Endoscopy reports','USG Doppler/CT/MRI','LFTs/MELD','Surgical oncology/HPB plan (PVE)','GI/hepatology notes']},
+
+  {id:'avf', cat:'Dialysis access', name:'Dialysis Access Interventions (fistuloplasty/thrombectomy/central venous stenting)',
+   indications:['Failing/thrombosed AVF/AVG','Central venous stenosis causing access dysfunction/arm swelling','Preservation of dialysis access'],
+   denials:['New access/surgery preferred','Not necessary'],
+   rebuttals:{
+     'New access/surgery preferred':'Endovascular salvage preserves existing access, reduces catheter dependence and infection risk; standard of care.',
+     'Not necessary':'Access dysfunction threatens dialysis adequacy; intervention is medically necessary.'
+   },
+   guidelines:[
+     P('KDOQI','KDOQI Clinical Practice Guideline for Vascular Access','https://www.kidney.org/professionals/guidelines/guidelines_commentaries/vascular-access','Access management guidance.'),
+     P('SIR','SIR dialysis access/intervention resources','https://www.sirweb.org/in-practice/guidelines-and-statements/','Practice resources.')
+   ],
+   codes:'ICD-10: N18.6/Z99.2/T82.868x; Procedure: fistuloplasty/thrombectomy.',
+   attachments:['Dialysis records/flow issues','Doppler/fistulogram','Nephrology note','Infection/catheter history']}
+];
+
+const COMMON_DENIALS = [
+  'Termed experimental/investigational',
+  'Not medically necessary / not covered',
+  'Cosmetic procedure',
+  'Conservative management not tried / insufficient documentation',
+  'Surgery preferred / alternative exists',
+  'Lack of pre-authorization (emergency/retrospective)',
+  'Insufficient clinical documentation',
+  'Policy exclusion / package limitation'
+];
+function byId(id){return document.getElementById(id)}
+function esc(s){return (s||'').toString().replace(/[&<>]/g,c=>({ '&':'&amp;','<':'&lt;','>':'&gt;' }[c]))}
+
+function init(){
+  const d=new Date(); byId('date').value=d.toISOString().slice(0,10);
+  const dl=byId('denial');
+  COMMON_DENIALS.forEach(x=>{const o=document.createElement('option');o.value=x;o.textContent=x;dl.appendChild(o)});
+  renderProcList();
+  onProcChange();
+}
+
+function renderProcList(){
+  const q=(byId('search').value||'').toLowerCase().trim();
+  const sel=byId('procedure'); const prev=sel.value;
+  sel.innerHTML='';
+  PROCEDURES.filter(p=>!q || (p.name+' '+p.cat+' '+p.indications.join(' ')+' '+p.id).toLowerCase().includes(q))
+    .forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.name+'  ['+p.cat+']'; sel.appendChild(o)});
+  if(!sel.options.length){const o=document.createElement('option');o.value='';o.textContent='No match'; sel.appendChild(o)}
+  if([...sel.options].some(o=>o.value===prev)) sel.value=prev;
+  onProcChange();
+}
+
+function getProc(){return PROCEDURES.find(p=>p.id===byId('procedure').value) || PROCEDURES[0]}
+
+function onProcChange(){
+  const p=getProc(); if(!p) return;
+  byId('procCode').placeholder = p.codes || 'Hospital package / code';
+  // denial options: procedure-specific + common
+  const dl=byId('denial'); const keep=dl.value;
+  dl.innerHTML='<option value="">-- select common denial reason --</option>';
+  [...new Set([...(p.denials||[]), ...COMMON_DENIALS])].forEach(x=>{const o=document.createElement('option');o.value=x;o.textContent=x;dl.appendChild(o)});
+  if([...dl.options].some(o=>o.value===keep)) dl.value=keep;
+  // meta
+  byId('procMeta').innerHTML = `
+    <div class="kv"><b>Category:</b> ${esc(p.cat)}</div>
+    <div class="kv"><b>Typical indications:</b></div>
+    <ul class="list">${p.indications.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <div class="kv" style="margin-top:6px"><b>Codes (placeholder):</b> ${esc(p.codes||'')}</div>`;
+  renderEvidence(p);
+  renderTips(p);
+}
+
+function renderEvidence(p){
+  byId('evidence').innerHTML = `
+    <div class="banner"><b>Selected:</b> ${esc(p.name)}<br><span class="small">Click links to open society guideline pages. Verify latest version/access. Use these as evidence attachments/citations in appeals.</span></div>
+    <div class="kv"><b>Guidelines / evidence links</b></div>
+    <ul class="list">${p.guidelines.map(g=>`<li><b>${esc(g.org)}:</b> <a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.title)}</a>${g.note?` <span class="small">— ${esc(g.note)}</span>`:''}</li>`).join('')}</ul>
+    <div class="kv" style="margin-top:10px"><b>Common denial reasons & rebuttal points</b></div>
+    <ul class="list">${(p.denials||[]).map(d=>`<li><b>${esc(d)}:</b> ${esc(p.rebuttals&&p.rebuttals[d]?p.rebuttals[d]:'Address with guideline evidence, clinical severity, failed alternatives, and patient-specific risk/benefit.')}</li>`).join('')}</ul>
+    <div class="kv" style="margin-top:10px"><b>General IR value points (use when relevant)</b></div>
+    <ul class="list">
+      <li>Minimally invasive, image-guided, organ-preserving; usually lower morbidity and shorter hospital stay vs open surgery.</li>
+      <li>Medically necessary to treat symptoms/complications, prevent deterioration, or enable definitive therapy.</li>
+      <li>Decision individualized by IR physician + MDT; supported by society guidelines and peer-reviewed evidence.</li>
+      <li>Request is for the specific clinical indication documented (not cosmetic/experimental when criteria met).</li>
+    </ul>`;
+}
+
+function renderTips(p){
+  byId('tips').innerHTML = `
+    <div class="kv"><b>Suggested attachments for this case</b></div>
+    <ul class="list">${(p.attachments||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <div class="kv" style="margin-top:10px"><b>India payer/TPA practical tips</b></div>
+    <ul class="list">
+      <li>Use insurer's pre-auth form + this letter as cover. Keep diagnosis, indication, and procedure name consistent across all documents.</li>
+      <li>Attach objective evidence: imaging report, labs, scores, failed medical therapy record, and consultant note.</li>
+      <li>For denial as "experimental/cosmetic/not necessary": cite society guideline (CIRSE/SIR/NICE/ACR/ESVS/EASL as applicable) and map to patient's criteria.</li>
+      <li>For emergencies (bleeding, sepsis, limb/life threat): clearly mark <b>EMERGENCY / LIFE OR LIMB SAVING</b> and request retrospective authorization.</li>
+      <li>Ask for written reason for denial and appeal window; escalate to Grievance Redressal Officer, then Insurance Ombudsman if needed (per IRDAI rules).</li>
+      <li>Avoid PHI in emails/WhatsApp; share only necessary documents through official channels.</li>
+    </ul>
+    <div class="banner warnbox" style="margin-top:10px"><b>Disclaimer:</b> Documentation aid only. Clinician is responsible for accuracy, consent, coding, and confirming current local payer policy and guideline versions.</div>`;
+}
+
+function v(id){return (byId(id).value||'').trim()}
+function line(label,val){return val?`${label}: ${val}\n`:''}
+
+function generate(){
+  const p=getProc();
+  const denial = v('denialText') || v('denial');
+  const procRebuttal = (p.rebuttals && p.rebuttals[v('denial')]) ? p.rebuttals[v('denial')] : '';
+  const today = v('date') || new Date().toISOString().slice(0,10);
+  const patient = v('patientName') || '[Patient name/initials]';
+  const ageSex = v('ageSex') || '[Age/Sex]';
+  const insurer = v('insurer') || '[Insurer/TPA name]';
+  const policy = v('policy') || '[Policy/Claim/UHID]';
+  const doctor = v('doctor') || '[Treating Interventional Radiologist / Hospital / Contact]';
+  const diagnosis = v('diagnosis') || '[Diagnosis]';
+  const procedureName = p ? p.name : '[Procedure]';
+  const letterType = v('letterType');
+  const urgency = v('urgency');
+
+  const guidelinesText = (p.guidelines||[]).map((g,i)=>`${i+1}. ${g.org}: ${g.title} — ${g.url}`).join('\n');
+  const attachmentsText = (p.attachments||[]).map((a,i)=>`- ${a}`).join('\n');
+  const indicationText = (p.indications||[]).map(a=>`- ${a}`).join('\n');
+
+  const denialBlock = denial ? `
+DENIAL / OBJECTION BEING ADDRESSED
+- Insurer/TPA stated reason: ${denial}
+- Clinical/rebuttal response: ${procRebuttal || 'The requested procedure is medically necessary for this patient based on documented clinical findings, failure/unsuitability of conservative or alternative options, and support from recognized society guidelines/evidence. The indication is therapeutic (not cosmetic/experimental) for this specific case.'}
+` : '';
+
+  const emergencyLine = /Emergency|Urgent/i.test(urgency) ? 
+`URGENCY
+This request is ${urgency.toUpperCase()}. Delay may result in worsening symptoms, complications, organ loss, or threat to limb/life. Where applicable, retrospective authorization is requested as per policy for emergency care.
+` : `URGENCY: ${urgency}.
+`;
+
+  const letter = `To,
+The Medical Director / Claims Manager
+${insurer}
+
+Date: ${today}
+Subject: ${letterType} — Medical necessity justification for ${procedureName}
+
+Patient: ${patient}
+Age/Sex: ${ageSex}
+Policy/TPA/Claim/UHID: ${policy}
+Diagnosis: ${diagnosis}
+Proposed/Performed procedure: ${procedureName}
+${line('ICD-10', v('icd'))}${line('Procedure/Package code', v('procCode'))}
+Dear Sir/Madam,
+
+I am writing to request ${letterType.toLowerCase()} for the above patient for ${procedureName}. This recommendation is made by the treating Interventional Radiology team based on the patient's clinical condition, imaging/laboratory findings, and established guideline-supported practice.
+
+CLINICAL SUMMARY
+${v('clinical') || '- [Add symptoms, duration, severity, functional impact, relevant scores].'}
+
+RELEVANT IMAGING / LAB FINDINGS
+${v('imaging') || '- [Add key USG/CT/MRI/Doppler/lab findings].'}
+
+CONSERVATIVE / ALTERNATIVE MANAGEMENT TRIED OR CONSIDERED
+${v('failed') || '- [Document prior medical/conservative therapy, duration, response, contraindications to surgery/alternatives].'}
+
+WHY THIS IR PROCEDURE IS MEDICALLY NECESSARY FOR THIS PATIENT
+${v('rationale') || '- Minimally invasive, image-guided treatment appropriate for this patient’s documented condition.'}
+- Procedure-appropriate indication(s):
+${indicationText || '- As per treating physician assessment.'}
+
+${emergencyLine}${denialBlock}
+EVIDENCE / GUIDELINE SUPPORT (selected)
+${guidelinesText || '- Society guideline links to be attached.'}
+
+REQUEST
+In view of the documented diagnosis, clinical severity, and guideline-supported indication, kindly approve coverage/cashless authorization (or overturn the denial) for ${procedureName}. This treatment is requested to alleviate symptoms, prevent progression/complications, and provide appropriate standard-of-care management.
+
+ATTACHMENTS ENCLOSED (as available)
+${attachmentsText}
+
+DECLARATION
+The information above is based on available clinical records. This letter is issued for insurance/TPA medical necessity review. No non-essential personal data is included beyond what is required for claim processing.
+
+Sincerely,
+${doctor}
+(Interventional Radiologist / Treating Physician)
+
+--
+Generated locally using IR Justify (India) documentation aid. Clinician to verify final content, coding, and payer-specific requirements.`;
+  byId('letter').textContent = letter;
+}
+
+function copyLetter(){
+  const t = byId('letter').textContent;
+  navigator.clipboard.writeText(t).then(()=>alert('Letter copied to clipboard.')).catch(()=>{
+    const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); alert('Letter copied.');
+  });
+}
+function resetForm(){
+  ['patientName','ageSex','policy','insurer','diagnosis','icd','procCode','clinical','imaging','failed','rationale','doctor','denialText'].forEach(id=>byId(id).value='');
+  byId('letterType').selectedIndex=0; byId('urgency').selectedIndex=0; byId('denial').selectedIndex=0;
+  byId('letter').textContent='Select a procedure, fill case details, then click "Generate letter".';
+}
+init();
+</script>
+</body>
+</html>
