@@ -125,6 +125,30 @@ input[type=file]{padding:8px}
     </div>
     <div class="small" style="margin-top:8px">Tip: fill only what you have. The generator will produce a clean letter with available facts and attach the evidence pack for the selected procedure.</div>
 
+    <h2 style="margin-top:16px">3) Case export/import & letterhead (local only)</h2>
+    <div class="banner"><b>Privacy:</b> Case JSON export excludes patient identifiers by default (initials/name/IDs kept out). Letterhead is saved only in this browser's localStorage.</div>
+    <div class="row">
+      <div><label><input type="checkbox" id="includePHI" style="width:auto"> Include identifiers in JSON export (PHI)</label></div>
+      <div><label>DB version</label><div id="dbVersion" class="small">embedded</div></div>
+    </div>
+    <div class="btns">
+      <button onclick="exportCaseJSON()">Export case JSON</button>
+      <button onclick="byId('importCaseFile').click()">Import case JSON</button>
+      <button onclick="saveLetterhead()">Save letterhead</button>
+      <button onclick="loadLetterhead()">Load letterhead</button>
+      <button onclick="clearLetterhead()">Clear letterhead</button>
+    </div>
+    <input id="importCaseFile" type="file" accept="application/json,.json" style="display:none" onchange="importCaseJSON(event)">
+    <label>Letterhead / hospital details (for print/PDF bundle)</label>
+    <textarea id="letterhead" placeholder="Hospital / Department / Address / Contact / Consultant name & reg no. (saved locally)"></textarea>
+    <label>Logo image (optional, saved locally as data URL)</label>
+    <input id="logoInput" type="file" accept="image/*" onchange="loadLogoFile(event)">
+    <div class="small" id="logoStatus">No logo saved.</div>
+    <div class="btns">
+      <button class="primary" onclick="exportEvidencePack()">Export evidence pack (print/PDF)</button>
+      <button onclick="printLetterOnly()">Print letter only</button>
+    </div>
+
     <h2 style="margin-top:16px" id="aiCard">6) AI Assist (optional, on-device) — extract rejection letter PDF & auto-draft</h2>
     <div class="banner">
       <b>Private by design.</b> This runs locally in your browser using a small open-source LLM (WebGPU). No PHI is uploaded by this app. First use downloads model weights to your browser cache; after that it can work offline (browser-dependent).
@@ -855,12 +879,15 @@ const COMMON_DENIALS = [
 function byId(id){return document.getElementById(id)}
 function esc(s){return (s||'').toString().replace(/[&<>]/g,c=>({ '&':'&amp;','<':'&lt;','>':'&gt;' }[c]))}
 
-function init(){
+async function init(){
   const d=new Date(); byId('date').value=d.toISOString().slice(0,10);
   const dl=byId('denial');
   COMMON_DENIALS.forEach(x=>{const o=document.createElement('option');o.value=x;o.textContent=x;dl.appendChild(o)});
+  loadLetterhead();
+  await tryLoadExternalDB();
   renderProcList();
   onProcChange();
+  setDbVersionLabel();
 }
 
 function renderProcList(){
@@ -1152,7 +1179,149 @@ function copyHandout(){
     const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); alert('Handout copied.');
   });
 }
-// --- On-device AI (optional) ---
+// --- Phase 3: case export/import, letterhead, evidence-pack bundle, versioned DB ---
+const DB_VERSION = '2.0.0';
+const DB_UPDATED = '2026-12-27';
+let DB_SOURCE = 'embedded';
+
+function setDbVersionLabel(){
+  const el = byId('dbVersion');
+  if(el) el.textContent = `${DB_SOURCE} | v${DB_VERSION} (${DB_UPDATED}) | ${PROCEDURES.length} procedures`;
+}
+
+function getLetterhead(){ return localStorage.getItem('irjustify_letterhead') || ''; }
+function getLogo(){ return localStorage.getItem('irjustify_logo') || ''; }
+function saveLetterhead(){
+  localStorage.setItem('irjustify_letterhead', byId('letterhead').value || '');
+  alert('Letterhead saved locally in this browser.');
+}
+function loadLetterhead(){
+  byId('letterhead').value = getLetterhead();
+  byId('logoStatus').textContent = getLogo() ? 'Logo saved locally.' : 'No logo saved.';
+}
+function clearLetterhead(){
+  localStorage.removeItem('irjustify_letterhead');
+  localStorage.removeItem('irjustify_logo');
+  byId('letterhead').value=''; byId('logoStatus').textContent='No logo saved.';
+  alert('Letterhead/logo cleared from this browser.');
+}
+function loadLogoFile(ev){
+  const f = ev.target.files && ev.target.files[0];
+  if(!f) return;
+  const r = new FileReader();
+  r.onload = () => { localStorage.setItem('irjustify_logo', r.result); byId('logoStatus').textContent = 'Logo saved locally ('+Math.round(String(r.result).length/1024)+' KB data URL).'; };
+  r.readAsDataURL(f);
+}
+
+function collectCase(includePHI){
+  const ids = ['letterType','date','patientName','ageSex','policy','insurer','diagnosis','icd','procCode','clinical','imaging','failed','rationale','urgency','doctor','denial','denialText','gipsa','denialRef','escalationNote'];
+  const phi = new Set(['patientName','ageSex','policy','denialRef']);
+  const out = { version: DB_VERSION, exportedAt: new Date().toISOString(), procedureId: byId('procedure').value, includePHI: !!includePHI, fields:{} };
+  ids.forEach(id=>{
+    if(!includePHI && phi.has(id)) { out.fields[id] = ''; return; }
+    out.fields[id] = v(id);
+  });
+  return out;
+}
+
+function exportCaseJSON(){
+  const includePHI = byId('includePHI').checked;
+  if(includePHI && !confirm('Export will include patient identifiers (name/age-sex/policy/denial ref). Continue?')) return;
+  const data = collectCase(includePHI);
+  const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `ir-justify-case-${(data.fields.date||new Date().toISOString().slice(0,10))}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function importCaseJSON(ev){
+  const f = ev.target.files && ev.target.files[0];
+  if(!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try{
+      const data = JSON.parse(r.result);
+      const fields = data.fields || data;
+      if(data.procedureId){ byId('procedure').value = data.procedureId; onProcChange(); }
+      Object.keys(fields).forEach(id=>{ const el = byId(id); if(el && typeof fields[id] === 'string') el.value = fields[id]; });
+      onProcChange();
+      alert('Case JSON imported locally. Review all fields before generating.');
+    }catch(e){ alert('Could not import JSON: '+e.message); }
+    ev.target.value='';
+  };
+  r.readAsText(f);
+}
+
+function buildEvidencePackHTML(){
+  const p = getProc();
+  const letter = byId('letter').textContent || '';
+  const handout = byId('handout').textContent || '';
+  const letterhead = getLetterhead();
+  const logo = getLogo();
+  const guidelines = (p.guidelines||[]).map(g=>`<li><b>${esc(g.org)}:</b> <a href="${esc(g.url)}">${esc(g.title)}</a> ${g.year?`(${esc(g.year)})`:''} ${g.strength?`[${esc(g.strength)}]`:''} ${g.note?`<br><span class="small">${esc(g.note)}</span>`:''}</li>`).join('');
+  const attachments = (p.attachments||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+  const denials = (p.denials||[]).map(d=>`<li><b>${esc(d)}:</b> ${esc((p.rebuttals&&p.rebuttals[d])||'')}</li>`).join('');
+  const lh = letterhead ? `<div style="white-space:pre-wrap;font-size:12px;margin-bottom:8px">${esc(letterhead)}</div>` : '';
+  const logoImg = logo ? `<img src="${logo}" alt="logo" style="max-height:80px;max-width:220px;display:block;margin-bottom:8px">` : '';
+  return `<!doctype html><html><head><meta charset="utf-8"><title>IR Justify Evidence Pack</title>
+  <style>body{font-family:Arial,sans-serif;margin:24px;color:#111;line-height:1.45} h1{font-size:20px;margin:0 0 6px} h2{font-size:15px;margin-top:18px} pre{white-space:pre-wrap;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:#f7f7f7;padding:12px;border:1px solid #ddd;border-radius:6px} .small{color:#555;font-size:12px} ul{margin-top:6px} .box{border:1px solid #ddd;padding:10px;border-radius:6px;margin:8px 0} @media print{.noprint{display:none}}</style></head><body>
+  <div class="noprint"><button onclick="window.print()">Print / Save PDF</button> <span class="small">Use browser Print -> Save as PDF.</span></div>
+  ${logoImg}${lh}
+  <h1>IR Justify (India) — Evidence Pack</h1>
+  <div class="small">Generated locally ${esc(new Date().toLocaleString())} | DB v${esc(DB_VERSION)} (${esc(DB_UPDATED)}) | Procedure: ${esc(p.name)}</div>
+  <h2>1. Justification Letter</h2>
+  <pre>${esc(letter)}</pre>
+  <h2>2. Evidence / Guideline Links</h2>
+  <ul>${guidelines}</ul>
+  <h2>3. Denial Rebuttal Points</h2>
+  <ul>${denials}</ul>
+  <h2>4. Attachments Checklist</h2>
+  <ul>${attachments}</ul>
+  <h2>5. India Cashless / Escalation Checklist</h2>
+  <ul>
+    <li>Get denial in writing with reason, date/time, and name/designation.</li>
+    <li>Submit reconsideration with letter + evidence + missing documents (24-48h where possible).</li>
+    <li>For cashless denial: record reason at TPA desk; proceed on reimbursement basis if clinically needed.</li>
+    <li>Escalate to insurer GRO, then IRDAI Bima Bharosa/IGMS, then Insurance Ombudsman if unresolved.</li>
+    <li>Confirm GIPSA/non-GIPSA package mapping and hospital estimate.</li>
+  </ul>
+  <h2>6. Patient Handout (optional)</h2>
+  <pre>${esc(handout)}</pre>
+  <div class="small">Disclaimer: Documentation aid only. Clinician must verify all facts/codes/guideline versions/payer policy. No PHI uploaded by app.</div>
+  </body></html>`;
+}
+
+function exportEvidencePack(){
+  const html = buildEvidencePackHTML();
+  const w = window.open('', '_blank');
+  if(!w){ alert('Popup blocked. Allow popups to export/print the evidence pack.'); return; }
+  w.document.open(); w.document.write(html); w.document.close();
+}
+function printLetterOnly(){ window.print(); }
+
+async function tryLoadExternalDB(){
+  // Versioned DB update: fetch static JSON if hosted (GitHub Pages). Falls back to embedded DB.
+  try{
+    const res = await fetch('./guidelines-db.json', {cache:'no-store'});
+    if(!res.ok) throw new Error('no external db');
+    const data = await res.json();
+    const procs = Array.isArray(data) ? data : data.procedures;
+    if(Array.isArray(procs) && procs.length >= 10){
+      // Basic shape check
+      if(procs[0].id && procs[0].name && procs[0].guidelines){
+        PROCEDURES.splice(0, PROCEDURES.length, ...procs);
+        DB_SOURCE = 'external guidelines-db.json';
+        if(data.version) { /* keep constant but show */ }
+        window.__IR_DB_META = data;
+        console.log('Loaded external guidelines-db.json', data.version || '', procs.length);
+      }
+    }
+  }catch(e){ /* offline/file:// or not found: use embedded */ }
+}
+
+
 let webllm = null;
 let engine = null;
 let pdfjsLib = null;
