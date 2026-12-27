@@ -14,17 +14,22 @@ Indian IRs routinely face insurance pushback for standard procedures (PAE, UAE, 
 - Core generator works fully offline. AI assist needs a one-time model download (then cached) and a WebGPU-capable browser. No backend. No data storage.
 
 ## Run
-Just open `index.html` in any modern browser (Chrome/Edge/Firefox/Safari). 
+Just open `index.html` in any modern browser (Chrome/Edge/Firefox/Safari). For best results (and PWA/service-worker caching), serve the folder over HTTP:
+
+```bash
+python3 -m http.server 8080
+# then open http://localhost:8080
+```
 
 ### Deploy at scale (platform-agnostic)
 - Static hosting: GitHub Pages / Netlify / any S3 bucket / Nginx / Apache.
-- Air-gapped angio-suite PC: copy the single HTML file.
-- Docker:
-  ```bash
-  docker build -t ir-justify .
-  docker run -p 8080:80 ir-justify
-  ```
+- Air-gapped angio-suite PC: copy the folder (index.html, manifest.webmanifest, sw.js, icon.svg) or the single HTML for manual-only mode. Open via a local static server once to cache; after that the app shell works offline.
+- Docker (simple static serve): serve this folder with any static web server (e.g. nginx) or `python3 -m http.server`.
 - Raspberry Pi / any Linux: `python3 -m http.server 8080` in this folder.
+
+### Offline / air-gapped note
+- The app shell is PWA-cached by `sw.js` after first load (same-origin).
+- The on-device AI model weights (if you use AI Assist) are downloaded once and cached by the browser/WebLLM; after that AI can work offline on supported browsers. For fully air-gapped machines with no initial internet, use manual mode or a local runtime (Ollama/LM Studio/llama.cpp) and paste results.
 
 ## Optional: on-device AI assist (rejection PDF -> auto-draft)
 In the app, open "AI Assist (On-device)" from the top menu.
@@ -33,6 +38,7 @@ In the app, open "AI Assist (On-device)" from the top menu.
 - PDF text extraction: uses PDF.js locally in the browser (no upload).
 - AI extraction/drafting: uses WebLLM (MLC) to run a small open-source model in-browser via WebGPU.
 - Model weights are downloaded once from public hosting (HuggingFace/CDN) and cached by the browser. After caching, it can work offline (browser-dependent).
+- "Recommend for my device" button detects WebGPU/RAM (browser-reported) and pre-selects the best-fit model.
 - No rejection letter text or PHI is sent to any server by this app.
 
 ### On-device model options (pick by device)

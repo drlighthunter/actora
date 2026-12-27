@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IR Justify (India) - Insurance Justification Letter Generator</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
 :root{--bg:#0b1220;--card:#121b2e;--muted:#8ea0bf;--text:#e8eefc;--accent:#4fd1c5;--accent2:#7aa2ff;--warn:#f6ad55;--danger:#fc8181;--ok:#68d391;--line:#22314f}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,#0b1220,#0f1730);color:var(--text)}
@@ -141,8 +146,10 @@ input[type=file]{padding:8px}
     <div class="btns">
       <button class="primary" onclick="loadLocalModel()">Download / Load model</button>
       <button onclick="unloadLocalModel()">Unload model</button>
+      <button onclick="recommendModel()">Recommend for my device</button>
       <button onclick="showModelMenu()">View model guide</button>
     </div>
+    <div id="deviceRec" class="status" style="margin-top:6px"></div>
     <div class="progress"><div id="modelProgress"></div></div>
     <div id="modelStatus" class="status">No model loaded. Core letter generator works without AI.</div>
 
@@ -671,6 +678,84 @@ function onModelSelect(){
   const info = MODEL_INFO[v];
   byId('modelInfo').textContent = info ? `Selected: ${v} | Download: ${info.size} | Fit: ${info.ram}. ${info.note}` : (v==='custom' ? 'Enter a WebLLM-compatible MLC model ID.' : 'No AI model selected. Core generator works without AI.');
 }
+
+async function detectDeviceProfile(){
+  const mem = navigator.deviceMemory || null; // GB (approx, browser-reported)
+  const cores = navigator.hardwareConcurrency || null;
+  const webgpu = !!navigator.gpu;
+  let vramHint = null;
+  let adapterInfo = null;
+  if(webgpu){
+    try{
+      const adapter = await navigator.gpu.requestAdapter();
+      if(adapter){
+        vramHint = null;
+        if(adapter.requestAdapterInfo){
+          try { adapterInfo = await adapter.requestAdapterInfo(); } catch(e) { adapterInfo = null; }
+        }
+        // Some browsers expose limits
+        const limits = adapter.limits || {};
+        // maxBufferSize is not VRAM but gives a rough capability hint
+        vramHint = limits.maxBufferSize ? Math.round(limits.maxBufferSize/1024/1024) + 'MB maxBuffer' : null;
+      }
+    }catch(e){}
+  }
+  return {mem, cores, webgpu, vramHint, adapterInfo};
+}
+
+function pickRecommendedModel(profile){
+  const mem = profile.mem || 0;
+  const webgpu = profile.webgpu;
+  // Conservative recommendations
+  if(!webgpu){
+    return {id:'', reason:'WebGPU not detected. Use manual mode in-browser, or run a local runtime (Ollama/LM Studio/llama.cpp) and paste results. If you still want to try browser AI, Chrome/Edge with WebGPU enabled is required.'};
+  }
+  if(mem && mem <= 4){
+    return {id:'SmolLM2-360M-Instruct-q4f16_1-MLC', reason:'Low memory device detected (<=4 GB). SmolLM2-360M is the safest fit (small download, lowest RAM).'};
+  }
+  if(mem && mem <= 6){
+    return {id:'SmolLM2-360M-Instruct-q4f16_1-MLC', reason:'~4-6 GB RAM detected. SmolLM2-360M recommended for reliability; try Llama-3.2-1B if it runs smoothly.'};
+  }
+  if(mem && mem <= 8){
+    return {id:'Llama-3.2-1B-Instruct-q4f16_1-MLC', reason:'~8 GB RAM detected. Llama-3.2-1B is a good balance. Qwen2.5-1.5B may also work if GPU/RAM headroom is good.'};
+  }
+  if(mem && mem <= 12){
+    return {id:'Qwen2.5-1.5B-Instruct-q4f16_1-MLC', reason:'8-12 GB RAM detected. Qwen2.5-1.5B recommended for structured extraction. Phi-3.5-mini may work on stronger GPUs.'};
+  }
+  if(mem && mem > 12){
+    return {id:'Phi-3.5-mini-instruct-q4f16_1-MLC', reason:'12+ GB RAM detected. Phi-3.5-mini should give best quality among listed models (needs WebGPU-capable GPU).'};
+  }
+  // Unknown memory
+  return {id:'Llama-3.2-1B-Instruct-q4f16_1-MLC', reason:'RAM not reported by browser. Defaulting to Llama-3.2-1B as a balanced choice. If load fails, step down to SmolLM2-360M.'};
+}
+
+async function recommendModel(){
+  const el = byId('deviceRec');
+  el.textContent = 'Detecting device capabilities...';
+  const p = await detectDeviceProfile();
+  const rec = pickRecommendedModel(p);
+  const parts = [];
+  parts.push('Device check:');
+  parts.push('WebGPU: ' + (p.webgpu ? 'available' : 'NOT available'));
+  parts.push('RAM (browser-reported): ' + (p.mem ? p.mem + ' GB (approx)' : 'unknown'));
+  parts.push('CPU cores: ' + (p.cores || 'unknown'));
+  if(p.adapterInfo && (p.adapterInfo.description || p.adapterInfo.vendor)){
+    parts.push('GPU: ' + [p.adapterInfo.vendor, p.adapterInfo.architecture, p.adapterInfo.description, p.adapterInfo.device].filter(Boolean).join(' / '));
+  }
+  parts.push('');
+  if(rec.id){
+    parts.push('Recommended model: ' + rec.id);
+    byId('modelSelect').value = rec.id;
+    onModelSelect();
+  } else {
+    parts.push('Recommended: Manual mode (no browser AI)');
+  }
+  parts.push('Why: ' + rec.reason);
+  parts.push('');
+  parts.push('Tip: if the recommended model fails to load, step down one size (Phi -> Qwen/Smol1.7B -> Llama1B -> Smol360M).');
+  el.textContent = parts.join('\n');
+}
+
 function setModelStatus(msg, pct){
   byId('modelStatus').textContent = msg;
   if(typeof pct==='number'){ byId('modelProgress').style.width = Math.max(0,Math.min(100,pct))+'%'; }
@@ -928,6 +1013,15 @@ function applyExtractedData(data, rejection){
 
 onModelSelect();
 init();
+
+// Register service worker for offline/air-gapped caching (PWA-style)
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('./sw.js').then((reg)=>{
+      console.log('SW registered', reg.scope);
+    }).catch(err=>console.log('SW registration failed', err));
+  });
+}
 </script>
 </body>
 </html>
