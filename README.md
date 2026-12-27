@@ -7,10 +7,11 @@ Indian IRs routinely face insurance pushback for standard procedures (PAE, UAE, 
 
 ## What it does
 - Procedure picker with built-in evidence database (guideline links from CIRSE, SIR, ACR/others) and common denial-rebuttal points.
-- Patient/case form (no PHI leaves the browser; nothing is uploaded).
+- Patient/case form (no PHI leaves the browser; nothing is uploaded by the app).
 - One-click generation of a printable/copyable justification letter tailored to: insurer/TPA, pre-auth or appeal, clinical indication, failed conservative therapy, imaging/labs, urgency.
 - On-demand "evidence pack" for the selected procedure: guideline links + key talking points + suggested attachments checklist.
-- Works fully offline after first load. No LLM calls. No backend. No data storage.
+- Optional on-device AI assist (WebGPU, browser-local): upload a rejection letter PDF, extract text locally, and use a small open-source LLM to auto-extract key details and draft an appeal.
+- Core generator works fully offline. AI assist needs a one-time model download (then cached) and a WebGPU-capable browser. No backend. No data storage.
 
 ## Run
 Just open `index.html` in any modern browser (Chrome/Edge/Firefox/Safari). 
@@ -25,10 +26,34 @@ Just open `index.html` in any modern browser (Chrome/Edge/Firefox/Safari).
   ```
 - Raspberry Pi / any Linux: `python3 -m http.server 8080` in this folder.
 
+## Optional: on-device AI assist (rejection PDF -> auto-draft)
+In the app, open "AI Assist (On-device)" from the top menu.
+
+### How it works
+- PDF text extraction: uses PDF.js locally in the browser (no upload).
+- AI extraction/drafting: uses WebLLM (MLC) to run a small open-source model in-browser via WebGPU.
+- Model weights are downloaded once from public hosting (HuggingFace/CDN) and cached by the browser. After caching, it can work offline (browser-dependent).
+- No rejection letter text or PHI is sent to any server by this app.
+
+### On-device model options (pick by device)
+- SmolLM2-360M-Instruct (q4f16) ~250 MB: 2-4 GB RAM, phones/old laptops, fastest, basic extraction.
+- Llama-3.2-1B-Instruct (q4f16) ~700 MB: 4-8 GB RAM, good balance.
+- Qwen2.5-1.5B-Instruct (q4f16) ~1.0 GB: 8 GB RAM, strong structured extraction.
+- SmolLM2-1.7B-Instruct (q4f16) ~1.0 GB: 8 GB RAM, better reasoning.
+- Gemma-2-2B-it (q4f16) ~1.6 GB: 8 GB+ RAM, decent GPU recommended.
+- Phi-3.5-mini-instruct (q4f16) ~2.2 GB: 8-16 GB RAM / decent GPU, best quality among these.
+
+If WebGPU is unavailable or the device is too weak, the app falls back to heuristic extraction and you can still generate the letter manually.
+
+### Manual local-runtime option (no browser WebGPU)
+Run a local model with Ollama/LM Studio/llama.cpp and paste the rejection text. Example prompt:
+"Extract insurer/TPA, patient ref, policy/claim/UHID, diagnosis, procedure mentioned, denial reason, and 3 rebuttal points from this rejection letter. Return JSON."
+
 ## Safety / compliance
 - Decision-support and documentation aid only. Not medical advice. Not a payer guarantee.
 - Clinician must verify clinical facts, coding, and current local payer policy (IRDAI/GIPSA/insurer-specific).
-- No PHI is transmitted; all generation happens client-side.
+- No PHI is transmitted by the app; generation happens client-side.
+- AI output may be imperfect — always review before submission.
 - Guideline links point to public society pages; verify latest version before submission.
 
 ## Extend the database
