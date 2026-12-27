@@ -2,8 +2,8 @@
 
 A self-contained, offline, platform-agnostic web app that helps Indian Interventional Radiologists generate evidence-backed insurance / TPA prior-authorization and appeal justification letters.
 
-**Live app (GitHub Pages):** https://drlighthunter.github.io/ir-justify-india/  
-**Repo:** https://github.com/drlighthunter/ir-justify-india
+**Live app (GitHub Pages):** https://drlighthunter.github.io/actora/  
+**Repo:** https://github.com/drlighthunter/actora
 
 ## Why
 Indian IRs routinely face insurance pushback for standard procedures (PAE, UAE, TARE/Y-90, TACE, varicose ablation, ablation, embolization, drains, stenting etc.) with denials like "experimental", "cosmetic", "not medically necessary", or "not standard of care". The evidence exists (CIRSE/SIR/NICE/ESVS/AASLD/EASL/KDOQI/multi-society guidelines) but assembling it per case is slow.
@@ -24,7 +24,7 @@ Indian IRs routinely face insurance pushback for standard procedures (PAE, UAE, 
 ## Quick usage guide
 
 ### 1) Open the app
-- **Online:** https://drlighthunter.github.io/ir-justify-india/
+- **Online:** https://drlighthunter.github.io/actora/
 - **Local/offline:** open `index.html` in a modern browser, or serve the folder (recommended for PWA/offline caching):
   ```bash
   python3 -m http.server 8080
