@@ -1,7 +1,7 @@
 {
-  "name": "ir-justify-india",
+  "name": "actora-india",
   "version": "2.0.1",
-  "description": "IR Justify (India) desktop app",
+  "description": "Actora (India) desktop app",
   "main": "desktop/main.js",
   "author": "drlighthunter",
   "license": "MIT",
@@ -15,7 +15,7 @@
   },
   "build": {
     "appId": "com.drlighthunter.irjustify",
-    "productName": "IR Justify India",
+    "productName": "Actora India",
     "files": [
       "index.html",
       "guidelines-db.json",
@@ -37,7 +37,7 @@
           "arch": ["x64"]
         }
       ],
-      "artifactName": "IR-Justify-Setup-${version}.${ext}"
+      "artifactName": "Actora-Setup-${version}.${ext}"
     },
     "nsis": {
       "oneClick": false,

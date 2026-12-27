@@ -1,4 +1,4 @@
-# IR Justify (India) — Insurance Justification Letter Generator for Interventional Radiology
+# Actora (India) — Insurance Justification Letter Generator for Interventional Radiology
 
 A self-contained, offline, platform-agnostic web app that helps Indian Interventional Radiologists generate evidence-backed insurance / TPA prior-authorization and appeal justification letters.
 

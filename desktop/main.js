@@ -5,7 +5,7 @@ function createWindow() {
   const win = new BrowserWindow({
     width: 1400,
     height: 900,
-    title: 'IR Justify (India)',
+    title: 'Actora (India)',
     webPreferences: { contextIsolation: true, nodeIntegration: false }
   });
   win.loadFile(path.join(__dirname, '..', 'index.html'));

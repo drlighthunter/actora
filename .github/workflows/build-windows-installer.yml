@@ -34,7 +34,7 @@ jobs:
       - name: Upload installer artifact
         uses: actions/upload-artifact@v4
         with:
-          name: IR-Justify-Windows-Installer
+          name: Actora-Windows-Installer
           path: dist/*.exe
 
       - name: Attach to release

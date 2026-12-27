@@ -1,6 +1,6 @@
 {
-  "name": "IR Justify (India)",
-  "short_name": "IR Justify",
+  "name": "Actora (India)",
+  "short_name": "Actora",
   "description": "Offline insurance/TPA justification letter generator for Interventional Radiology (India) with optional on-device AI assist.",
   "start_url": "./index.html",
   "scope": "./",

@@ -1,7 +1,7 @@
-/* IR Justify service worker: enables offline/air-gapped use after first load.
+/* Actora service worker: enables offline/air-gapped use after first load.
    Caches app shell. Does NOT cache model weights (those are managed by browser/WebLLM cache).
 */
-const CACHE_NAME = 'ir-justify-v5';
+const CACHE_NAME = 'actora-v5';
 const APP_SHELL = [
   './',
   './index.html',

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IR Justify (India) - Insurance Justification Letter Generator</title>
+<title>Actora (India) - Insurance Justification Letter Generator</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b1220">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -95,7 +95,7 @@ input[type=checkbox]{width:auto;margin-right:8px;accent-color:var(--accent)}
 </head>
 <body>
 <header>
-  <div class="eyebrow">IR Justify · India</div>
+  <div class="eyebrow">Actora · India</div>
   <h1>Insurance justification, without the scramble.</h1>
   <div class="sub">A local-first workspace for interventional radiologists to generate pre-auth, appeal, and retrospective authorization letters with evidence links. No PHI upload. Verify clinical, coding, and payer details before submission.</div>
   <div class="menu-bar">
@@ -309,7 +309,7 @@ input[type=checkbox]{width:auto;margin-right:8px;accent-color:var(--accent)}
     </div>
   </div>
 </div>
-<div class="footer">IR Justify (India) v1.0 — local-only documentation aid. Not medical advice. Not a payer guarantee. Verify against current society guidelines and insurer/IRDAI/GIPSA policy. © MIT.</div>
+<div class="footer">Actora (India) v1.0 — local-only documentation aid. Not medical advice. Not a payer guarantee. Verify against current society guidelines and insurer/IRDAI/GIPSA policy. © MIT.</div>
 <script>
 // Evidence DB: public guideline links (verify current version before submission).
 // Notes are general, evidence-oriented talking points; clinician must confirm applicability.
@@ -2840,7 +2840,7 @@ ${doctor}
 ${consultantReg ? 'Reg no.: '+consultantReg+'\n' : ''}(Interventional Radiologist / Treating Physician)
 
 --
-Generated locally using IR Justify (India) documentation aid. Clinician to verify final content, coding, and payer-specific requirements.`;
+Generated locally using Actora (India) documentation aid. Clinician to verify final content, coding, and payer-specific requirements.`;
   byId('letter').textContent = letter;
 }
 
@@ -3109,7 +3109,7 @@ function exportCaseJSON(){
   const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `ir-justify-case-${(data.fields.date||new Date().toISOString().slice(0,10))}.json`;
+  a.download = `actora-case-${(data.fields.date||new Date().toISOString().slice(0,10))}.json`;
   a.click();
   URL.revokeObjectURL(a.href);
 }
@@ -3143,11 +3143,11 @@ function buildEvidencePackHTML(){
   const denials = (p.denials||[]).map(d=>`<li><b>${esc(d)}:</b> ${esc((p.rebuttals&&p.rebuttals[d])||'')}</li>`).join('');
   const lh = letterhead ? `<div style="white-space:pre-wrap;font-size:12px;margin-bottom:8px">${esc(letterhead)}</div>` : '';
   const logoImg = logo ? `<img src="${logo}" alt="logo" style="max-height:80px;max-width:220px;display:block;margin-bottom:8px">` : '';
-  return `<!doctype html><html><head><meta charset="utf-8"><title>IR Justify Evidence Pack</title>
+  return `<!doctype html><html><head><meta charset="utf-8"><title>Actora Evidence Pack</title>
   <style>body{font-family:Arial,sans-serif;margin:24px;color:#111;line-height:1.45} h1{font-size:20px;margin:0 0 6px} h2{font-size:15px;margin-top:18px} pre{white-space:pre-wrap;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:#f7f7f7;padding:12px;border:1px solid #ddd;border-radius:6px} .small{color:#555;font-size:12px} ul{margin-top:6px} .box{border:1px solid #ddd;padding:10px;border-radius:6px;margin:8px 0} @media print{.noprint{display:none}}</style></head><body>
   <div class="noprint"><button onclick="window.print()">Print / Save PDF</button> <span class="small">Use browser Print -> Save as PDF.</span></div>
   ${logoImg}${lh}
-  <h1>IR Justify (India) — Evidence Pack</h1>
+  <h1>Actora (India) — Evidence Pack</h1>
   <div class="small">Generated locally ${esc(new Date().toLocaleString())} | DB v${esc(window.__IR_DB_VERSION||DB_VERSION)} (${esc(window.__IR_DB_UPDATED||DB_UPDATED)}) | Procedure: ${esc(p.name)}</div>
   <h2>1. Justification Letter</h2>
   <pre>${esc(letter)}</pre>
@@ -3178,7 +3178,7 @@ function exportEvidencePack(){
   // Popup blocked fallback: download HTML
   const blob = new Blob([html], {type:'text/html'});
   const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob); a.download='ir-justify-evidence-pack.html'; a.click();
+  a.href=URL.createObjectURL(blob); a.download='actora-evidence-pack.html'; a.click();
   URL.revokeObjectURL(a.href);
   alert('Popup blocked - downloaded evidence pack HTML instead. Open it and Print/Save as PDF.');
 }
