@@ -126,7 +126,7 @@ input[type=checkbox]{width:auto;margin-right:8px}
     <h2 style="margin-top:14px">2) Patient / Claim details (kept local)</h2>
     <div class="row">
       <div><label>Letter type</label>
-        <select id="letterType"><option>Pre-authorization / Cashless request</option><option>Appeal against denial</option><option>Reconsideration / Second review</option><option>Medical necessity certificate</option></select></div>
+        <select id="letterType"><option>Pre-authorization / Cashless request</option><option>Appeal against denial</option><option>Reconsideration / Second review</option><option>Retrospective authorization / emergency claim</option><option>Medical necessity certificate</option></select></div>
       <div><label>Date</label><input id="date" type="date"></div>
     </div>
     <div class="row">
@@ -964,8 +964,10 @@ async function init(){
   const dl=byId('denial');
   COMMON_DENIALS.forEach(x=>{const o=document.createElement('option');o.value=x;o.textContent=x;dl.appendChild(o)});
   loadLetterhead();
-  const draftRaw = localStorage.getItem('irjustify_draft');
-  if(draftRaw){ try{ const d=JSON.parse(draftRaw); const ds=byId('draftStatus'); if(ds) ds.textContent='Local draft available ('+(d.savedAt||d.exportedAt||'saved')+'). Click Restore draft to load.'; }catch(e){} }
+  try{
+    const draftRaw = localStorage.getItem('irjustify_draft');
+    if(draftRaw){ const d=JSON.parse(draftRaw); const ds=byId('draftStatus'); if(ds) ds.textContent='Local draft available ('+(d.savedAt||d.exportedAt||'saved')+'). Click Restore draft to load.'; }
+  }catch(e){ /* storage blocked/unavailable */ }
   await tryLoadExternalDB();
   renderProcList();
   onProcChange();
@@ -1152,10 +1154,9 @@ Generated locally using IR Justify (India) documentation aid. Clinician to verif
 
 function copyLetter(){
   const t = byId('letter').textContent;
-  navigator.clipboard.writeText(t).then(()=>alert('Letter copied to clipboard.')).catch(()=>{
-    const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
-    const ok=document.execCommand('copy'); ta.remove(); alert(ok?'Letter copied.':'Copy failed - please select and copy manually.');
-  });
+  const fallback=()=>{ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); const ok=document.execCommand('copy'); ta.remove(); alert(ok?'Letter copied.':'Copy failed - please select and copy manually.'); };
+  try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(()=>alert('Letter copied to clipboard.')).catch(fallback); } else fallback(); }
+  catch(e){ fallback(); }
 }
 function resetForm(){
   ['patientName','ageSex','policy','insurer','diagnosis','icd','procCode','clinical','imaging','failed','rationale','doctor','denialText','gipsa','denialRef','escalationNote'].forEach(id=>byId(id).value='');
@@ -1265,14 +1266,13 @@ ${procName} ಇದು ಇಂಟರ್ವೆನ್ಷನಲ್ ರೇಡಿಯಾ
 
 function copyHandout(){
   const t = byId('handout') ? byId('handout').textContent : '';
-  navigator.clipboard.writeText(t).then(()=>alert('Handout copied to clipboard.')).catch(()=>{
-    const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
-    const ok=document.execCommand('copy'); ta.remove(); alert(ok?'Handout copied.':'Copy failed - please select and copy manually.');
-  });
+  const fallback=()=>{ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); const ok=document.execCommand('copy'); ta.remove(); alert(ok?'Handout copied.':'Copy failed - please select and copy manually.'); };
+  try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(()=>alert('Handout copied to clipboard.')).catch(fallback); } else fallback(); }
+  catch(e){ fallback(); }
 }
 function clearAllCaseData(){
-  if(!confirm('Clear all case data from this page (including rejection text/draft)? Letterhead/logo saved in localStorage will also be cleared. Continue?')) return;
-  localStorage.removeItem('irjustify_draft');
+  if(!confirm('Clear all case data from this page (including identifiers, rejection text, draft, letterhead/logo)? Continue?')) return;
+  try{ localStorage.removeItem('irjustify_draft'); }catch(e){}
   clearLetterhead();
   resetForm();
   const ds=byId('draftStatus'); if(ds) ds.textContent='Local draft cleared.';
@@ -1280,30 +1280,41 @@ function clearAllCaseData(){
 }
 
 function saveDraft(){
-  const data = collectCase(byId('includePHI') && byId('includePHI').checked);
-  data.savedAt = new Date().toISOString();
-  localStorage.setItem('irjustify_draft', JSON.stringify(data));
-  const ds=byId('draftStatus'); if(ds) ds.textContent='Draft saved locally at '+new Date().toLocaleString()+' (PHI '+(data.includePHI?'included':'excluded')+').';
+  try{
+    const data = collectCase(byId('includePHI') && byId('includePHI').checked);
+    data.savedAt = new Date().toISOString();
+    localStorage.setItem('irjustify_draft', JSON.stringify(data));
+    const ds=byId('draftStatus'); if(ds) ds.textContent='Draft saved locally at '+new Date().toLocaleString()+' (PHI '+(data.includePHI?'included':'excluded')+').';
+    return true;
+  }catch(e){
+    const ds=byId('draftStatus'); if(ds) ds.textContent='Could not save draft (storage blocked/full).';
+    return false;
+  }
 }
 function restoreDraft(){
-  const raw = localStorage.getItem('irjustify_draft');
-  if(!raw){ alert('No local draft found.'); return; }
   try{
+    const raw = localStorage.getItem('irjustify_draft');
+    if(!raw){ alert('No local draft found.'); return; }
     const data = JSON.parse(raw);
     const fields = data.fields||{};
     if(data.procedureId){ byId('procedure').value = data.procedureId; onProcChange(); }
     Object.keys(fields).forEach(id=>{ const el=byId(id); if(el && typeof fields[id]==='string') el.value=fields[id]; });
     onProcChange();
     const ds=byId('draftStatus'); if(ds) ds.textContent='Draft restored from '+(data.savedAt||data.exportedAt||'saved copy')+'. Review before generating.';
-  }catch(e){ alert('Could not restore draft: '+e.message); }
+  }catch(e){ alert('Could not restore draft: '+(e&&e.message?e.message:e)); }
 }
 function fillEmergencyMinimum(){
   byId('urgency').value='Emergency / limb or life saving';
-  byId('letterType').value='Reconsideration / Second review';
+  byId('letterType').value='Retrospective authorization / emergency claim';
+  const dl=byId('denial');
+  if(dl && [...dl.options].some(o=>o.value==='Lack of pre-authorization (emergency/retrospective)')) dl.value='Lack of pre-authorization (emergency/retrospective)';
   if(!v('rationale')) byId('rationale').value='Emergency/life- or limb-saving IR procedure performed/required. Delay would risk deterioration, organ loss, major morbidity, or death. Minimally invasive IR management was clinically indicated.';
   if(!v('escalationNote')) byId('escalationNote').value='Emergency case: pre-auth could not be completed before life/limb-saving treatment. Requesting retrospective authorization/reconsideration. Written denial/ref details to be attached if received.';
   generate();
   saveDraft();
+  // focus first missing essential
+  const essentials=['patientName','insurer','diagnosis','policy','procDateTime'];
+  for(const id of essentials){ const el=byId(id); if(el && !el.value.trim()){ el.focus(); break; } }
   scrollToId('letter');
 }
 
@@ -1328,16 +1339,17 @@ function setDbVersionLabel(){
 function getLetterhead(){ return localStorage.getItem('irjustify_letterhead') || ''; }
 function getLogo(){ return localStorage.getItem('irjustify_logo') || ''; }
 function saveLetterhead(){
-  localStorage.setItem('irjustify_letterhead', byId('letterhead').value || '');
-  alert('Letterhead saved locally in this browser.');
+  try{ localStorage.setItem('irjustify_letterhead', byId('letterhead').value || ''); alert('Letterhead saved locally in this browser.'); }
+  catch(e){ alert('Could not save letterhead (storage blocked/full).'); }
 }
 function loadLetterhead(){
-  byId('letterhead').value = getLetterhead();
-  byId('logoStatus').textContent = getLogo() ? 'Logo saved locally.' : 'No logo saved.';
+  try{
+    byId('letterhead').value = getLetterhead();
+    byId('logoStatus').textContent = getLogo() ? 'Logo saved locally.' : 'No logo saved.';
+  }catch(e){ const ds=byId('logoStatus'); if(ds) ds.textContent='Could not read localStorage (storage blocked).'; }
 }
 function clearLetterhead(){
-  localStorage.removeItem('irjustify_letterhead');
-  localStorage.removeItem('irjustify_logo');
+  try{ localStorage.removeItem('irjustify_letterhead'); localStorage.removeItem('irjustify_logo'); }catch(e){}
   byId('letterhead').value=''; byId('logoStatus').textContent='No logo saved.';
   alert('Letterhead/logo cleared from this browser.');
 }
@@ -1358,7 +1370,8 @@ function loadLogoFile(ev){
 function collectCase(includePHI){
   const ids = ['letterType','date','patientName','ageSex','policy','insurer','mrn','claimMode','diagnosis','icd','procCode','clinical','imaging','failed','rationale','urgency','doctor','denial','denialText','gipsa','denialRef','denialDateTime','consultantReg','escalationNote','procDateTime','intimationRef'];
   const phi = new Set(['patientName','ageSex','policy','mrn','denialRef','intimationRef']);
-  const out = { version: DB_VERSION, exportedAt: new Date().toISOString(), procedureId: byId('procedure').value, includePHI: !!includePHI, fields:{} };
+  const ver = window.__IR_DB_VERSION || DB_VERSION;
+  const out = { version: ver, exportedAt: new Date().toISOString(), procedureId: byId('procedure').value, includePHI: !!includePHI, fields:{} };
   ids.forEach(id=>{
     if(!includePHI && phi.has(id)) { out.fields[id] = ''; return; }
     out.fields[id] = v(id);
@@ -1412,7 +1425,7 @@ function buildEvidencePackHTML(){
   <div class="noprint"><button onclick="window.print()">Print / Save PDF</button> <span class="small">Use browser Print -> Save as PDF.</span></div>
   ${logoImg}${lh}
   <h1>IR Justify (India) — Evidence Pack</h1>
-  <div class="small">Generated locally ${esc(new Date().toLocaleString())} | DB v${esc(DB_VERSION)} (${esc(DB_UPDATED)}) | Procedure: ${esc(p.name)}</div>
+  <div class="small">Generated locally ${esc(new Date().toLocaleString())} | DB v${esc(window.__IR_DB_VERSION||DB_VERSION)} (${esc(window.__IR_DB_UPDATED||DB_UPDATED)}) | Procedure: ${esc(p.name)}</div>
   <h2>1. Justification Letter</h2>
   <pre>${esc(letter)}</pre>
   <h2>2. Evidence / Guideline Links</h2>
@@ -1448,8 +1461,10 @@ function exportEvidencePack(){
 }
 function printLetterOnly(){
   document.body.classList.add('print-letter-only');
+  const cleanup=()=>{ document.body.classList.remove('print-letter-only'); window.removeEventListener('afterprint', cleanup); };
+  window.addEventListener('afterprint', cleanup);
   window.print();
-  setTimeout(()=>document.body.classList.remove('print-letter-only'), 500);
+  setTimeout(cleanup, 1000);
 }
 
 async function tryLoadExternalDB(){
