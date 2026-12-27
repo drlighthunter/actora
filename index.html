@@ -117,9 +117,19 @@ input[type=file]{padding:8px}
     <select id="denial"><option value="">-- select common denial reason --</option></select>
     <label>Custom denial text (paste insurer wording, optional)</label>
     <textarea id="denialText" placeholder="Paste the insurer/TPA denial reason here..."></textarea>
+
+    <h2 style="margin-top:14px">2b) India payer/admin fields (optional)</h2>
+    <div class="row">
+      <div><label>GIPSA / package mapping (placeholder)</label><input id="gipsa" placeholder="e.g., GIPSA package / non-GIPSA / hospital package (verify)"></div>
+      <div><label>Pre-auth / denial ref no.</label><input id="denialRef" placeholder="Pre-auth no. / denial ref / TAT details"></div>
+    </div>
+    <label>IRDAI grievance / escalation note (optional)</label>
+    <textarea id="escalationNote" placeholder="e.g., Written denial received on [date]; grievance filed with insurer GRO on [date]; will escalate to IRDAI Bima Bharosa / Insurance Ombudsman if unresolved."></textarea>
     <div class="btns">
       <button class="primary" onclick="generate()">Generate letter</button>
+      <button onclick="generateHandout()">Generate patient handout (EN/HI/KN)</button>
       <button onclick="copyLetter()">Copy letter</button>
+      <button onclick="copyHandout()">Copy handout</button>
       <button onclick="window.print()">Print / Save PDF</button>
       <button onclick="resetForm()">Reset</button>
     </div>
@@ -221,6 +231,11 @@ input[type=file]{padding:8px}
         <h2>5) Attachments checklist & Indian payer tips</h2>
         <div id="tips"></div>
       </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h2>7) Patient-facing handout (optional, bilingual)</h2>
+      <div class="small" style="margin-bottom:8px">Simple explanation for patient/family (English + simple Hindi + simple Kannada). Verify and adapt to the actual case; not a consent form.</div>
+      <div id="handout" class="handout">Click "Generate patient handout (EN/HI/KN)" to create a simple explanation.</div>
     </div>
   </div>
 </div>
@@ -968,7 +983,7 @@ function renderTips(p){
     <div class="banner warnbox" style="margin-top:10px"><b>Disclaimer:</b> Documentation aid only. Clinician is responsible for accuracy, consent, coding, and confirming current local payer policy and guideline versions.</div>`;
 }
 
-function v(id){return (byId(id).value||'').trim()}
+function v(id){const el=byId(id); return el?((el.value||'').trim()):''}
 function line(label,val){return val?`${label}: ${val}\n`:''}
 
 function generate(){
@@ -1064,7 +1079,8 @@ Generated locally using IR Justify (India) documentation aid. Clinician to verif
 function copyLetter(){
   const t = byId('letter').textContent;
   navigator.clipboard.writeText(t).then(()=>alert('Letter copied to clipboard.')).catch(()=>{
-    const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); alert('Letter copied.');
+    const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
+    const ok=document.execCommand('copy'); ta.remove(); alert(ok?'Letter copied.':'Copy failed - please select and copy manually.');
   });
 }
 function resetForm(){
@@ -1174,9 +1190,10 @@ ${procName} ಇದು ಇಂಟರ್ವೆನ್ಷನಲ್ ರೇಡಿಯಾ
 }
 
 function copyHandout(){
-  const t = byId('handout').textContent;
+  const t = byId('handout') ? byId('handout').textContent : '';
   navigator.clipboard.writeText(t).then(()=>alert('Handout copied to clipboard.')).catch(()=>{
-    const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); alert('Handout copied.');
+    const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
+    const ok=document.execCommand('copy'); ta.remove(); alert(ok?'Handout copied.':'Copy failed - please select and copy manually.');
   });
 }
 // --- Phase 3: case export/import, letterhead, evidence-pack bundle, versioned DB ---
@@ -1186,7 +1203,9 @@ let DB_SOURCE = 'embedded';
 
 function setDbVersionLabel(){
   const el = byId('dbVersion');
-  if(el) el.textContent = `${DB_SOURCE} | v${DB_VERSION} (${DB_UPDATED}) | ${PROCEDURES.length} procedures`;
+  const ver = window.__IR_DB_VERSION || DB_VERSION;
+  const upd = window.__IR_DB_UPDATED || DB_UPDATED;
+  if(el) el.textContent = `${DB_SOURCE} | v${ver} (${upd}) | ${PROCEDURES.length} procedures`;
 }
 
 function getLetterhead(){ return localStorage.getItem('irjustify_letterhead') || ''; }
@@ -1296,10 +1315,19 @@ function buildEvidencePackHTML(){
 function exportEvidencePack(){
   const html = buildEvidencePackHTML();
   const w = window.open('', '_blank');
-  if(!w){ alert('Popup blocked. Allow popups to export/print the evidence pack.'); return; }
-  w.document.open(); w.document.write(html); w.document.close();
+  if(w){ w.document.open(); w.document.write(html); w.document.close(); return; }
+  // Popup blocked fallback: download HTML
+  const blob = new Blob([html], {type:'text/html'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download='ir-justify-evidence-pack.html'; a.click();
+  URL.revokeObjectURL(a.href);
+  alert('Popup blocked - downloaded evidence pack HTML instead. Open it and Print/Save as PDF.');
 }
-function printLetterOnly(){ window.print(); }
+function printLetterOnly(){
+  document.body.classList.add('print-letter-only');
+  window.print();
+  setTimeout(()=>document.body.classList.remove('print-letter-only'), 500);
+}
 
 async function tryLoadExternalDB(){
   // Versioned DB update: fetch static JSON if hosted (GitHub Pages). Falls back to embedded DB.
@@ -1309,12 +1337,12 @@ async function tryLoadExternalDB(){
     const data = await res.json();
     const procs = Array.isArray(data) ? data : data.procedures;
     if(Array.isArray(procs) && procs.length >= 10){
-      // Basic shape check
       if(procs[0].id && procs[0].name && procs[0].guidelines){
         PROCEDURES.splice(0, PROCEDURES.length, ...procs);
         DB_SOURCE = 'external guidelines-db.json';
-        if(data.version) { /* keep constant but show */ }
         window.__IR_DB_META = data;
+        if(data.version) window.__IR_DB_VERSION = data.version;
+        if(data.updated) window.__IR_DB_UPDATED = data.updated;
         console.log('Loaded external guidelines-db.json', data.version || '', procs.length);
       }
     }
