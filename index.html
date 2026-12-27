@@ -224,11 +224,16 @@ input[type=checkbox]{width:auto;margin-right:8px;accent-color:var(--accent)}
       <button onclick="printLetterOnly()">Print letter only</button>
     </div>
 
-    <h2 style="margin-top:16px" id="aiCard">6) AI Assist (optional, on-device) — extract rejection letter PDF & auto-draft</h2>
+    <h2 style="margin-top:16px" id="aiCard">6) Smart extract (optional) — visit summary / discharge summary / denial letter</h2>
     <div class="banner">
-      <b>Private by design.</b> This runs locally in your browser using a small open-source LLM (WebGPU). No PHI is uploaded by this app. First use downloads model weights to your browser cache; after that it can work offline (browser-dependent).
-      <br><span class="small">Note: needs a WebGPU-capable browser (recent Chrome/Edge). If unavailable, use manual fields above — the core generator still works with no AI.</span>
+      <b>Private by design (inference local).</b> Paste or upload a clinical visit/discharge summary to auto-fill case details, or a rejection letter to draft an appeal. Heuristic extraction works without AI; optional on-device AI (WebGPU) can improve results.
+      <br><span class="small">First-time PDF/AI needs online setup. No case text/PHI is uploaded by this app. Always review extracted fields.</span>
     </div>
+    <label>What are you extracting?</label>
+    <select id="extractMode">
+      <option value="clinical">Clinical visit / discharge summary (fill case form)</option>
+      <option value="denial">Insurance rejection / denial letter (draft appeal)</option>
+    </select>
     <label>On-device model (pick one that fits your device)</label>
     <select id="modelSelect" class="model-list" onchange="onModelSelect()">
       <option value="">-- No model (manual only) --</option>
