@@ -36,8 +36,9 @@ Indian IRs routinely face insurance pushback for standard procedures (PAE, UAE, 
 2. Fill **case details**: letter type, date, patient (initials ok), age/sex, policy/UHID, insurer/TPA, diagnosis, ICD/procedure code, clinical summary, imaging/labs, failed conservative/alternatives, IR rationale, urgency, treating doctor/hospital.
 3. (For appeal) pick **denial reason** and/or paste insurer wording.
 4. (Optional) fill **India payer/admin fields**: GIPSA/package mapping, pre-auth/denial ref, escalation note.
-5. Click **Generate letter**.
-6. Use **Copy letter** or **Print / Save PDF**.
+5. For emergencies, use **Emergency/retrospective fast-fill** and add procedure/admission date-time + intimation/ref.
+6. Click **Generate letter**.
+7. Use **Copy letter** or **Print / Save PDF** (or **Print letter only**).
 
 ### 3) Use the evidence pack
 - The right panel shows guideline links (with strength/year), code suggestions, denial rebuttals, attachments, and India escalation checklist.
@@ -47,10 +48,11 @@ Indian IRs routinely face insurance pushback for standard procedures (PAE, UAE, 
 - Click **Generate patient handout (EN/HI/KN)** for a simple explanation in English/Hindi/Kannada.
 - Review/edit for the actual case. **Not a consent form.**
 
-### 5) Save/load cases (local JSON)
+### 5) Save/load cases (local JSON) + draft
 - **Export case JSON**: saves a local `.json` file. By default excludes patient identifiers (PHI).
 - **Import case JSON**: loads a previously saved case into the form.
-- Use this for reuse/templates/audit-friendly local records (no server).
+- **Save draft locally / Restore draft**: quick localStorage draft for interrupted workflows (shared PC warning: clear after use).
+- **Clear all case/PHI data**: clears form, draft, rejection text, and saved letterhead/logo from this browser.
 
 ### 6) Letterhead (local only)
 - Paste hospital/department/contact/reg no. in the letterhead box and optionally upload a logo.
@@ -58,7 +60,7 @@ Indian IRs routinely face insurance pushback for standard procedures (PAE, UAE, 
 - Letterhead appears in the evidence-pack print/PDF bundle.
 
 ### 7) Optional: on-device AI assist (rejection PDF -> auto-draft)
-Use this only on a WebGPU-capable browser (recent Chrome/Edge recommended).
+Use this only on a WebGPU-capable browser (recent Chrome/Edge recommended). **First use is online setup** (downloads PDF.js/model runtime + model weights; cached afterward). No case text is uploaded by the app.
 
 1. Click **Recommend for my device** (detects WebGPU/RAM where available).
 2. Select a model and click **Download / Load model** (first time downloads weights; then cached by browser/WebLLM).

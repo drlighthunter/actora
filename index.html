@@ -113,6 +113,10 @@ input[type=file]{padding:8px}
         <select id="urgency"><option>Elective (planned)</option><option>Early (within 1-2 weeks)</option><option>Urgent (within 24-72h)</option><option>Emergency / limb or life saving</option></select></div>
       <div><label>Treating IR / Hospital</label><input id="doctor" placeholder="Dr. Name, Dept, Hospital, City"></div>
     </div>
+    <div class="row">
+      <div><label>Procedure/admission date-time (optional)</label><input id="procDateTime" placeholder="e.g., 2026-12-27 02:00"></div>
+      <div><label>Emergency intimation / cashless ref (optional)</label><input id="intimationRef" placeholder="TPA intimation/ref/time"></div>
+    </div>
     <label>Denial reason to rebut (for appeal)</label>
     <select id="denial"><option value="">-- select common denial reason --</option></select>
     <label>Custom denial text (paste insurer wording, optional)</label>
@@ -147,7 +151,14 @@ input[type=file]{padding:8px}
       <button onclick="saveLetterhead()">Save letterhead</button>
       <button onclick="loadLetterhead()">Load letterhead</button>
       <button onclick="clearLetterhead()">Clear letterhead</button>
+      <button onclick="clearAllCaseData()">Clear all case/PHI data</button>
     </div>
+    <div class="btns">
+      <button onclick="saveDraft()">Save draft locally</button>
+      <button onclick="restoreDraft()">Restore draft</button>
+      <button onclick="fillEmergencyMinimum()">Emergency/retrospective fast-fill</button>
+    </div>
+    <div id="draftStatus" class="small">No local draft saved.</div>
     <input id="importCaseFile" type="file" accept="application/json,.json" style="display:none" onchange="importCaseJSON(event)">
     <label>Letterhead / hospital details (for print/PDF bundle)</label>
     <textarea id="letterhead" placeholder="Hospital / Department / Address / Contact / Consultant name & reg no. (saved locally)"></textarea>
@@ -892,13 +903,17 @@ const COMMON_DENIALS = [
   'Policy exclusion / package limitation'
 ];
 function byId(id){return document.getElementById(id)}
-function esc(s){return (s||'').toString().replace(/[&<>]/g,c=>({ '&':'&amp;','<':'&lt;','>':'&gt;' }[c]))}
+function esc(s){return (s||'').toString().replace(/[&<>"']/g,c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]))}
+function safeUrl(u){ try{ const x=new URL((u||'').trim()); return ['https:','http:'].includes(x.protocol)?x.href:'#'; }catch(e){ return '#'; } }
+function safeLogoDataUrl(u){ return /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(u||'') ? u : ''; }
 
 async function init(){
   const d=new Date(); byId('date').value=d.toISOString().slice(0,10);
   const dl=byId('denial');
   COMMON_DENIALS.forEach(x=>{const o=document.createElement('option');o.value=x;o.textContent=x;dl.appendChild(o)});
   loadLetterhead();
+  const draftRaw = localStorage.getItem('irjustify_draft');
+  if(draftRaw){ try{ const d=JSON.parse(draftRaw); const ds=byId('draftStatus'); if(ds) ds.textContent='Local draft available ('+(d.savedAt||d.exportedAt||'saved')+'). Click Restore draft to load.'; }catch(e){} }
   await tryLoadExternalDB();
   renderProcList();
   onProcChange();
@@ -920,7 +935,7 @@ function getProc(){return PROCEDURES.find(p=>p.id===byId('procedure').value) || 
 
 function onProcChange(){
   const p=getProc(); if(!p) return;
-  byId('procCode').placeholder = p.codes || 'Hospital package / code';
+  byId('procCode').placeholder = p.procCodes || p.codes || 'Hospital package / code';
   // denial options: procedure-specific + common
   const dl=byId('denial'); const keep=dl.value;
   dl.innerHTML='<option value="">-- select common denial reason --</option>';
@@ -940,11 +955,11 @@ function renderEvidence(p){
   byId('evidence').innerHTML = `
     <div class="banner"><b>Selected:</b> ${esc(p.name)}<br><span class="small">Click links to open society guideline pages. Verify latest version/access. Use these as evidence attachments/citations in appeals.</span></div>
     <div class="kv"><b>Guidelines / evidence links</b></div>
-    <ul class="list">${p.guidelines.map(g=>`<li><b>${esc(g.org)}:</b> <a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.title)}</a>${g.year?` <span class="badge year">${esc(g.year)}</span>`:''}${g.strength?` <span class="badge strength">${esc(g.strength)}</span>`:''}${g.note?` <span class="small">— ${esc(g.note)}</span>`:''}</li>`).join('')}</ul>
+    <ul class="list">${p.guidelines.map(g=>`<li><b>${esc(g.org)}:</b> <a href="${esc(safeUrl(g.url))}" target="_blank" rel="noopener noreferrer">${esc(g.title)}</a>${g.year?` <span class="badge year">${esc(g.year)}</span>`:''}${g.strength?` <span class="badge strength">${esc(g.strength)}</span>`:''}${g.note?` <span class="small">— ${esc(g.note)}</span>`:''}</li>`).join('')}</ul>
     <div class="kv" style="margin-top:10px"><b>Code suggestions (clinician must verify)</b></div>
     <ul class="list">
-      <li><b>ICD-10 (suggested):</b> ${esc(p.icd10 || p.codes || 'Verify')}</li>
-      <li><b>Procedure/CPT/ICD-PCS (placeholder):</b> ${esc(p.procCodes || 'Confirm local package/code')}</li>
+      <li><b>ICD-10 (suggested):</b> ${esc(p.icd10 || 'Verify')}</li>
+      <li><b>Procedure/CPT/ICD-PCS (placeholder):</b> ${esc(p.procCodes || p.codes || 'Confirm local package/code')}</li>
       <li><b>India package mapping (GIPSA/insurer):</b> ${esc(p.gipsa || 'Confirm hospital/insurer package; GIPSA non-PM-JAY package where applicable.')}</li>
     </ul>
     <div class="kv" style="margin-top:10px"><b>Common denial reasons & rebuttal points</b></div>
@@ -1003,6 +1018,8 @@ function generate(){
   const gipsa = v('gipsa');
   const denialRef = v('denialRef');
   const escalationNote = v('escalationNote');
+  const procDateTime = v('procDateTime');
+  const intimationRef = v('intimationRef');
 
   const guidelinesText = (p.guidelines||[]).map((g,i)=>`${i+1}. ${g.org}: ${g.title} — ${g.url}`).join('\n');
   const attachmentsText = (p.attachments||[]).map((a,i)=>`- ${a}`).join('\n');
@@ -1016,7 +1033,7 @@ DENIAL / OBJECTION BEING ADDRESSED
 
   const emergencyLine = /Emergency|Urgent/i.test(urgency) ? 
 `URGENCY
-This request is ${urgency.toUpperCase()}. Delay may result in worsening symptoms, complications, organ loss, or threat to limb/life. Where applicable, retrospective authorization is requested as per policy for emergency care.
+This request is ${urgency.toUpperCase()}. ${procDateTime?`Procedure/admission date-time: ${procDateTime}. `:''}${intimationRef?`Emergency intimation/cashless ref: ${intimationRef}. `:''}Delay may result in worsening symptoms, complications, organ loss, or threat to limb/life. Where pre-authorization could not be obtained due to emergency, retrospective authorization is requested as per hospital/insurer process and applicable IRDAI policy provisions (verify current circular/policy).
 ` : `URGENCY: ${urgency}.
 `;
 
@@ -1032,7 +1049,7 @@ Age/Sex: ${ageSex}
 Policy/TPA/Claim/UHID: ${policy}
 Diagnosis: ${diagnosis}
 Proposed/Performed procedure: ${procedureName}
-${line('ICD-10', v('icd'))}${line('Procedure/Package code', v('procCode'))}${line('GIPSA/Package mapping (verify)', gipsa)}${line('Pre-auth/Denial ref', denialRef)}
+${line('ICD-10', v('icd'))}${line('Procedure/Package code', v('procCode'))}${line('GIPSA/Package mapping (verify)', gipsa)}${line('Pre-auth/Denial ref', denialRef)}${line('Procedure/admission date-time', procDateTime)}${line('Emergency intimation/cashless ref', intimationRef)}
 Dear Sir/Madam,
 
 I am writing to request ${letterType.toLowerCase()} for the above patient for ${procedureName}. This recommendation is made by the treating Interventional Radiology team based on the patient's clinical condition, imaging/laboratory findings, and established guideline-supported practice.
@@ -1196,8 +1213,44 @@ function copyHandout(){
     const ok=document.execCommand('copy'); ta.remove(); alert(ok?'Handout copied.':'Copy failed - please select and copy manually.');
   });
 }
+function clearAllCaseData(){
+  if(!confirm('Clear all case data from this page (including rejection text/draft)? Letterhead/logo saved in localStorage will also be cleared. Continue?')) return;
+  localStorage.removeItem('irjustify_draft');
+  clearLetterhead();
+  resetForm();
+  const ds=byId('draftStatus'); if(ds) ds.textContent='Local draft cleared.';
+  alert('Case/PHI data cleared from this browser.');
+}
+
+function saveDraft(){
+  const data = collectCase(byId('includePHI') && byId('includePHI').checked);
+  data.savedAt = new Date().toISOString();
+  localStorage.setItem('irjustify_draft', JSON.stringify(data));
+  const ds=byId('draftStatus'); if(ds) ds.textContent='Draft saved locally at '+new Date().toLocaleString()+' (PHI '+(data.includePHI?'included':'excluded')+').';
+}
+function restoreDraft(){
+  const raw = localStorage.getItem('irjustify_draft');
+  if(!raw){ alert('No local draft found.'); return; }
+  try{
+    const data = JSON.parse(raw);
+    const fields = data.fields||{};
+    if(data.procedureId){ byId('procedure').value = data.procedureId; onProcChange(); }
+    Object.keys(fields).forEach(id=>{ const el=byId(id); if(el && typeof fields[id]==='string') el.value=fields[id]; });
+    onProcChange();
+    const ds=byId('draftStatus'); if(ds) ds.textContent='Draft restored from '+(data.savedAt||data.exportedAt||'saved copy')+'. Review before generating.';
+  }catch(e){ alert('Could not restore draft: '+e.message); }
+}
+function fillEmergencyMinimum(){
+  byId('urgency').value='Emergency / limb or life saving';
+  byId('letterType').value='Reconsideration / Second review';
+  if(!v('rationale')) byId('rationale').value='Emergency/life- or limb-saving IR procedure performed/required. Delay would risk deterioration, organ loss, major morbidity, or death. Minimally invasive IR management was clinically indicated.';
+  if(!v('escalationNote')) byId('escalationNote').value='Emergency case: pre-auth could not be completed before life/limb-saving treatment. Requesting retrospective authorization/reconsideration. Written denial/ref details to be attached if received.';
+  generate();
+  scrollToId('letter');
+}
+
 // --- Phase 3: case export/import, letterhead, evidence-pack bundle, versioned DB ---
-const DB_VERSION = '2.0.0';
+const DB_VERSION = '2.0.1';
 const DB_UPDATED = '2026-12-27';
 let DB_SOURCE = 'embedded';
 
@@ -1227,14 +1280,20 @@ function clearLetterhead(){
 function loadLogoFile(ev){
   const f = ev.target.files && ev.target.files[0];
   if(!f) return;
+  if(f.size > 300*1024){ alert('Logo too large (>300KB). Use a smaller PNG/JPG.'); ev.target.value=''; return; }
   const r = new FileReader();
-  r.onload = () => { localStorage.setItem('irjustify_logo', r.result); byId('logoStatus').textContent = 'Logo saved locally ('+Math.round(String(r.result).length/1024)+' KB data URL).'; };
+  r.onload = () => {
+    const data = safeLogoDataUrl(String(r.result||''));
+    if(!data){ alert('Unsupported logo format. Use PNG/JPG/WEBP/GIF.'); return; }
+    try{ localStorage.setItem('irjustify_logo', data); byId('logoStatus').textContent = 'Logo saved locally ('+Math.round(data.length/1024)+' KB data URL).'; }
+    catch(e){ alert('Could not save logo (storage limit).'); }
+  };
   r.readAsDataURL(f);
 }
 
 function collectCase(includePHI){
-  const ids = ['letterType','date','patientName','ageSex','policy','insurer','diagnosis','icd','procCode','clinical','imaging','failed','rationale','urgency','doctor','denial','denialText','gipsa','denialRef','escalationNote'];
-  const phi = new Set(['patientName','ageSex','policy','denialRef']);
+  const ids = ['letterType','date','patientName','ageSex','policy','insurer','diagnosis','icd','procCode','clinical','imaging','failed','rationale','urgency','doctor','denial','denialText','gipsa','denialRef','escalationNote','procDateTime','intimationRef'];
+  const phi = new Set(['patientName','ageSex','policy','denialRef','intimationRef']);
   const out = { version: DB_VERSION, exportedAt: new Date().toISOString(), procedureId: byId('procedure').value, includePHI: !!includePHI, fields:{} };
   ids.forEach(id=>{
     if(!includePHI && phi.has(id)) { out.fields[id] = ''; return; }
@@ -1278,8 +1337,8 @@ function buildEvidencePackHTML(){
   const letter = byId('letter').textContent || '';
   const handout = byId('handout').textContent || '';
   const letterhead = getLetterhead();
-  const logo = getLogo();
-  const guidelines = (p.guidelines||[]).map(g=>`<li><b>${esc(g.org)}:</b> <a href="${esc(g.url)}">${esc(g.title)}</a> ${g.year?`(${esc(g.year)})`:''} ${g.strength?`[${esc(g.strength)}]`:''} ${g.note?`<br><span class="small">${esc(g.note)}</span>`:''}</li>`).join('');
+  const logo = safeLogoDataUrl(getLogo());
+  const guidelines = (p.guidelines||[]).map(g=>`<li><b>${esc(g.org)}:</b> <a href="${esc(safeUrl(g.url))}" target="_blank" rel="noopener noreferrer">${esc(g.title)}</a> ${g.year?`(${esc(g.year)})`:''} ${g.strength?`[${esc(g.strength)}]`:''} ${g.note?`<br><span class="small">${esc(g.note)}</span>`:''}</li>`).join('');
   const attachments = (p.attachments||[]).map(x=>`<li>${esc(x)}</li>`).join('');
   const denials = (p.denials||[]).map(d=>`<li><b>${esc(d)}:</b> ${esc((p.rebuttals&&p.rebuttals[d])||'')}</li>`).join('');
   const lh = letterhead ? `<div style="white-space:pre-wrap;font-size:12px;margin-bottom:8px">${esc(letterhead)}</div>` : '';
@@ -1466,6 +1525,7 @@ async function ensureWebLLM(){
   return webllm;
 }
 
+let modelLoadCancelled=false;
 async function loadLocalModel(){
   const modelId = selectedModelId();
   if(!modelId){ alert('Select a model first (or keep manual mode).'); return; }
@@ -1474,10 +1534,15 @@ async function loadLocalModel(){
     alert('WebGPU not available. The core letter generator still works. For local AI without WebGPU, run a local model (Ollama/LM Studio) and paste the extracted details.');
     return;
   }
+  const info = MODEL_INFO[modelId];
+  const sizeMsg = info ? info.size : 'unknown size';
+  if(!confirm(`Online setup required (first time): this may download model JS/weights (~${sizeMsg}) from CDN/HuggingFace and cache them in your browser. No case text is uploaded by this app. Continue?`)) return;
+  modelLoadCancelled=false;
   try{
     const lib = await ensureWebLLM();
-    setModelStatus(`Initializing ${modelId}... If not cached, weights will be downloaded now.`, 5);
+    setModelStatus(`Initializing ${modelId}... If not cached, weights will be downloaded now (~${sizeMsg}).`, 5);
     const initProgressCallback = (report)=>{
+      if(modelLoadCancelled) throw new Error('Model load cancelled by user.');
       const pct = report && typeof report.progress==='number' ? Math.round(report.progress*100) : null;
       const text = report && report.text ? report.text : 'Loading...';
       setModelStatus(text, pct);
@@ -1487,17 +1552,18 @@ async function loadLocalModel(){
   }catch(err){
     console.error(err);
     engine = null;
-    setModelStatus('Model load failed: ' + (err && err.message ? err.message : err) + '\nTip: try a smaller model, close other tabs, or use manual mode.', 0);
-    alert('Could not load model. Try a smaller model (SmolLM2-360M) or use manual mode.');
+    setModelStatus('Model load failed/cancelled: ' + (err && err.message ? err.message : err) + '\nTip: try a smaller model, close other tabs, or use manual mode.', 0);
+    if(!modelLoadCancelled) alert('Could not load model. Try a smaller model (SmolLM2-360M) or use manual mode.');
   }
 }
 
 async function unloadLocalModel(){
+  modelLoadCancelled=true;
   if(engine){
     try{ await engine.unload(); }catch(e){}
     engine = null;
   }
-  setModelStatus('Model unloaded. Core generator still works without AI.', 0);
+  setModelStatus('Model unloaded/cancelled. Core generator still works without AI.', 0);
 }
 
 async function ensurePdfJs(){
@@ -1648,6 +1714,7 @@ function heuristicExtractAndDraft(rejection){
 }
 
 function applyExtractedData(data, rejection){
+  if(!confirm('Apply extracted fields to the form and generate an appeal draft? (Review before use.)')) return;
   if(data.insurer_tpa) byId('insurer').value = data.insurer_tpa;
   if(data.patient_name_or_ref) byId('patientName').value = data.patient_name_or_ref;
   if(data.policy_claim_uhid) byId('policy').value = data.policy_claim_uhid;
