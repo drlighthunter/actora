@@ -467,11 +467,379 @@ const PROCEDURES = [
      'Not necessary':'Access dysfunction threatens dialysis adequacy; intervention is medically necessary.'
    },
    guidelines:[
-     P('KDOQI','KDOQI Clinical Practice Guideline for Vascular Access','https://www.kidney.org/professionals/guidelines/guidelines_commentaries/vascular-access','Access management guidance.'),
-     P('SIR','SIR dialysis access/intervention resources','https://www.sirweb.org/in-practice/guidelines-and-statements/','Practice resources.')
+     P('KDOQI','KDOQI Clinical Practice Guideline for Vascular Access','https://www.kidney.org/professionals/guidelines/guidelines_commentaries/vascular-access','Access management guidance.','Guideline','2019/2020'),
+     P('SIR','SIR dialysis access/intervention resources','https://www.sirweb.org/in-practice/guidelines-and-statements/','Practice resources.','Practice resource','')
    ],
    codes:'ICD-10: N18.6/Z99.2/T82.868x; Procedure: fistuloplasty/thrombectomy.',
-   attachments:['Dialysis records/flow issues','Doppler/fistulogram','Nephrology note','Infection/catheter history']}
+   icd10:'N18.6, Z99.2, T82.858A/T82.868A (as applicable)', procCodes:'AVF angioplasty/thrombectomy/stent (hospital package/CPT placeholder)', gipsa:'Confirm dialysis access intervention package with TPA/hospital.',
+   attachments:['Dialysis records/flow issues','Doppler/fistulogram','Nephrology note','Infection/catheter history']},
+
+  {id:'pcg', cat:'Non-vascular', name:'Percutaneous Radiologic Gastrostomy (PRG/PEG-R) / Gastrojejunostomy',
+   indications:['Need for enteral nutrition with unsafe/impossible oral intake','Head-neck cancer, stroke, neurodegenerative dysphagia','Gastric decompression (selected)'],
+   denials:['Nasogastric tube sufficient','Not medically necessary','Endoscopic PEG preferred only'],
+   rebuttals:{
+     'Nasogastric tube sufficient':'NG tube is not appropriate for long-term feeding and carries aspiration/discomfort risks; gastrostomy is indicated for sustained enteral access.',
+     'Not medically necessary':'Enteral nutrition is medically necessary to prevent malnutrition/aspiration; PRG is standard of care.',
+     'Endoscopic PEG preferred only':'PRG is appropriate when endoscopic PEG is not feasible/unsafe (tumor obstruction, altered anatomy, prior surgery) or per local expertise.'
+   },
+   guidelines:[
+     P('CIRSE','CIRSE Standards of Practice on Percutaneous Gastrostomy','https://www.cirse.org/publications/standards-of-practice/cirse-documents/','Check current CIRSE gastrostomy guidance.','Standard of practice',''),
+     P('SIR','SIR Practice Parameters for Percutaneous Gastrostomy','https://www.sirweb.org/in-practice/guidelines-and-statements/','Practice parameters.','Practice parameter','')
+   ],
+   codes:'ICD-10: R13.1/R63.3/Z93.1 (context)', icd10:'R13.10-R13.19, R63.3, C00-C14 (as applicable)', procCodes:'Percutaneous gastrostomy placement (confirm package/code)', gipsa:'Confirm enteral access procedure package.',
+   attachments:['Speech/swallow assessment','Nutrition assessment','Oncology/neuro notes','Imaging/anatomy notes','Consent']},
+
+  {id:'cholecystostomy', cat:'Non-vascular', name:'Percutaneous Cholecystostomy (PC) for acute cholecystitis',
+   indications:['Acute calculous/acalculous cholecystitis unfit for surgery','Sepsis/severe cholecystitis needing source control','Bridge to surgery'],
+   denials:['Surgery should be done','Not necessary'],
+   rebuttals:{
+     'Surgery should be done':'Patient is high-risk for immediate cholecystectomy; percutaneous cholecystostomy is guideline-supported bridge/definitive drainage in selected patients.',
+     'Not necessary':'Gallbladder infection/sepsis requires source control; drainage is medically necessary.'
+   },
+   guidelines:[
+     P('Tokyo Guidelines','Tokyo Guidelines for Acute Cholecystitis/Cholangitis (severity-based management)','https://www.jshbps.jp/modules/en/index.php?content_id=7','Severity-based biliary/gallbladder management.','Guideline','2018/2023 context'),
+     P('SIR','SIR percutaneous biliary/gallbladder intervention resources','https://www.sirweb.org/in-practice/guidelines-and-statements/','IR practice resources.','Practice resource','')
+   ],
+   icd10:'K81.0/K81.9/K80.x/A41.9 (as applicable)', procCodes:'Percutaneous cholecystostomy tube placement', gipsa:'Confirm package with TPA.',
+   attachments:['USG/CT findings','WBC/CRP/cultures','Surgical fitness note','Antibiotic record','Sepsis/vitals chart']},
+
+  {id:'adrenal_vein', cat:'Endocrine / Venous sampling', name:'Adrenal Venous Sampling (AVS) for primary aldosteronism subtype localization',
+   indications:['Biochemically confirmed primary aldosteronism being considered for adrenalectomy','Need to lateralize aldosterone hypersecretion'],
+   denials:['CT/MRI sufficient','Not necessary/experimental'],
+   rebuttals:{
+     'CT/MRI sufficient':'Cross-sectional imaging can miss/misclassify microadenomas or bilateral hyperplasia; AVS is recommended before surgery in appropriate candidates.',
+     'Not necessary/experimental':'AVS is standard diagnostic procedure for subtype differentiation to avoid inappropriate adrenalectomy.'
+   },
+   guidelines:[
+     P('Endocrine Society','Primary Aldosteronism Guideline (AVS recommended before surgery in eligible patients)','https://www.endocrine.org/clinical-practice-guidelines/primary-aldosteronism','Subtype evaluation.','Guideline','2016'),
+     P('SIR','SIR venous sampling/intervention resources','https://www.sirweb.org/in-practice/guidelines-and-statements/','Practice resources.','Practice resource','')
+   ],
+   icd10:'E26.01/E26.9', procCodes:'Adrenal venous sampling (bilateral/selective)', gipsa:'Confirm diagnostic IR package.',
+   attachments:['Aldosterone/renin labs','Saline suppression/confirmatory test','CT/MRI adrenal','Endocrinology note','Surgical candidacy note']},
+
+  {id:'varicocele', cat:'Embolization / Mens health', name:'Varicocele Embolization (male infertility/pain)',
+   indications:['Symptomatic varicocele (pain) refractory to conservative care','Male infertility with clinically significant varicocele and abnormal semen parameters (selected)','Recurrent/post-surgical varicocele'],
+   denials:['Not medically necessary/cosmetic','Surgery preferred only','Experimental for infertility'],
+   rebuttals:{
+     'Not medically necessary/cosmetic':'Indication is pain, testicular dysfunction, or infertility-related clinical issue; not cosmetic.',
+     'Surgery preferred only':'Endovascular embolization is minimally invasive alternative to surgical ligation with comparable outcomes in selected cases.',
+     'Experimental for infertility':'Varicocele treatment is supported in selected infertile men with palpable varicocele and abnormal semen parameters; embolization is an accepted technique.'
+   },
+   guidelines:[
+     P('CIRSE','CIRSE Standards of Practice on Varicocele Embolisation','https://link.springer.com/article/10.1007/s00270-022-03148-5','CIRSE standard.','Standard of practice','2022'),
+     P('SIR','SIR Carrier Advocacy Coverage Letter - Varicocele Embolization','https://www.sirweb.org/publications/news/updated-carrier-advocacy-coverage-letters/','Coverage/appeal support.','Coverage letter',''),
+     P('EAU/AUA context','Male infertility/varicocele guideline resources (clinician to attach current version)','https://uroweb.org/guidelines/sexual-and-reproductive-health','Urology guideline context.','Guideline','')
+   ],
+   icd10:'I86.1, N46.x (as applicable)', procCodes:'Gonadal/varicocele vein embolization', gipsa:'Confirm package; attach infertility/pain documentation.',
+   attachments:['Scrotal Doppler USG','Semen analysis (if infertility)','Pain score/duration','Urology/andrology note','Prior conservative treatment']},
+
+  {id:'thyroid_ablation', cat:'Interventional Oncology / Endocrine', name:'Thyroid Nodule Thermal Ablation (RFA/MWA) for benign/autonomously functioning nodules',
+   indications:['Symptomatic benign thyroid nodule (compressive/cosmetic concern with functional impact)','Autonomously functioning thyroid nodule in selected patients','Patient unsuitable for/refusing surgery with appropriate indication'],
+   denials:['Experimental','Surgery preferred','Cosmetic'],
+   rebuttals:{
+     'Experimental':'Thermal ablation for selected benign thyroid nodules is supported by international guidelines/consensus in appropriate candidates.',
+     'Surgery preferred':'Ablation is a thyroid-preserving minimally invasive option for selected patients, especially high surgical risk or refusing surgery.',
+     'Cosmetic':'Document compressive symptoms, dysphagia, voice/pressure symptoms, or functional/autonomous dysfunction; not purely cosmetic.'
+   },
+   guidelines:[
+     P('KSThR/International consensus','Korean/International thyroid RFA recommendations (reference) ','https://pubmed.ncbi.nlm.nih.gov/?term=thyroid+radiofrequency+ablation+guideline','Attach current consensus/guideline.','Consensus/guideline',''),
+     P('ETA/European context','European Thyroid Association clinical practice guideline for minimally invasive treatments (as applicable)','https://pubmed.ncbi.nlm.nih.gov/?term=European+Thyroid+Association+minimally+invasive+treatment+benign+thyroid+nodule','Verify latest ETA guidance.','Guideline','')
+   ],
+   icd10:'E04.1/E04.2/E05.1 (as applicable)', procCodes:'Thyroid nodule RFA/MWA (confirm local)', gipsa:'Confirm package mapping.',
+   attachments:['Thyroid USG with size/volume','FNAC Bethesda benign (2 benign FNAs when indicated)','TFTs','ENT/endocrine note','Symptom score/photos if compression']},
+
+  {id:'lymphatic', cat:'Lymphatic', name:'Lymphangiography / Thoracic Duct Embolization for chyle leak / lymphatic leak',
+   indications:['High-output chylothorax/chylous ascites/lymphatic leak refractory to conservative management','Post-surgical traumatic lymphatic leak'],
+   denials:['Conservative management only','Experimental'],
+   rebuttals:{
+     'Conservative management only':'Documented failure of conservative therapy (diet/TPN/octreotide/drainage) and ongoing high-output leak; embolization is minimally invasive therapeutic option.',
+     'Experimental':'Lymphatic embolization is established in specialized IR practice for refractory chyle leaks with supporting evidence/guidance.'
+   },
+   guidelines:[
+     P('CIRSE','CIRSE IR lymphatic intervention resources/standards (check current documents)','https://www.cirse.org/publications/standards-of-practice/cirse-documents/','Lymphatic intervention practice resources.','Standard/practice',''),
+     P('Evidence note','Thoracic duct embolization evidence (PubMed)','https://pubmed.ncbi.nlm.nih.gov/?term=thoracic+duct+embolization+chylothorax','Attach key studies/meta-analyses.','Evidence','')
+   ],
+   icd10:'I89.8/J94.0/K91.89 (as applicable)', procCodes:'Lymphangiography + thoracic duct embolization', gipsa:'Confirm package.',
+   attachments:['Drain output records','Triglyceride/chylomicron confirmation','CT/MR lymphangiography if any','Surgical notes','Conservative therapy record']},
+
+  {id:'stroke_mt', cat:'Neurointervention', name:'Mechanical Thrombectomy for Acute Ischemic Stroke (LVO)',
+   indications:['Acute ischemic stroke with large vessel occlusion within guideline time window / selected late window by imaging','Disabling deficit (NIHSS as per protocol)','ASPECTS/imaging criteria met'],
+   denials:['Not covered / experimental (unlikely)','Out of window / not necessary'],
+   rebuttals:{
+     'Not covered / experimental (unlikely)':'Mechanical thrombectomy is standard of care for LVO stroke in eligible patients with Class I evidence.',
+     'Out of window / not necessary':'Eligibility is based on last-known-well and/or perfusion imaging selection; attach imaging and protocol criteria.'
+   },
+   guidelines:[
+     P('AHA/ASA','AHA/ASA Guideline for Early Management of Acute Ischemic Stroke','https://www.ahajournals.org/journal/str','MT for LVO.','Guideline','2019/updates'),
+     P('ESO','ESO-ESMINT guideline on mechanical thrombectomy','https://eso-stroke.org/guidelines/','European guideline.','Guideline','2019/updates')
+   ],
+   icd10:'I63.x, I64', procCodes:'Mechanical thrombectomy (cerebral)', gipsa:'Confirm stroke package/emergency authorization.',
+   attachments:['NIHSS','CT/MRI/CTA/CTP','Time of onset/last known well','Consent/emergency note']},
+
+  {id:'carotid_stent', cat:'Neurointervention / Arterial', name:'Carotid Artery Stenting (CAS) for symptomatic/high-risk carotid stenosis',
+   indications:['Symptomatic carotid stenosis meeting criteria','High-risk for carotid endarterectomy (selected)','Recurrent stenosis/post-radiation neck'],
+   denials:['Surgery preferred','Not indicated'],
+   rebuttals:{
+     'Surgery preferred':'CAS is appropriate in selected symptomatic/high CEA-risk patients per guideline and anatomy.',
+     'Not indicated':'Provide degree of stenosis, symptoms/TIA/stroke, and high-risk features.'
+   },
+   guidelines:[
+     P('ESVS','ESVS Guidelines on Carotid/TIAs management (current version)','https://esvs.org/guidelines/','Carotid intervention guidance.','Guideline','2023'),
+     P('SIR/neuro IR resources','Endovascular carotid intervention resources','https://www.sirweb.org/in-practice/guidelines-and-statements/','Practice resources.','Practice resource','')
+   ],
+   icd10:'I65.2/I63.x', procCodes:'Carotid angioplasty/stenting', gipsa:'Confirm vascular/neuro package.',
+   attachments:['CTA/MRA/Doppler stenosis report','Neurology notes','NIHSS/mRS','Surgical risk assessment']},
+
+  {id:'evar_tevar', cat:'Aortic', name:'EVAR/TEVAR for aortic aneurysm/dissection (endovascular repair)',
+   indications:['Aortic aneurysm meeting size/growth/symptom criteria','Aortic dissection/rupture/penetrating ulcer (selected)','High surgical risk for open repair'],
+   denials:['Open surgery preferred','Not indicated by size','Experimental'],
+   rebuttals:{
+     'Open surgery preferred':'EVAR/TEVAR is guideline-supported endovascular option based on anatomy and patient risk; reduces perioperative morbidity in selected patients.',
+     'Not indicated by size':'Provide aneurysm diameter/growth/symptoms/rupture risk and guideline threshold.',
+     'Experimental':'EVAR/TEVAR are established therapies for appropriate aortic pathology.'
+   },
+   guidelines:[
+     P('ESVS','ESVS Aortic Guidelines (AAA/TAA/dissection as applicable)','https://esvs.org/guidelines/','Aortic disease guidance.','Guideline','2024'),
+     P('CIRSE','CIRSE aortic/endovascular standards resources','https://www.cirse.org/publications/standards-of-practice/cirse-documents/','Endovascular standards.','Standard/practice','')
+   ],
+   icd10:'I71.x/I72.x', procCodes:'EVAR/TEVAR graft placement', gipsa:'Confirm high-cost implant/package pre-auth.',
+   attachments:['CT angiography with measurements','Vascular surgery/IR note','Anesthetic risk','Implant details/quote']},
+
+  {id:'ivc_filter', cat:'Venous thromboembolism', name:'IVC Filter Placement / Retrieval',
+   indications:['VTE with absolute contraindication to anticoagulation','Recurrent PE despite anticoagulation (selected)','Peri-procedural protection in selected high-risk cases'],
+   denials:['Not indicated','Anticoagulation only'],
+   rebuttals:{
+     'Not indicated':'IVC filter is indicated when anticoagulation is contraindicated/fails or in selected high-risk scenarios; follow retrieval plan.',
+     'Anticoagulation only':'Document contraindication/failure/bleeding risk making anticoagulation unsafe.'
+   },
+   guidelines:[
+     P('SIR','SIR IVC Filter Guideline/Practice resources','https://www.sirweb.org/in-practice/guidelines-and-statements/','Filter indications and retrieval.','Guideline/resource',''),
+     P('ACC/AHA/ESC context','VTE/PE guidelines for IVC filter indications (selected)','https://www.escardio.org/Guidelines','Use PE/VTE guidance.','Guideline','')
+   ],
+   icd10:'I26.x/I82.x/Z86.718', procCodes:'IVC filter placement/removal', gipsa:'Confirm package.',
+   attachments:['DVT/PE imaging','Bleeding/contraindication note','Anticoagulation history','Filter retrieval plan']},
+
+  {id:'iliac_venous', cat:'Venous', name:'Iliac Venous Stenting for May-Thurner / chronic venous outflow obstruction',
+   indications:['Symptomatic iliac vein compression/obstruction with edema/pain/ulcer/DVT','Post-thrombotic iliac venous obstruction','Quality-of-life limiting venous claudication'],
+   denials:['Experimental','Conservative management sufficient'],
+   rebuttals:{
+     'Experimental':'Iliac venous stenting is established for selected obstructive venous disease with imaging-confirmed stenosis/occlusion and symptoms.',
+     'Conservative management sufficient':'Document persistent symptoms, CEAP/CVD burden, and imaging-proven obstruction despite conservative care.'
+   },
+   guidelines:[
+     P('ESVS','ESVS 2022 Clinical Practice Guidelines on Chronic Venous Disease','https://esvs.org/guidelines/','Venous obstruction management.','Guideline','2022'),
+     P('CIRSE','CIRSE venous intervention standards/resources','https://www.cirse.org/publications/standards-of-practice/cirse-documents/','Venous standards.','Standard/practice','')
+   ],
+   icd10:'I87.1/I83.x/I82.4x (as applicable)', procCodes:'Iliac venous angioplasty/stenting', gipsa:'Confirm stent/package pre-auth.',
+   attachments:['Duplex/CTV/MRV/IVUS findings','CEAP/VCSS','DVT history','Conservative therapy record']},
+
+  {id:'vascular_malformation', cat:'Embolization / Vascular malformation', name:'Embolization/Sclerotherapy for symptomatic vascular malformation (AVM/venous/lymphatic)',
+   indications:['Symptomatic bleeding/pain/swelling/functional impairment from vascular malformation','High-flow AVM with steal/heart failure (selected)','Lesion not amenable to simple surgery or as staged therapy'],
+   denials:['Cosmetic','Experimental','Not necessary'],
+   rebuttals:{
+     'Cosmetic':'Indication is pain, bleeding, infection, functional impairment, or organ threat; not cosmetic.',
+     'Experimental':'Image-guided embolization/sclerotherapy is standard in multidisciplinary care for selected vascular malformations.',
+     'Not necessary':'Document symptoms, complications, and MDT rationale; untreated lesions may progress/bleed.'
+   },
+   guidelines:[
+     P('ISSVA-aligned practice','Vascular malformation classification/management resources (ISSVA context)','https://www.issva.org/classification','Classification reference.','Classification','2018'),
+     P('CIRSE','CIRSE embolization/vascular intervention resources','https://www.cirse.org/publications/standards-of-practice/cirse-documents/','Practice resources.','Practice resource','')
+   ],
+   icd10:'Q27.3x/Q28.x/D18.x (as applicable)', procCodes:'Embolization/sclerotherapy (lesion-specific)', gipsa:'Confirm package; may be multi-stage.',
+   attachments:['MRI/USG/Doppler','Clinical photos (if appropriate)','MDT note','Bleeding/pain history','Prior treatments']},
+
+  {id:'tumor_embolization', cat:'Embolization / Pre-op', name:'Preoperative Tumor Embolization (renal/bone/spinal/paraganglioma etc.)',
+   indications:['Reduce intraoperative blood loss for hypervascular tumor surgery','Palliation of bleeding/pain in selected tumors'],
+   denials:['Not necessary','Experimental'],
+   rebuttals:{
+     'Not necessary':'Pre-op embolization is used to reduce surgical blood loss/transfusion need and facilitate resection in hypervascular tumors.',
+     'Experimental':'Established adjunctive IR procedure in selected hypervascular tumors with surgical planning.'
+   },
+   guidelines:[
+     P('SIR/CIRSE context','Embolization practice resources for tumor devascularization','https://www.sirweb.org/in-practice/guidelines-and-statements/','Practice resources.','Practice resource',''),
+     P('Evidence note','Preoperative tumor embolization evidence (PubMed)','https://pubmed.ncbi.nlm.nih.gov/?term=preoperative+tumor+embolization+hypervascular','Attach relevant studies.','Evidence','')
+   ],
+   icd10:'Tumor-specific (C64.x/C41.x/D35.x etc.)', procCodes:'Tumor embolization (pre-op)', gipsa:'Confirm package.',
+   attachments:['CT/MRI showing hypervascular tumor','Surgical plan','Hemoglobin/transfusion risk','Consent/MDT note']},
+
+  {id:'renal_stent', cat:'Arterial', name:'Renal Artery Angioplasty/Stenting (selected indications)',
+   indications:['Hemodynamically significant renal artery stenosis with refractory hypertension/flash pulmonary edema (selected)','Renal artery stenosis with deteriorating renal function in selected cases'],
+   denials:['Medical therapy only','Not indicated'],
+   rebuttals:{
+     'Medical therapy only':'Document refractory hypertension/flash pulmonary edema/ischemic nephropathy despite optimal medical therapy; selected patients benefit.',
+     'Not indicated':'Provide duplex/CTA findings, hemodynamic significance, and clinical syndrome.'
+   },
+   guidelines:[
+     P('ACC/AHA/SCVS guidance context','Renal artery revascularization guidance (selected indications)','https://www.acc.org/guidelines','Check current guideline.','Guideline',''),
+     P('CIRSE','CIRSE vascular intervention standards','https://www.cirse.org/publications/standards-of-practice/cirse-documents/','Practice standards.','Standard/practice','')
+   ],
+   icd10:'I70.1/N28.0/I15.0', procCodes:'Renal artery angioplasty/stenting', gipsa:'Confirm package.',
+   attachments:['Renal Doppler/CTA','BP records/med list','Creatinine/eGFR','Cardiology/nephrology note']},
+
+  {id:'mesenteric', cat:'Arterial', name:'Mesenteric Artery Stenting / Acute Mesenteric Ischemia Intervention',
+   indications:['Chronic mesenteric ischemia with symptomatic stenosis and weight loss/food fear','Acute mesenteric ischemia requiring revascularization (selected)'],
+   denials:['Not necessary','Surgery preferred'],
+   rebuttals:{
+     'Not necessary':'Mesenteric ischemia can cause bowel infarction and malnutrition; revascularization is medically necessary.',
+     'Surgery preferred':'Endovascular-first approach is appropriate in many cases depending on acuity/anatomy.'
+   },
+   guidelines:[
+     P('ESVS','ESVS Guidelines on Acute/Chronic Mesenteric Ischaemia','https://esvs.org/guidelines/','Mesenteric ischemia guidance.','Guideline','2021/updates'),
+     P('CIRSE','CIRSE vascular intervention resources','https://www.cirse.org/publications/standards-of-practice/cirse-documents/','Practice resources.','Practice resource','')
+   ],
+   icd10:'K55.0/K55.1/I77.1', procCodes:'Mesenteric angioplasty/stenting/thrombectomy', gipsa:'Confirm emergency/vascular package.',
+   attachments:['CTA abdomen','Lactate/clinical notes','Weight loss/food fear history','Surgical consult']},
+
+  {id:'brto', cat:'Portal hypertension', name:'BRTO / PARTO / CARTO for gastric varices (selected)',
+   indications:['Gastric varices with bleeding or high-risk with portosystemic shunt (GOV2/IGV1)'],
+   denials:['Experimental','TIPS only'],
+   rebuttals:{
+     'Experimental':'BRTO and variants are established IR options for selected gastric varices with suitable shunt anatomy.',
+     'TIPS only':'BRTO may be preferred when TIPS is unsuitable or when shunt occlusion is anatomically appropriate; MDT decision.'
+   },
+   guidelines:[
+     P('CIRSE','CIRSE portal intervention resources (TIPS/PVE context)','https://www.cirse.org/publications/standards-of-practice/cirse-documents/','Portal interventions.','Standard/practice',''),
+     P('AASLD/EASL context','Portal hypertension/gastric varices management guidance','https://www.aasld.org/practice-guidelines','Disease guideline context.','Guideline','')
+   ],
+   icd10:'I86.4/K74.x', procCodes:'BRTO/PARTO/CARTO', gipsa:'Confirm package.',
+   attachments:['Endoscopy report','CT/MRI shunt anatomy','LFTs/MELD','GI/hepatology note']},
+
+  {id:'pavm', cat:'Embolization / Pulmonary', name:'Pulmonary AVM Embolization (including HHT-related)',
+   indications:['Pulmonary AVM with right-to-left shunt, hypoxemia, paradoxical embolism risk, or prior stroke/TIA/brain abscess','Feeding artery amenable to embolization'],
+   denials:['Not necessary','Experimental'],
+   rebuttals:{
+     'Not necessary':'PAVMs carry risk of paradoxical embolism, stroke, and brain abscess; embolization is preventive and medically necessary in appropriate cases.',
+     'Experimental':'Transcatheter embolization is standard treatment for suitable PAVMs.'
+   },
+   guidelines:[
+     P('CIRSE','CIRSE embolization standards/resources','https://www.cirse.org/publications/standards-of-practice/cirse-documents/','Embolization practice.','Standard/practice',''),
+     P('HHT guideline context','International HHT guideline (PAVM screening/treatment)','https://pubmed.ncbi.nlm.nih.gov/?term=international+HHT+guideline+pulmonary+AVM','Attach current HHT guideline.','Guideline','2020')
+   ],
+   icd10:'Q25.72/I27.89 (as applicable)', procCodes:'Pulmonary AVM embolization', gipsa:'Confirm package/device costs.',
+   attachments:['CT chest/bubble echo','Oxygen saturation','Neuro history (stroke/TIA/abscess)','HHT evaluation if relevant']},
+
+  {id:'prostate_biopsy', cat:'Non-vascular / Biopsy', name:'Transperineal/Targeted Prostate Biopsy (image-guided)',
+   indications:['Elevated PSA/abnormal MRI PIRADS lesion requiring tissue diagnosis','Prior negative TRUS biopsy with persistent suspicion'],
+   denials:['Not necessary','Conventional biopsy sufficient'],
+   rebuttals:{
+     'Not necessary':'Tissue diagnosis is required for cancer detection/risk stratification and treatment planning.',
+     'Conventional biopsy sufficient':'MRI-targeted/transperineal approach may improve detection and reduce infection risk in selected patients; provide MRI and risk rationale.'
+   },
+   guidelines:[
+     P('EAU','EAU Prostate Cancer Guidelines (biopsy strategy)','https://uroweb.org/guidelines/prostate-cancer','Biopsy recommendations.','Guideline','current'),
+     P('NICE','Prostate cancer: diagnosis and management','https://www.nice.org.uk/guidance/ng131','Diagnosis/biopsy pathway.','Guideline','2019/updates')
+   ],
+   icd10:'R97.20/N40.x/C61 (as applicable)', procCodes:'Prostate biopsy (image-guided/targeted)', gipsa:'Confirm package.',
+   attachments:['PSA trend','mpMRI report (PIRADS)','DRE findings','Urology note']},
+
+  {id:'drainage_abscess', cat:'Non-vascular', name:'Percutaneous Abscess Drainage (abdominal/pelvic/thoracic)',
+   indications:['Drainable fluid collection/abscess with sepsis/pain/fever not responding to antibiotics alone','Post-op collection'],
+   denials:['Antibiotics only','Surgery preferred'],
+   rebuttals:{
+     'Antibiotics only':'Source control is required for abscess; percutaneous drainage is minimally invasive standard of care.',
+     'Surgery preferred':'Image-guided drainage has lower morbidity and is first-line for accessible collections.'
+   },
+   guidelines:[
+     P('SIR','SIR Quality Improvement Guidelines for Percutaneous Drainage/Aspiration of Abscess and Fluid Collections','https://www.jvir.org/article/S1051-0443(09)02464-X/fulltext','Drainage QI guideline.','QI guideline','2010'),
+     P('CIRSE','CIRSE percutaneous drainage/biopsy resources','https://www.cirse.org/publications/standards-of-practice/cirse-documents/','Practice resources.','Practice resource','')
+   ],
+   icd10:'K65.x/L02.x/J86.9/K68.11 (site-specific)', procCodes:'Percutaneous abscess drainage catheter placement', gipsa:'Confirm package.',
+   attachments:['CT/USG report','CBC/CRP/cultures','Antibiotic record','Surgical consult if needed']},
+
+  {id:'pleural_drain', cat:'Non-vascular', name:'Pleural Drainage / Tunneled Pleural Catheter / Chest Tube (image-guided)',
+   indications:['Symptomatic pleural effusion/empyema/pneumothorax','Malignant recurrent effusion requiring palliation'],
+   denials:['Not necessary','Conservative only'],
+   rebuttals:{
+     'Not necessary':'Drainage relieves dyspnea and treats infection/air leak; medically necessary.',
+     'Conservative only':'Document symptoms, effusion size, infection, or recurrence requiring drainage/catheter.'
+   },
+   guidelines:[
+     P('BTS','BTS Pleural Disease Guideline','https://www.brit-thoracic.org.uk/quality-improvement/guidelines/pleural-disease/','Pleural management.','Guideline','2023'),
+     P('SIR','SIR thoracic intervention resources','https://www.sirweb.org/in-practice/guidelines-and-statements/','Practice resources.','Practice resource','')
+   ],
+   icd10:'J90/J86.9/J93.x/C78.2 (as applicable)', procCodes:'Image-guided pleural drainage/tunneled catheter', gipsa:'Confirm package.',
+   attachments:['CXR/CT/USG','Respiratory status','Pleural fluid analysis','Oncology/pulmonology note']},
+
+  {id:'thermal_thyroid_cyst', cat:'Non-vascular', name:'Thyroid Cyst/ Nodular Cyst Ethanol Ablation (PEI) (selected)',
+   indications:['Recurrent symptomatic benign thyroid cyst after aspiration','Compressive symptoms or cosmetic concern with functional impact'],
+   denials:['Cosmetic','Surgery only'],
+   rebuttals:{
+     'Cosmetic':'Document compressive symptoms or recurrent fluid reaccumulation causing dysfunction.',
+     'Surgery only':'PEI is minimally invasive option for recurrent benign cysts in selected patients.'
+   },
+   guidelines:[
+     P('ETA/Korean guidance context','Minimally invasive thyroid treatments (PEI for cystic nodules)','https://pubmed.ncbi.nlm.nih.gov/?term=ethanol+ablation+thyroid+cyst+guideline','Attach current guidance.','Guideline/consensus','')
+   ],
+   icd10:'E04.1', procCodes:'Percutaneous ethanol injection/aspiration', gipsa:'Confirm package.',
+   attachments:['USG thyroid','FNAC benign','Symptom record','Prior aspiration record']},
+
+  {id:'msk_embolization', cat:'MSK / Pain', name:'MSK Embolization (adhesive capsulitis / plantar fasciitis / tendinopathy) - selected emerging',
+   indications:['Chronic refractory pain (adhesive capsulitis/plantar fasciitis/tendinopathy) after conservative therapy','Not candidate for/deferring surgery'],
+   denials:['Experimental','Not standard of care'],
+   rebuttals:{
+     'Experimental':'Emerging evidence supports MSK embolization in selected refractory cases; present as case-by-case medically necessary option with documented conservative failure.',
+     'Not standard of care':'Acknowledge evolving evidence; provide pain scores, failed physiotherapy/meds/injections, and specialist opinion.'
+   },
+   guidelines:[
+     P('Evidence note','MSK embolization evidence (PubMed)','https://pubmed.ncbi.nlm.nih.gov/?term=transarterial+embolization+adhesive+capsulitis+plantar+fasciitis','Attach key studies.','Emerging evidence',''),
+     P('SIR','SIR MSK embolization resources (if available)','https://www.sirweb.org/in-practice/guidelines-and-statements/','Check latest resources.','Practice resource','')
+   ],
+   icd10:'M75.0/M72.2/M77.x (as applicable)', procCodes:'Transarterial MSK embolization', gipsa:'Usually non-standard package; submit case-by-case.',
+   attachments:['Ortho/physio notes','Pain/VAS scores','MRI/USG','Failed conservative therapy record (>=3-6 months)']},
+
+  {id:'hcc_ablation_bridge', cat:'Interventional Oncology', name:'Tumor Ablation for Transplant Bridge/Downstaging (HCC)',
+   indications:['HCC within/near transplant criteria needing local control','Bridge to transplant or downstaging per MDT'],
+   denials:['Not necessary','Transplant only'],
+   rebuttals:{
+     'Not necessary':'Local therapy prevents progression/dropout while awaiting transplant and is guideline-supported.',
+     'Transplant only':'Ablation/TACE are accepted bridge/downstaging strategies per HCC guidelines and tumor board.'
+   },
+   guidelines:[
+     P('EASL','EASL HCC guideline (bridge/downstaging)','https://easl.eu/publication/management-of-hepatocellular-carcinoma/','Bridge/downstaging role.','Guideline','2018/updates'),
+     P('AASLD','AASLD HCC guidance','https://www.aasld.org/practice-guidelines','Bridge/downstaging.','Guidance','')
+   ],
+   icd10:'C22.0', procCodes:'Ablation/TACE as bridge (specify)', gipsa:'Confirm oncology package.',
+   attachments:['Tumor board note','Transplant listing/status','Imaging','AFP/LFT/MELD']},
+
+  {id:'biliary_stent_malignant', cat:'Non-vascular', name:'Malignant Biliary Obstruction Stenting (PTBD + stent)',
+   indications:['Malignant biliary obstruction with jaundice/pruritus/cholangitis','Need to reduce bilirubin for chemotherapy'],
+   denials:['Not necessary/palliative only'],
+   rebuttals:{
+     'Not necessary/palliative only':'Biliary drainage/stenting treats sepsis, relieves obstruction, enables chemotherapy, and improves quality of life; medically necessary.'
+   },
+   guidelines:[
+     P('CIRSE','CIRSE Standards of Practice on Percutaneous Transhepatic Cholangiography, Biliary Drainage and Stenting','https://link.springer.com/article/10.1007/s00270-021-02903-4','Biliary drainage/stenting.','Standard of practice','2021'),
+     P('ESMO/NCCN context','Biliary tract cancer supportive care/systemic therapy context','https://www.esmo.org/guidelines','Use disease-specific guidance.','Guideline','')
+   ],
+   icd10:'C22.1/C24.0/C25.x/K83.1', procCodes:'PTBD + biliary stent', gipsa:'Confirm oncology stent/package.',
+   attachments:['MRCP/CT','Bilirubin trend','Oncology plan','ERCP attempt/failure if any']},
+
+  {id:'perm_cath', cat:'Dialysis access', name:'Tunneled Dialysis Catheter Placement/Exchange (when access fails)',
+   indications:['Need for immediate dialysis access when AVF/AVG not usable','Catheter dysfunction/infection exchange per protocol'],
+   denials:['Not necessary'],
+   rebuttals:{
+     'Not necessary':'Dialysis is life-sustaining; tunneled catheter is required when permanent access is unavailable/nonfunctional.'
+   },
+   guidelines:[
+     P('KDOQI','KDOQI Vascular Access Guideline','https://www.kidney.org/professionals/guidelines/guidelines_commentaries/vascular-access','Access guidance.','Guideline','2019/2020'),
+     P('SIR','Central venous access service line resources','https://www.sirweb.org/in-practice/guidelines-and-statements/','Practice resources.','Practice resource','')
+   ],
+   icd10:'N18.6/Z99.2/T82.7xx', procCodes:'Tunneled dialysis catheter insertion/exchange', gipsa:'Confirm package.',
+   attachments:['Dialysis schedule','Access failure notes','Infection/culture if exchange','Nephrology note']},
+
+  {id:'vascular_access_port', cat:'Non-vascular / Access', name:'Chemoport / Tunneled Central Venous Access Placement',
+   indications:['Need for reliable venous access for chemotherapy/long-term infusions/TPN','Poor peripheral access with ongoing infusion need'],
+   denials:['Peripheral line sufficient','Not necessary'],
+   rebuttals:{
+     'Peripheral line sufficient':'Long-term vesicant/irritant infusions require central access; port reduces repeated cannulation and extravasation risk.',
+     'Not necessary':'Reliable access is required to deliver prescribed therapy safely.'
+   },
+   guidelines:[
+     P('SIR','SIR central venous access guidelines/resources','https://www.sirweb.org/in-practice/guidelines-and-statements/','Access guidance.','Practice resource',''),
+     P('Oncology practice','Oncology infusion access best-practice context (institutional/ASCO context)','https://pubmed.ncbi.nlm.nih.gov/?term=chemoport+central+venous+access+oncology+guideline','Attach local/oncology protocol.','Practice context','')
+   ],
+   icd10:'Z45.2/Z51.11 (as applicable)', procCodes:'Chemoport insertion', gipsa:'Confirm implant/package.',
+   attachments:['Oncology plan','Venous access history','Coagulation profile','Consent']}
 ];
 
 const COMMON_DENIALS = [
@@ -530,7 +898,13 @@ function renderEvidence(p){
   byId('evidence').innerHTML = `
     <div class="banner"><b>Selected:</b> ${esc(p.name)}<br><span class="small">Click links to open society guideline pages. Verify latest version/access. Use these as evidence attachments/citations in appeals.</span></div>
     <div class="kv"><b>Guidelines / evidence links</b></div>
-    <ul class="list">${p.guidelines.map(g=>`<li><b>${esc(g.org)}:</b> <a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.title)}</a>${g.note?` <span class="small">— ${esc(g.note)}</span>`:''}</li>`).join('')}</ul>
+    <ul class="list">${p.guidelines.map(g=>`<li><b>${esc(g.org)}:</b> <a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.title)}</a>${g.year?` <span class="badge year">${esc(g.year)}</span>`:''}${g.strength?` <span class="badge strength">${esc(g.strength)}</span>`:''}${g.note?` <span class="small">— ${esc(g.note)}</span>`:''}</li>`).join('')}</ul>
+    <div class="kv" style="margin-top:10px"><b>Code suggestions (clinician must verify)</b></div>
+    <ul class="list">
+      <li><b>ICD-10 (suggested):</b> ${esc(p.icd10 || p.codes || 'Verify')}</li>
+      <li><b>Procedure/CPT/ICD-PCS (placeholder):</b> ${esc(p.procCodes || 'Confirm local package/code')}</li>
+      <li><b>India package mapping (GIPSA/insurer):</b> ${esc(p.gipsa || 'Confirm hospital/insurer package; GIPSA non-PM-JAY package where applicable.')}</li>
+    </ul>
     <div class="kv" style="margin-top:10px"><b>Common denial reasons & rebuttal points</b></div>
     <ul class="list">${(p.denials||[]).map(d=>`<li><b>${esc(d)}:</b> ${esc(p.rebuttals&&p.rebuttals[d]?p.rebuttals[d]:'Address with guideline evidence, clinical severity, failed alternatives, and patient-specific risk/benefit.')}</li>`).join('')}</ul>
     <div class="kv" style="margin-top:10px"><b>General IR value points (use when relevant)</b></div>
@@ -555,6 +929,15 @@ function renderTips(p){
       <li>Ask for written reason for denial and appeal window; escalate to Grievance Redressal Officer, then Insurance Ombudsman if needed (per IRDAI rules).</li>
       <li>Avoid PHI in emails/WhatsApp; share only necessary documents through official channels.</li>
     </ul>
+    <div class="kv" style="margin-top:10px"><b>Cashless denial / escalation checklist (India)</b></div>
+    <ul class="list">
+      <li>Get denial in writing with reason, date/time, and name/designation (TPA/insurer).</li>
+      <li>Submit written reconsideration with this letter + guideline evidence + missing documents within 24-48h where possible.</li>
+      <li>For cashless denial: ask hospital TPA desk to record denial reason; patient may proceed on reimbursement basis if clinically needed (keep receipts).</li>
+      <li>File grievance with insurer Grievance Redressal Officer (GRO) with policy/claim no., denial reason, and attachments.</li>
+      <li>If unresolved: escalate to IRDAI Bima Bharosa (https://bimabharosa.irdai.gov.in) / IGMS and then Insurance Ombudsman (as applicable). Keep acknowledgement numbers.</li>
+      <li>For GIPSA/non-GIPSA packages: confirm package mapping/eligibility with TPA desk; attach hospital package estimate.</li>
+    </ul>
     <div class="banner warnbox" style="margin-top:10px"><b>Disclaimer:</b> Documentation aid only. Clinician is responsible for accuracy, consent, coding, and confirming current local payer policy and guideline versions.</div>`;
 }
 
@@ -575,6 +958,9 @@ function generate(){
   const procedureName = p ? p.name : '[Procedure]';
   const letterType = v('letterType');
   const urgency = v('urgency');
+  const gipsa = v('gipsa');
+  const denialRef = v('denialRef');
+  const escalationNote = v('escalationNote');
 
   const guidelinesText = (p.guidelines||[]).map((g,i)=>`${i+1}. ${g.org}: ${g.title} — ${g.url}`).join('\n');
   const attachmentsText = (p.attachments||[]).map((a,i)=>`- ${a}`).join('\n');
@@ -604,7 +990,7 @@ Age/Sex: ${ageSex}
 Policy/TPA/Claim/UHID: ${policy}
 Diagnosis: ${diagnosis}
 Proposed/Performed procedure: ${procedureName}
-${line('ICD-10', v('icd'))}${line('Procedure/Package code', v('procCode'))}
+${line('ICD-10', v('icd'))}${line('Procedure/Package code', v('procCode'))}${line('GIPSA/Package mapping (verify)', gipsa)}${line('Pre-auth/Denial ref', denialRef)}
 Dear Sir/Madam,
 
 I am writing to request ${letterType.toLowerCase()} for the above patient for ${procedureName}. This recommendation is made by the treating Interventional Radiology team based on the patient's clinical condition, imaging/laboratory findings, and established guideline-supported practice.
@@ -633,7 +1019,10 @@ In view of the documented diagnosis, clinical severity, and guideline-supported 
 ATTACHMENTS ENCLOSED (as available)
 ${attachmentsText}
 
-DECLARATION
+${escalationNote ? `ESCALATION / GRIEVANCE NOTE
+${escalationNote}
+
+` : ''}DECLARATION
 The information above is based on available clinical records. This letter is issued for insurance/TPA medical necessity review. No non-essential personal data is included beyond what is required for claim processing.
 
 Sincerely,
@@ -652,11 +1041,117 @@ function copyLetter(){
   });
 }
 function resetForm(){
-  ['patientName','ageSex','policy','insurer','diagnosis','icd','procCode','clinical','imaging','failed','rationale','doctor','denialText'].forEach(id=>byId(id).value='');
+  ['patientName','ageSex','policy','insurer','diagnosis','icd','procCode','clinical','imaging','failed','rationale','doctor','denialText','gipsa','denialRef','escalationNote'].forEach(id=>byId(id).value='');
+  byId('handout').textContent='Click \"Generate patient handout (EN/HI/KN)\" to create a simple explanation.';
   byId('letterType').selectedIndex=0; byId('urgency').selectedIndex=0; byId('denial').selectedIndex=0;
   byId('letter').textContent='Select a procedure, fill case details, then click "Generate letter".';
 }
 
+
+function generateHandout(){
+  const p=getProc();
+  const patient=v('patientName')||'[Patient]';
+  const diagnosis=v('diagnosis')||'[diagnosis]';
+  const procName=p?p.name:'[procedure]';
+  const doctor=v('doctor')||'[Doctor/Hospital]';
+  const urgency=v('urgency');
+  const rationale=v('rationale')||'This is a minimally invasive, image-guided treatment recommended for your condition.';
+  const clinical=v('clinical')||'';
+  const en = `PATIENT INFORMATION HANDOUT (English)
+Patient: ${patient}
+Condition: ${diagnosis}
+Planned procedure: ${procName}
+Treating team: ${doctor}
+
+What is this procedure?
+${procName} is a minimally invasive procedure performed by an Interventional Radiologist using imaging guidance. It is done through a small pinhole rather than a large surgery cut.
+
+Why is it advised?
+- Your condition: ${diagnosis}.
+- ${rationale}
+${clinical ? '- Your symptoms/summary: '+clinical : ''}
+
+What to expect (general)
+- Usually done under local anesthesia/sedation or as advised.
+- Small puncture, imaging-guided treatment, shorter recovery than open surgery in many cases.
+- Risks/benefits and alternatives will be explained by your doctor before consent.
+
+Urgency: ${urgency}.
+
+Questions to ask your doctor
+- Why this procedure is needed for me?
+- What are alternatives (including surgery/conservative care)?
+- What are risks, success rate, and recovery time?
+- What documents are needed for insurance/TPA approval?
+
+---
+`;
+
+  const hi = `मरीज़ जानकारी पत्र (सरल हिंदी)
+मरीज़: ${patient}
+समस्या/निदान: ${diagnosis}
+सुझाई गई प्रक्रिया: ${procName}
+उपचार करने वाली टीम: ${doctor}
+
+यह प्रक्रिया क्या है?
+${procName} एक न्यूनतम-चीरा (मिनिमली इनवेसिव) प्रक्रिया है, जो इंटरवेंशनल रेडियोलॉजिस्ट द्वारा इमेजिंग मार्गदर्शन में की जाती है। इसमें बड़े ऑपरेशन के बजाय छोटे छेद से इलाज किया जाता है।
+
+यह क्यों जरूरी है?
+- आपकी स्थिति: ${diagnosis}।
+- ${rationale}
+
+सामान्य जानकारी
+- यह प्रक्रिया आमतौर पर स्थानीय एनेस्थीसिया/सिडेशन में की जा सकती है (डॉक्टर के अनुसार)।
+- इसमें छोटा चीरा होता है और अक्सर रिकवरी जल्दी होती है।
+- जोखिम, लाभ और विकल्प आपकी सहमति से पहले डॉक्टर आपको समझाएंगे।
+
+महत्व/तत्कालता: ${urgency}।
+
+डॉक्टर से पूछें
+- मेरे लिए यह प्रक्रिया क्यों जरूरी है?
+- इसके विकल्प क्या हैं?
+- जोखिम, लाभ और ठीक होने का समय क्या है?
+- बीमा/TPA के लिए कौन से कागज़ चाहिए?
+
+---
+`;
+
+  const kn = `ರೋಗಿಗೆ ಮಾಹಿತಿ ಪತ್ರ (ಸರಳ ಕನ್ನಡ)
+ರೋಗಿ: ${patient}
+ಸಮಸ್ಯೆ/ರೋಗನಿರ್ಣಯ: ${diagnosis}
+ಸೂಚಿಸಿದ ಚಿಕಿತ್ಸೆ/ಪ್ರಕ್ರಿಯೆ: ${procName}
+ಚಿಕಿತ್ಸಕ ತಂಡ: ${doctor}
+
+ಈ પ્રક્રಿಯೆ ಏನು?
+${procName} ಇದು ಇಂಟರ್ವೆನ್ಷನಲ್ ರೇಡಿಯಾಲಜಿಸ್ಟ್ ಅವರು ಇಮೇಜಿಂಗ್ ಮಾರ್ಗದರ್ಶನದಲ್ಲಿ ಮಾಡುವ ಕನಿಷ್ಠ ಚೀರು (ಮಿನಿಮಲಿ ಇನ್ವೇಸಿವ್) ಚಿಕಿತ್ಸೆಯಾಗಿದೆ. ದೊಡ್ಡ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆಯ ಬದಲು ಸಣ್ಣ ರಂಧ್ರದ ಮೂಲಕ ಚಿಕಿತ್ಸೆ ಮಾಡಲಾಗುತ್ತದೆ.
+
+ಇದು ಏಕೆ ಅಗತ್ಯ?
+- ನಿಮ್ಮ ಸ್ಥಿತಿ: ${diagnosis}.
+- ${rationale}
+
+ಸಾಮಾನ್ಯ ಮಾಹಿತಿ
+- ಸಾಮಾನ್ಯವಾಗಿ ಸ್ಥಳೀಯ ಅರಿವಳಿಕೆ ಕಡಿಮೆಗೊಳಿಸುವ ಔಷಧ/ಸೆಡೇಶನ್‌ನಲ್ಲಿ ಮಾಡಬಹುದು (ಡಾಕ್ಟರ್ ಸಲಹೆ ప్రకారం).
+- ಸಣ್ಣ ಚೀರು, ಕಡಿಮೆ ನೋವು, ಹಲವು ಸಂದರ್ಭಗಳಲ್ಲಿ ವೇಗವಾದ ಚೇತರಿಕೆ.
+- ಅಪಾಯಗಳು, ಲಾಭಗಳು ಮತ್ತು ಪರ್ಯಾಯಗಳನ್ನು ಒಪ್ಪಿಗೆ ಪಡೆಯುವ ಮೊದಲು ಡಾಕ್ಟರ್ ವಿವರಿಸುತ್ತಾರೆ.
+
+ತುರ್ತು/ಅವಶ್ಯಕತೆ: ${urgency}.
+
+ಡಾಕ್ಟರ್‌ను ಕೇಳಿ
+- ನನಗೆ ಇದು ಏಕೆ ಬೇಕು?
+- ಪರ್ಯಾಯಗಳು ಏನು?
+- ಅಪಾಯ/ಲಾಭ/ಚೇತರಿಕೆ ಸಮಯ ಎಷ್ಟು?
+- ವಿಮೆ/TPA ಗೆ ಯಾವ ದಾಖಲೆಗಳು ಬೇಕು?
+`;
+
+  byId('handout').textContent = en + "\n" + hi + "\n" + kn + "\n(Clinician to verify and simplify further as needed. Not a consent form.)";
+}
+
+function copyHandout(){
+  const t = byId('handout').textContent;
+  navigator.clipboard.writeText(t).then(()=>alert('Handout copied to clipboard.')).catch(()=>{
+    const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); alert('Handout copied.');
+  });
+}
 // --- On-device AI (optional) ---
 let webllm = null;
 let engine = null;

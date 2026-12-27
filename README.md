@@ -6,10 +6,12 @@ A self-contained, offline, platform-agnostic web app that helps Indian Intervent
 Indian IRs routinely face insurance pushback for standard procedures (PAE, UAE, TARE/Y-90, TACE, varicose ablation, ablation, embolization, drains, stenting etc.) with denials like "experimental", "cosmetic", "not medically necessary", or "not standard of care". The evidence exists (CIRSE/SIR/ACR/NICE/multi-society guidelines) but assembling it per case is slow.
 
 ## What it does
-- Procedure picker with built-in evidence database (guideline links from CIRSE, SIR, ACR/others) and common denial-rebuttal points.
-- Patient/case form (no PHI leaves the browser; nothing is uploaded by the app).
+- Procedure picker with built-in evidence database (40+ IR procedures) with guideline links (CIRSE, SIR, NICE, ESVS, AASLD/EASL, KDOQI etc.), evidence-strength/year tags, and common denial-rebuttal points.
+- Patient/case form (no PHI leaves the browser; nothing is uploaded by the app) including India payer/admin fields (GIPSA/package mapping placeholder, pre-auth/denial ref, escalation note).
 - One-click generation of a printable/copyable justification letter tailored to: insurer/TPA, pre-auth or appeal, clinical indication, failed conservative therapy, imaging/labs, urgency.
-- On-demand "evidence pack" for the selected procedure: guideline links + key talking points + suggested attachments checklist.
+- On-demand "evidence pack" for the selected procedure: guideline links + strength/year + key talking points + ICD-10/procedure code suggestions + GIPSA package placeholder + suggested attachments checklist.
+- Bilingual patient-facing handout generator (English + simple Hindi + simple Kannada) as an optional explanation sheet (not a consent form).
+- India cashless denial / escalation checklist (written denial, reconsideration, GRO, IRDAI Bima Bharosa/IGMS, Insurance Ombudsman) included in the tips panel.
 - Optional on-device AI assist (WebGPU, browser-local): upload a rejection letter PDF, extract text locally, and use a small open-source LLM to auto-extract key details and draft an appeal.
 - Core generator works fully offline. AI assist needs a one-time model download (then cached) and a WebGPU-capable browser. No backend. No data storage.
 

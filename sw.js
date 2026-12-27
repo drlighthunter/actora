@@ -1,7 +1,7 @@
 /* IR Justify service worker: enables offline/air-gapped use after first load.
    Caches app shell. Does NOT cache model weights (those are managed by browser/WebLLM cache).
 */
-const CACHE_NAME = 'ir-justify-v2';
+const CACHE_NAME = 'ir-justify-v3';
 const APP_SHELL = [
   './',
   './index.html',
