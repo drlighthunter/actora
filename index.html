@@ -981,15 +981,24 @@ function renderProcList(){
   sel.innerHTML='';
   PROCEDURES.filter(p=>!q || (p.name+' '+p.cat+' '+p.indications.join(' ')+' '+p.id).toLowerCase().includes(q))
     .forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.name+'  ['+p.cat+']'; sel.appendChild(o)});
-  if(!sel.options.length){const o=document.createElement('option');o.value='';o.textContent='No match'; sel.appendChild(o)}
+  if(!sel.options.length){const o=document.createElement('option');o.value='__nomatch__';o.textContent='No match - clear search'; sel.appendChild(o)}
   if([...sel.options].some(o=>o.value===prev)) sel.value=prev;
   onProcChange();
 }
 
-function getProc(){return PROCEDURES.find(p=>p.id===byId('procedure').value) || PROCEDURES[0]}
+function getProc(){
+  const id = byId('procedure').value;
+  if(id==='__nomatch__') return null;
+  return PROCEDURES.find(p=>p.id===id) || (id?null:PROCEDURES[0]);
+}
 
 function onProcChange(){
-  const p=getProc(); if(!p) return;
+  const p=getProc();
+  if(!p){
+    byId('procMeta').innerHTML = '<div class="small">No procedure selected. Clear search to see all procedures.</div>';
+    byId('evidence').innerHTML = '<div class="small">No procedure selected.</div>';
+    return;
+  }
   byId('procCode').placeholder = p.procCodes || p.codes || 'Hospital package / code';
   // denial options: procedure-specific + common
   const dl=byId('denial'); const keep=dl.value;
@@ -1058,6 +1067,7 @@ function line(label,val){return val?`${label}: ${val}\n`:''}
 
 function generate(){
   const p=getProc();
+  if(!p){ alert('Select a procedure first (clear search if needed).'); return; }
   const denial = v('denialText') || v('denial');
   const procRebuttal = (p.rebuttals && p.rebuttals[v('denial')]) ? p.rebuttals[v('denial')] : '';
   const today = v('date') || new Date().toISOString().slice(0,10);
@@ -1168,6 +1178,7 @@ function resetForm(){
 
 function generateHandout(){
   const p=getProc();
+  if(!p){ alert('Select a procedure first.'); return; }
   const patient=v('patientName')||'[Patient]';
   const diagnosis=v('diagnosis')||'[diagnosis]';
   const procName=p?p.name:'[procedure]';
@@ -1410,7 +1421,7 @@ function importCaseJSON(ev){
 }
 
 function buildEvidencePackHTML(){
-  const p = getProc();
+  const p = getProc() || {name:'No procedure selected', guidelines:[], attachments:[], denials:[], rebuttals:{}};
   const letter = byId('letter').textContent || '';
   const handout = byId('handout').textContent || '';
   const letterhead = getLetterhead();
