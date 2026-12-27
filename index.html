@@ -155,6 +155,10 @@ input[type=checkbox]{width:auto;margin-right:8px;accent-color:var(--accent)}
     <label>Why IR procedure is requested (specific to this patient)</label>
     <textarea id="rationale" placeholder="Minimally invasive, organ-preserving, lower morbidity vs surgery, day-care feasible, specific anatomy favors IR approach..."></textarea>
     <div class="row">
+      <div><label>Conventional alternative considered</label><input id="conventionalAlt" placeholder="e.g., open surgery / TURP / hysterectomy / prolonged medical therapy"></div>
+      <div><label>Why IR preferred over conventional (this case)</label><input id="irVsConventional" placeholder="e.g., high surgical risk, less morbidity, organ preservation, faster recovery, anatomy favors IR"></div>
+    </div>
+    <div class="row">
       <div><label>Urgency</label>
         <select id="urgency"><option>Elective (planned)</option><option>Early (within 1-2 weeks)</option><option>Urgent (within 24-72h)</option><option>Emergency / limb or life saving</option></select></div>
       <div><label>Treating IR / Hospital</label><input id="doctor" placeholder="Dr. Name, Dept, Hospital, City"></div>
@@ -2595,6 +2599,7 @@ const PROCEDURES = [
   }
 ];
 const COMMON_DENIALS = [
+  'Why modern/minimally invasive IR treatment instead of conventional surgery/treatment?',
   'Termed experimental/investigational',
   'Not medically necessary / not covered',
   'Cosmetic procedure',
@@ -2603,6 +2608,13 @@ const COMMON_DENIALS = [
   'Lack of pre-authorization (emergency/retrospective)',
   'Insufficient clinical documentation',
   'Policy exclusion / package limitation'
+];
+const IR_STANDARD_OF_CARE = [
+  'Interventional Radiology (IR) is an established medical specialty; image-guided minimally invasive procedures are part of guideline-supported standard care for selected patients.',
+  '“Modern”/endovascular/image-guided does not mean experimental when the procedure is supported by society guidelines and peer-reviewed evidence for the indication.',
+  'IR is preferred over conventional/open treatment when it offers equivalent or appropriate clinical benefit with lower morbidity, less blood loss/pain, shorter hospital stay, faster recovery, organ preservation, or suitability in high surgical-risk patients.',
+  'Choice of IR vs conventional treatment is individualized based on diagnosis, anatomy, comorbidity/fitness, urgency, prior treatment failure, and patient-informed consent/shared decision-making.',
+  'The request is for a documented medical indication (not cosmetic/experimental) and is supported by the attached clinical records and guideline evidence.'
 ];
 function byId(id){return document.getElementById(id)}
 function esc(s){return (s||'').toString().replace(/[&<>"']/g,c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]))}
@@ -2678,6 +2690,10 @@ function renderEvidence(p){
     </ul>
     <div class="kv" style="margin-top:10px"><b>Common denial reasons & rebuttal points</b></div>
     <ul class="list">${(p.denials||[]).map(d=>`<li><b>${esc(d)}:</b> ${esc(p.rebuttals&&p.rebuttals[d]?p.rebuttals[d]:'Address with guideline evidence, clinical severity, failed alternatives, and patient-specific risk/benefit.')}</li>`).join('')}</ul>
+    <div class="kv" style="margin-top:10px"><b>Why IR over conventional treatment (standard rebuttal)</b></div>
+    <ul class="list">
+      ${IR_STANDARD_OF_CARE.map(x=>`<li>${esc(x)}</li>`).join('')}
+    </ul>
     <div class="kv" style="margin-top:10px"><b>General IR value points (use when relevant)</b></div>
     <ul class="list">
       <li>Minimally invasive, image-guided, organ-preserving; usually lower morbidity and shorter hospital stay vs open surgery.</li>
@@ -2739,15 +2755,20 @@ function generate(){
   const claimMode = v('claimMode');
   const denialDateTime = v('denialDateTime');
   const consultantReg = v('consultantReg');
+  const conventionalAlt = v('conventionalAlt');
+  const irVsConventional = v('irVsConventional');
 
   const guidelinesText = (p.guidelines||[]).map((g,i)=>`${i+1}. ${g.org}: ${g.title} — ${g.url}`).join('\n');
   const attachmentsText = (p.attachments||[]).map((a,i)=>`- ${a}`).join('\n');
   const indicationText = (p.indications||[]).map(a=>`- ${a}`).join('\n');
 
+  const defaultRebuttal = (denial === 'Why modern/minimally invasive IR treatment instead of conventional surgery/treatment?')
+    ? 'Interventional Radiology is an established, guideline-supported specialty. The requested image-guided minimally invasive procedure is not experimental for this indication; it is selected because it is clinically appropriate and offers lower morbidity/faster recovery/organ preservation or is safer than conventional surgery in this patient. Conventional alternative was considered: ' + (conventionalAlt || '[specify]') + '. IR preferred because: ' + (irVsConventional || '[patient-specific reason]') + '.'
+    : 'The requested procedure is medically necessary for this patient based on documented clinical findings, failure/unsuitability of conservative or alternative options, and support from recognized society guidelines/evidence. The indication is therapeutic (not cosmetic/experimental) for this specific case.';
   const denialBlock = denial ? `
 DENIAL / OBJECTION BEING ADDRESSED
 - Insurer/TPA stated reason: ${denial}
-- Clinical/rebuttal response: ${procRebuttal || 'The requested procedure is medically necessary for this patient based on documented clinical findings, failure/unsuitability of conservative or alternative options, and support from recognized society guidelines/evidence. The indication is therapeutic (not cosmetic/experimental) for this specific case.'}
+- Clinical/rebuttal response: ${procRebuttal || defaultRebuttal}
 ` : '';
 
   const emergencyLine = /Emergency|Urgent/i.test(urgency) ? 
@@ -2786,6 +2807,12 @@ WHY THIS IR PROCEDURE IS MEDICALLY NECESSARY FOR THIS PATIENT
 ${v('rationale') || '- Minimally invasive, image-guided treatment appropriate for this patient’s documented condition.'}
 - Procedure-appropriate indication(s):
 ${indicationText || '- As per treating physician assessment.'}
+
+WHY IR / MINIMALLY INVASIVE TREATMENT OVER CONVENTIONAL TREATMENT
+- Conventional alternative considered: ${conventionalAlt || '[Open surgery / conventional procedure / prolonged conservative care - specify]'}
+- Why IR preferred for this patient: ${irVsConventional || '[Lower morbidity, faster recovery, organ preservation, high surgical risk, anatomy suitability, failed conservative care, patient-specific reason]'}
+- Interventional Radiology is an established specialty; image-guided minimally invasive treatment is guideline-supported standard care for selected indications.
+- This is not "experimental only because it is modern"; it is evidence-based and clinically indicated for this documented condition.
 
 ${emergencyLine}${denialBlock}
 EVIDENCE / GUIDELINE SUPPORT (selected)
@@ -2981,7 +3008,7 @@ function fillEmergencyMinimum(){
 
 let _autosaveTimer=null;
 function setupAutosave(){
-  const ids=['letterType','date','patientName','ageSex','policy','insurer','mrn','claimMode','diagnosis','icd','procCode','clinical','imaging','failed','rationale','urgency','doctor','denial','denialText','gipsa','denialRef','denialDateTime','consultantReg','escalationNote','procDateTime','intimationRef','procedure','search'];
+  const ids=['letterType','date','patientName','ageSex','policy','insurer','mrn','claimMode','diagnosis','icd','procCode','clinical','imaging','failed','rationale','conventionalAlt','irVsConventional','urgency','doctor','denial','denialText','gipsa','denialRef','denialDateTime','consultantReg','escalationNote','procDateTime','intimationRef','procedure','search'];
   ids.forEach(id=>{ const el=byId(id); if(!el) return; const ev=el.tagName==='SELECT'?'change':'input'; el.addEventListener(ev,()=>{ clearTimeout(_autosaveTimer); _autosaveTimer=setTimeout(()=>{ try{ saveDraft(); const ds=byId('draftStatus'); if(ds && !ds.textContent.includes('restored')) ds.textContent='Draft autosaved locally at '+new Date().toLocaleTimeString()+'.'; }catch(e){} }, 800); }); });
 }
 
@@ -3029,7 +3056,7 @@ function loadLogoFile(ev){
 }
 
 function collectCase(includePHI){
-  const ids = ['letterType','date','patientName','ageSex','policy','insurer','mrn','claimMode','diagnosis','icd','procCode','clinical','imaging','failed','rationale','urgency','doctor','denial','denialText','gipsa','denialRef','denialDateTime','consultantReg','escalationNote','procDateTime','intimationRef'];
+  const ids = ['letterType','date','patientName','ageSex','policy','insurer','mrn','claimMode','diagnosis','icd','procCode','clinical','imaging','failed','rationale','conventionalAlt','irVsConventional','urgency','doctor','denial','denialText','gipsa','denialRef','denialDateTime','consultantReg','escalationNote','procDateTime','intimationRef'];
   const phi = new Set(['patientName','ageSex','policy','mrn','denialRef','intimationRef']);
   const ver = window.__IR_DB_VERSION || DB_VERSION;
   const out = { version: ver, exportedAt: new Date().toISOString(), procedureId: byId('procedure').value, includePHI: !!includePHI, fields:{} };
