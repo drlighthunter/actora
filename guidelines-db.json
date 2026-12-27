@@ -32,32 +32,36 @@
           "title": "CIRSE Standards of Practice on Prostatic Artery Embolisation",
           "url": "https://link.springer.com/article/10.1007/s00270-019-02379-3",
           "note": "Indications, technique, outcomes, safety.",
-          "strength": "",
-          "year": ""
+          "strength": "CIRSE standard of practice",
+          "year": "2020",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "SIR",
           "title": "SIR Guidelines and Statements (PAE / genitourinary embolization resources)",
           "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
           "note": "See embolization/men’s health sections; SIR carrier advocacy letters available.",
-          "strength": "",
-          "year": ""
+          "strength": "SIR guidance/resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "SIR",
           "title": "SIR Carrier Advocacy Coverage Letter - PAE (member resource/news)",
           "url": "https://www.sirweb.org/publications/news/updated-carrier-advocacy-coverage-letters/",
           "note": "Coverage/appeal support context.",
-          "strength": "",
-          "year": ""
+          "strength": "SIR coverage/appeal resource",
+          "year": "current",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "NICE (UK)",
           "title": "Prostate artery embolisation for lower urinary tract symptoms caused by benign prostatic hyperplasia",
           "url": "https://www.nice.org.uk/guidance/ipg611",
           "note": "Evidence-based interventional procedure guidance.",
-          "strength": "",
-          "year": ""
+          "strength": "NICE interventional procedure guidance",
+          "year": "2018",
+          "lastVerified": "2026-12-27"
         }
       ],
       "codes": "ICD-10: N40.x; Procedure: hospital package / IR embolization code (confirm local).",
@@ -99,32 +103,36 @@
           "title": "Uterine Artery Embolization for Symptomatic Leiomyomata (CIRSE/Quality assurance context)",
           "url": "https://link.springer.com/article/10.1007/s00270-014-1031-x",
           "note": "Quality improvement/standards context.",
-          "strength": "",
-          "year": ""
+          "strength": "CIRSE quality improvement/standard context",
+          "year": "2014",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "ACR/SIR",
           "title": "ACR-SIR Practice Parameter / quality resources for uterine fibroid embolization",
           "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
           "note": "See SIR guidelines/statements and ACR parameters.",
-          "strength": "",
-          "year": ""
+          "strength": "ACR/SIR practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "NICE (UK)",
           "title": "Heavy menstrual bleeding: assessment and management (includes UAE)",
           "url": "https://www.nice.org.uk/guidance/ng88",
           "note": "Recommends UAE as option for fibroids >=3cm.",
-          "strength": "",
-          "year": ""
+          "strength": "NICE guideline (NG88)",
+          "year": "2018/2021 update",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "RCOG/NICE context",
           "title": "Uterine artery embolisation for fibroids",
           "url": "https://www.nice.org.uk/guidance/ipg367",
           "note": "Interventional procedure guidance.",
-          "strength": "",
-          "year": ""
+          "strength": "NICE interventional procedure guidance",
+          "year": "2010",
+          "lastVerified": "2026-12-27"
         }
       ],
       "codes": "ICD-10: D25.x/D26.x/N92.x; Procedure: UAE (confirm local package).",
@@ -162,32 +170,36 @@
           "title": "CIRSE Standards of Practice on Hepatic Transarterial Chemoembolisation",
           "url": "https://link.springer.com/article/10.1007/s00270-021-02968-1",
           "note": "Indications, technique, complications, follow-up.",
-          "strength": "",
-          "year": ""
+          "strength": "CIRSE standard of practice",
+          "year": "2021",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "EASL",
           "title": "EASL Clinical Practice Guidelines: Management of HCC",
           "url": "https://easl.eu/publication/management-of-hepatocellular-carcinoma/",
           "note": "Locoregional therapy role including TACE.",
-          "strength": "",
-          "year": ""
+          "strength": "EASL clinical practice guideline",
+          "year": "2018",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "AASLD",
           "title": "AASLD Guidance on HCC",
           "url": "https://www.aasld.org/practice-guidelines",
           "note": "HCC management framework.",
-          "strength": "",
-          "year": ""
+          "strength": "AASLD guidance",
+          "year": "2023",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "BCLC",
           "title": "BCLC Strategy for Prognosis Prediction and Treatment Recommendation",
           "url": "https://www.bclc-network.com/",
           "note": "Stage-based treatment selection.",
-          "strength": "",
-          "year": ""
+          "strength": "BCLC staging/treatment framework",
+          "year": "2022 update",
+          "lastVerified": "2026-12-27"
         }
       ],
       "codes": "ICD-10: C22.0/C78.7; Procedure: hepatic chemoembolization (confirm local).",
@@ -225,33 +237,37 @@
           "org": "CIRSE",
           "title": "CIRSE Standards/IR oncology resources (TARE context via IO) ",
           "url": "https://www.cirse.org/publications/standards-of-practice/cirse-documents/",
-          "note": "See IO/embolization guidance; pair with disease-specific evidence.",
-          "strength": "",
-          "year": ""
+          "note": "Use procedure/disease-specific IO evidence; attach local MDT rationale.",
+          "strength": "CIRSE standards index (IO/embolization)",
+          "year": "current",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "SIR",
           "title": "SIR Patient appeal letters / carrier advocacy (includes TARE/Y-90)",
           "url": "https://www.sirweb.org/publications/news/patient-appeal-letters-available-for-ir-care/",
           "note": "Patient appeal support for denials.",
-          "strength": "",
-          "year": ""
+          "strength": "SIR appeal/coverage resource",
+          "year": "current",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "EASL",
           "title": "EASL HCC guideline (locoregional therapies incl. TARE in selected cases)",
           "url": "https://easl.eu/publication/management-of-hepatocellular-carcinoma/",
           "note": "Framework for HCC.",
-          "strength": "",
-          "year": ""
+          "strength": "EASL guideline (HCC locoregional therapy context)",
+          "year": "2018",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "NCCN (reference)",
-          "title": "NCCN Guidelines (HCC/colon - TARE in selected settings)",
-          "url": "https://www.nccn.org/guidelines",
+          "title": "NCCN Guidelines (HCC/colon/NET - TARE in selected settings; verify current version)",
+          "url": "https://www.nccn.org/guidelines/category_1",
           "note": "Check current disease-specific version; cite per access.",
-          "strength": "",
-          "year": ""
+          "strength": "NCCN disease guideline (verify access/version)",
+          "year": "current",
+          "lastVerified": "2026-12-27"
         }
       ],
       "codes": "ICD-10: C22.0/C78.7; Procedure: Y-90 radioembolization (confirm local).",
@@ -290,32 +306,36 @@
           "title": "CIRSE Standards of Practice on Thermal Ablation of Liver Tumours",
           "url": "https://link.springer.com/article/10.1007/s00270-020-02471-z",
           "note": "Liver ablation standards.",
-          "strength": "",
-          "year": ""
+          "strength": "CIRSE standard of practice",
+          "year": "2020",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "CIRSE",
           "title": "CIRSE Standards of Practice on Thermal Ablation of Primary and Secondary Lung Tumours",
           "url": "https://link.springer.com/article/10.1007/s00270-020-02432-6",
           "note": "Lung ablation.",
-          "strength": "",
-          "year": ""
+          "strength": "CIRSE standard of practice",
+          "year": "2020",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "CIRSE",
           "title": "CIRSE Standards of Practice on Percutaneous Ablation of Small Renal Cell Carcinoma",
           "url": "https://link.springer.com/article/10.1007/s00270-016-1531-y",
           "note": "Small RCC ablation.",
-          "strength": "",
-          "year": ""
+          "strength": "CIRSE standard of practice",
+          "year": "2017",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "CIRSE",
           "title": "CIRSE Standards of Practice on Thermal Ablation of Bone Tumours",
           "url": "https://link.springer.com/article/10.1007/s00270-022-03126-x",
           "note": "Bone tumor ablation/palliation.",
-          "strength": "",
-          "year": ""
+          "strength": "CIRSE standard of practice",
+          "year": "2022",
+          "lastVerified": "2026-12-27"
         }
       ],
       "codes": "ICD-10: tumor-specific (C22.0/C34.x/C64.x/C79.x etc.); Procedure: percutaneous ablation (confirm local).",
@@ -356,32 +376,36 @@
           "title": "CIRSE venous intervention resources / endovascular venous practice",
           "url": "https://www.cirse.org/publications/standards-of-practice/cirse-documents/",
           "note": "See venous-related standards.",
-          "strength": "",
-          "year": ""
+          "strength": "CIRSE/venous practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "ESVS",
           "title": "ESVS 2022 Clinical Practice Guidelines on the Management of Chronic Venous Disease",
           "url": "https://esvs.org/guidelines/",
           "note": "Strong guideline basis for ablation.",
-          "strength": "",
-          "year": ""
+          "strength": "ESVS clinical practice guideline",
+          "year": "2022",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "NICE (UK)",
           "title": "Varicose veins: diagnosis and management (NG168)",
           "url": "https://www.nice.org.uk/guidance/ng168",
           "note": "Endothermal ablation first-line for suitable reflux.",
-          "strength": "",
-          "year": ""
+          "strength": "NICE guideline (NG168)",
+          "year": "2013 (updates reviewed)",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "SIR",
           "title": "SIR venous/embolization guidance resources",
           "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
           "note": "Practice resources.",
-          "strength": "",
-          "year": ""
+          "strength": "SIR practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
         }
       ],
       "codes": "ICD-10: I83.x; Procedure: endovenous ablation (confirm local).",
@@ -418,16 +442,18 @@
           "title": "CIRSE Standards of Practice for the Endovascular Treatment of Pelvic Venous Disorders in Women",
           "url": "https://link.springer.com/article/10.1007/s00270-026-04700-3",
           "note": "2026 standards.",
-          "strength": "",
-          "year": ""
+          "strength": "CIRSE standard of practice",
+          "year": "2026",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "SIR",
           "title": "SIR Guidelines/Statements (venous embolization)",
           "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
           "note": "See embolization/venous.",
-          "strength": "",
-          "year": ""
+          "strength": "SIR practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
         }
       ],
       "codes": "ICD-10: I86.2/N94.89 (as applicable); Procedure: ovarian/pelvic vein embolization.",
@@ -464,32 +490,36 @@
           "title": "CIRSE Standards of Practice on Below-the-Knee Revascularisation",
           "url": "https://link.springer.com/article/10.1007/s00270-021-02891-5",
           "note": "BTK revascularization.",
-          "strength": "",
-          "year": ""
+          "strength": "CIRSE standard of practice",
+          "year": "2021",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "CIRSE",
           "title": "CIRSE Guidelines on Endovascular Treatment in Aortoiliac Arterial Disease",
           "url": "https://link.springer.com/article/10.1007/s00270-013-0741-9",
           "note": "Aortoiliac.",
-          "strength": "",
-          "year": ""
+          "strength": "CIRSE guideline",
+          "year": "2014",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "ESVS",
           "title": "ESVS 2024 Peripheral Arterial and Aortic Diseases Guidelines (and CLTI guidance)",
           "url": "https://esvs.org/guidelines/",
           "note": "Comprehensive PAD/CLTI guidance.",
-          "strength": "",
-          "year": ""
+          "strength": "ESVS clinical practice guideline",
+          "year": "2024",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "SIR",
           "title": "SIR PAD/Peripheral arterial resources",
           "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
           "note": "Practice resources.",
-          "strength": "",
-          "year": ""
+          "strength": "SIR practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
         }
       ],
       "codes": "ICD-10: I70.2x/I70.4x; Procedure: angioplasty/stenting (confirm local).",
@@ -526,24 +556,27 @@
           "title": "CIRSE Standards of Practice on Endovascular Treatment of Acute Pulmonary Embolism",
           "url": "https://link.springer.com/article/10.1007/s00270-025-04312-3",
           "note": "Acute PE endovascular management.",
-          "strength": "",
-          "year": ""
+          "strength": "CIRSE standard of practice",
+          "year": "2026",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "SIR",
           "title": "SIR IVC filter/venous thromboembolism guidance resources",
           "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
           "note": "VTE resources.",
-          "strength": "",
-          "year": ""
+          "strength": "SIR practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "ESC/ERS",
           "title": "ESC/ERS Guidelines for diagnosis and management of acute PE",
           "url": "https://www.escardio.org/Guidelines",
           "note": "Risk-stratified PE management.",
-          "strength": "",
-          "year": ""
+          "strength": "ESC/ERS guideline",
+          "year": "2019",
+          "lastVerified": "2026-12-27"
         }
       ],
       "codes": "ICD-10: I26.x/I82.4x; Procedure: CDT/thrombectomy.",
@@ -578,32 +611,36 @@
           "title": "CIRSE Standards of Practice for the Provision of Emergency IR Care on a 24/7 Basis",
           "url": "https://link.springer.com/article/10.1007/s00270-025-04321-2",
           "note": "Emergency IR service standards.",
-          "strength": "",
-          "year": ""
+          "strength": "CIRSE standard of practice",
+          "year": "2026",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "CIRSE",
           "title": "Quality Improvement Guidelines for Endovascular Treatment of Traumatic Hemorrhage",
           "url": "https://link.springer.com/article/10.1007/s00270-012-0339-7",
           "note": "Trauma hemorrhage.",
-          "strength": "",
-          "year": ""
+          "strength": "CIRSE quality improvement guideline",
+          "year": "2012",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "CIRSE",
           "title": "CIRSE Standards of Practice on Bronchial Artery Embolisation",
           "url": "https://link.springer.com/article/10.1007/s00270-022-03127-w",
           "note": "Hemoptysis example.",
-          "strength": "",
-          "year": ""
+          "strength": "CIRSE standard of practice",
+          "year": "2022",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "CIRSE",
           "title": "CIRSE Standards of Practice on Gynaecological and Obstetric Haemorrhage",
           "url": "https://cvirendovasc.springeropen.com/articles/10.1186/s42155-020-00174-7",
           "note": "Obstetric/gyn hemorrhage.",
-          "strength": "",
-          "year": ""
+          "strength": "CIRSE standard of practice",
+          "year": "2020",
+          "lastVerified": "2026-12-27"
         }
       ],
       "codes": "ICD-10: cause-specific (K92.2/R04.2/O72.x/S36.x etc.); Procedure: embolization.",
@@ -638,16 +675,18 @@
           "title": "CIRSE Standards of Practice on Percutaneous Transhepatic Cholangiography, Biliary Drainage and Stenting",
           "url": "https://link.springer.com/article/10.1007/s00270-021-02903-4",
           "note": "PTC/PTBD/stenting standards.",
-          "strength": "",
-          "year": ""
+          "strength": "CIRSE standard of practice",
+          "year": "2021",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "SIR",
           "title": "SIR quality improvement guidelines for percutaneous transhepatic biliary drainage",
           "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
           "note": "See non-vascular interventions.",
-          "strength": "",
-          "year": ""
+          "strength": "SIR QI/practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
         }
       ],
       "codes": "ICD-10: K83.1/K80.x/C24.x; Procedure: PTBD/stent.",
@@ -682,16 +721,18 @@
           "title": "CIRSE Standards of Practice on Nephrostomy and Ureteric Stent Placement and Exchange",
           "url": "https://link.springer.com/article/10.1007/s00270-025-04328-9",
           "note": "2026 nephrostomy/ureteric stent standards.",
-          "strength": "",
-          "year": ""
+          "strength": "CIRSE standard of practice",
+          "year": "2025/2026",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "SIR",
           "title": "SIR Quality Improvement Guidelines for Percutaneous Nephrostomy",
           "url": "https://www.jvir.org/article/S1051-0443(15)01397-7/fulltext",
           "note": "QI guideline.",
-          "strength": "",
-          "year": ""
+          "strength": "SIR quality improvement guideline",
+          "year": "2016",
+          "lastVerified": "2026-12-27"
         }
       ],
       "codes": "ICD-10: N13.x/N20.0; Procedure: PCN/ureteric stent.",
@@ -725,16 +766,18 @@
           "title": "CIRSE Guidelines on Percutaneous Needle Biopsy (PNB)",
           "url": "https://link.springer.com/article/10.1007/s00270-017-1658-5",
           "note": "Biopsy guideline.",
-          "strength": "",
-          "year": ""
+          "strength": "CIRSE guideline",
+          "year": "2017",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "SIR",
           "title": "SIR Quality Improvement Guidelines for Percutaneous Drainage/Aspiration",
           "url": "https://www.jvir.org/article/S1051-0443(09)02464-X/fulltext",
           "note": "Drainage QI.",
-          "strength": "",
-          "year": ""
+          "strength": "SIR quality improvement guideline",
+          "year": "2010",
+          "lastVerified": "2026-12-27"
         }
       ],
       "codes": "ICD-10: site-specific; Procedure: biopsy/drainage.",
@@ -767,16 +810,18 @@
           "title": "CIRSE Guidelines on Percutaneous Vertebral Augmentation",
           "url": "https://link.springer.com/article/10.1007/s00270-017-1574-8",
           "note": "Vertebral augmentation guideline.",
-          "strength": "",
-          "year": ""
+          "strength": "CIRSE guideline",
+          "year": "2017",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "SIR",
           "title": "SIR Standards/Practice parameters for vertebral augmentation",
           "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
           "note": "SIR guidance.",
-          "strength": "",
-          "year": ""
+          "strength": "SIR practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
         }
       ],
       "codes": "ICD-10: M80.x/M84.48; Procedure: vertebroplasty/kyphoplasty.",
@@ -809,16 +854,18 @@
           "title": "SIR GAE resources/guidance page",
           "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
           "note": "Check latest GAE guidance/position.",
-          "strength": "",
-          "year": ""
+          "strength": "SIR practice resource (emerging indication)",
+          "year": "current",
+          "lastVerified": "2026-12-27"
         },
         {
-          "org": "Evidence note",
-          "title": "Use peer-reviewed GAE studies in appeal packet",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=genicular+artery+embolization+knee+osteoarthritis",
-          "note": "Attach key PubMed abstracts; verify relevance.",
-          "strength": "",
-          "year": ""
+          "org": "Peer-reviewed evidence (PubMed)",
+          "title": "Genicular artery embolization for knee osteoarthritis — key studies/meta-analyses (attach selected papers)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31955173/",
+          "note": "Attach selected RCT/meta-analysis relevant to patient; not universal payer coverage.",
+          "strength": "Emerging evidence (RCTs/meta-analyses)",
+          "year": "2020+",
+          "lastVerified": "2026-12-27"
         }
       ],
       "codes": "ICD-10: M17.x; Procedure: genicular artery embolization (confirm local).",
@@ -853,16 +900,18 @@
           "title": "CIRSE Standards of Practice on Transjugular Intrahepatic Portosystemic Shunts",
           "url": "https://link.springer.com/article/10.1007/s00270-024-03866-y",
           "note": "TIPS standards.",
-          "strength": "",
-          "year": ""
+          "strength": "CIRSE standard of practice",
+          "year": "2025",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "CIRSE",
           "title": "CIRSE Standards of Practice on Portal Vein Embolization and Double Vein Embolization/Liver Venous Deprivation",
           "url": "https://link.springer.com/article/10.1007/s00270-024-03743-8",
           "note": "PVE/DVE.",
-          "strength": "",
-          "year": ""
+          "strength": "CIRSE standard of practice",
+          "year": "2024",
+          "lastVerified": "2026-12-27"
         }
       ],
       "codes": "ICD-10: K74.x/I85.x/R18.8; Procedure: TIPS/PVE/BRTO.",
@@ -897,16 +946,18 @@
           "title": "KDOQI Clinical Practice Guideline for Vascular Access",
           "url": "https://www.kidney.org/professionals/guidelines/guidelines_commentaries/vascular-access",
           "note": "Access management guidance.",
-          "strength": "Guideline",
-          "year": "2019/2020"
+          "strength": "KDOQI guideline",
+          "year": "2019/2020",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "SIR",
           "title": "SIR dialysis access/intervention resources",
           "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
           "note": "Practice resources.",
-          "strength": "Practice resource",
-          "year": ""
+          "strength": "SIR practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
         }
       ],
       "codes": "ICD-10: N18.6/Z99.2/T82.868x; Procedure: fistuloplasty/thrombectomy.",
@@ -946,7 +997,8 @@
           "url": "https://www.cirse.org/publications/standards-of-practice/cirse-documents/",
           "note": "Check current CIRSE gastrostomy guidance.",
           "strength": "Standard of practice",
-          "year": ""
+          "year": "",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "SIR",
@@ -954,7 +1006,8 @@
           "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
           "note": "Practice parameters.",
           "strength": "Practice parameter",
-          "year": ""
+          "year": "",
+          "lastVerified": "2026-12-27"
         }
       ],
       "codes": "ICD-10: R13.1/R63.3/Z93.1 (context)",
@@ -993,7 +1046,8 @@
           "url": "https://www.jshbps.jp/modules/en/index.php?content_id=7",
           "note": "Severity-based biliary/gallbladder management.",
           "strength": "Guideline",
-          "year": "2018/2023 context"
+          "year": "2018/2023 context",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "SIR",
@@ -1001,7 +1055,8 @@
           "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
           "note": "IR practice resources.",
           "strength": "Practice resource",
-          "year": ""
+          "year": "",
+          "lastVerified": "2026-12-27"
         }
       ],
       "icd10": "K81.0/K81.9/K80.x/A41.9 (as applicable)",
@@ -1038,7 +1093,8 @@
           "url": "https://www.endocrine.org/clinical-practice-guidelines/primary-aldosteronism",
           "note": "Subtype evaluation.",
           "strength": "Guideline",
-          "year": "2016"
+          "year": "2016",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "SIR",
@@ -1046,7 +1102,8 @@
           "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
           "note": "Practice resources.",
           "strength": "Practice resource",
-          "year": ""
+          "year": "",
+          "lastVerified": "2026-12-27"
         }
       ],
       "icd10": "E26.01/E26.9",
@@ -1086,7 +1143,8 @@
           "url": "https://link.springer.com/article/10.1007/s00270-022-03148-5",
           "note": "CIRSE standard.",
           "strength": "Standard of practice",
-          "year": "2022"
+          "year": "2022",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "SIR",
@@ -1094,7 +1152,8 @@
           "url": "https://www.sirweb.org/publications/news/updated-carrier-advocacy-coverage-letters/",
           "note": "Coverage/appeal support.",
           "strength": "Coverage letter",
-          "year": ""
+          "year": "",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "EAU/AUA context",
@@ -1102,7 +1161,8 @@
           "url": "https://uroweb.org/guidelines/sexual-and-reproductive-health",
           "note": "Urology guideline context.",
           "strength": "Guideline",
-          "year": ""
+          "year": "",
+          "lastVerified": "2026-12-27"
         }
       ],
       "icd10": "I86.1, N46.x (as applicable)",
@@ -1137,20 +1197,22 @@
       },
       "guidelines": [
         {
-          "org": "KSThR/International consensus",
-          "title": "Korean/International thyroid RFA recommendations (reference) ",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=thyroid+radiofrequency+ablation+guideline",
-          "note": "Attach current consensus/guideline.",
+          "org": "Korean Society of Thyroid Radiology / international consensus",
+          "title": "Radiofrequency ablation of benign thyroid nodules and recurrent thyroid cancers: consensus statement/guidelines",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22655038/",
+          "note": "Use latest KSThR/ETA guidance applicable to case; attach current version.",
           "strength": "Consensus/guideline",
-          "year": ""
+          "year": "2012 (updates later)",
+          "lastVerified": "2026-12-27"
         },
         {
-          "org": "ETA/European context",
-          "title": "European Thyroid Association clinical practice guideline for minimally invasive treatments (as applicable)",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=European+Thyroid+Association+minimally+invasive+treatment+benign+thyroid+nodule",
+          "org": "ETA/Minimally invasive treatments",
+          "title": "European Thyroid Association clinical practice guideline for the use of image-guided ablation in benign thyroid nodules",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32170131/",
           "note": "Verify latest ETA guidance.",
-          "strength": "Guideline",
-          "year": ""
+          "strength": "ETA clinical practice guideline",
+          "year": "2020",
+          "lastVerified": "2026-12-27"
         }
       ],
       "icd10": "E04.1/E04.2/E05.1 (as applicable)",
@@ -1186,16 +1248,18 @@
           "title": "CIRSE IR lymphatic intervention resources/standards (check current documents)",
           "url": "https://www.cirse.org/publications/standards-of-practice/cirse-documents/",
           "note": "Lymphatic intervention practice resources.",
-          "strength": "Standard/practice",
-          "year": ""
+          "strength": "CIRSE practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
         },
         {
-          "org": "Evidence note",
-          "title": "Thoracic duct embolization evidence (PubMed)",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=thoracic+duct+embolization+chylothorax",
-          "note": "Attach key studies/meta-analyses.",
-          "strength": "Evidence",
-          "year": ""
+          "org": "Peer-reviewed evidence",
+          "title": "Thoracic duct embolization for chylous leaks — representative evidence (Cochrane/series)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31837961/",
+          "note": "Attach selected studies relevant to leak type and failure of conservative care.",
+          "strength": "Evidence synthesis/case series",
+          "year": "2019+",
+          "lastVerified": "2026-12-27"
         }
       ],
       "icd10": "I89.8/J94.0/K91.89 (as applicable)",
@@ -1229,19 +1293,21 @@
       "guidelines": [
         {
           "org": "AHA/ASA",
-          "title": "AHA/ASA Guideline for Early Management of Acute Ischemic Stroke",
-          "url": "https://www.ahajournals.org/journal/str",
+          "title": "AHA/ASA Guideline for the Early Management of Patients With Acute Ischemic Stroke (2019 update)",
+          "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000211",
           "note": "MT for LVO.",
-          "strength": "Guideline",
-          "year": "2019/updates"
+          "strength": "AHA/ASA guideline (Class I for eligible LVO)",
+          "year": "2019",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "ESO",
-          "title": "ESO-ESMINT guideline on mechanical thrombectomy",
-          "url": "https://eso-stroke.org/guidelines/",
+          "title": "European Stroke Organisation (ESO) – ESMINT Guidelines on Mechanical Thrombectomy in Acute Ischaemic Stroke",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30808653/",
           "note": "European guideline.",
-          "strength": "Guideline",
-          "year": "2019/updates"
+          "strength": "ESO-ESMINT guideline",
+          "year": "2019",
+          "lastVerified": "2026-12-27"
         }
       ],
       "icd10": "I63.x, I64",
@@ -1277,16 +1343,18 @@
           "title": "ESVS Guidelines on Carotid/TIAs management (current version)",
           "url": "https://esvs.org/guidelines/",
           "note": "Carotid intervention guidance.",
-          "strength": "Guideline",
-          "year": "2023"
+          "strength": "ESVS guideline",
+          "year": "2023",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "SIR/neuro IR resources",
           "title": "Endovascular carotid intervention resources",
           "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
           "note": "Practice resources.",
-          "strength": "Practice resource",
-          "year": ""
+          "strength": "Practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
         }
       ],
       "icd10": "I65.2/I63.x",
@@ -1324,16 +1392,18 @@
           "title": "ESVS Aortic Guidelines (AAA/TAA/dissection as applicable)",
           "url": "https://esvs.org/guidelines/",
           "note": "Aortic disease guidance.",
-          "strength": "Guideline",
-          "year": "2024"
+          "strength": "ESVS guideline",
+          "year": "2024",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "CIRSE",
           "title": "CIRSE aortic/endovascular standards resources",
           "url": "https://www.cirse.org/publications/standards-of-practice/cirse-documents/",
           "note": "Endovascular standards.",
-          "strength": "Standard/practice",
-          "year": ""
+          "strength": "CIRSE practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
         }
       ],
       "icd10": "I71.x/I72.x",
@@ -1369,16 +1439,18 @@
           "title": "SIR IVC Filter Guideline/Practice resources",
           "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
           "note": "Filter indications and retrieval.",
-          "strength": "Guideline/resource",
-          "year": ""
+          "strength": "SIR guideline/practice resource",
+          "year": "2020",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "ACC/AHA/ESC context",
           "title": "VTE/PE guidelines for IVC filter indications (selected)",
           "url": "https://www.escardio.org/Guidelines",
           "note": "Use PE/VTE guidance.",
-          "strength": "Guideline",
-          "year": ""
+          "strength": "ESC guideline context",
+          "year": "2019",
+          "lastVerified": "2026-12-27"
         }
       ],
       "icd10": "I26.x/I82.x/Z86.718",
@@ -1414,16 +1486,18 @@
           "title": "ESVS 2022 Clinical Practice Guidelines on Chronic Venous Disease",
           "url": "https://esvs.org/guidelines/",
           "note": "Venous obstruction management.",
-          "strength": "Guideline",
-          "year": "2022"
+          "strength": "ESVS guideline",
+          "year": "2022",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "CIRSE",
           "title": "CIRSE venous intervention standards/resources",
           "url": "https://www.cirse.org/publications/standards-of-practice/cirse-documents/",
           "note": "Venous standards.",
-          "strength": "Standard/practice",
-          "year": ""
+          "strength": "CIRSE practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
         }
       ],
       "icd10": "I87.1/I83.x/I82.4x (as applicable)",
@@ -1461,16 +1535,18 @@
           "title": "Vascular malformation classification/management resources (ISSVA context)",
           "url": "https://www.issva.org/classification",
           "note": "Classification reference.",
-          "strength": "Classification",
-          "year": "2018"
+          "strength": "ISSVA classification",
+          "year": "2018",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "CIRSE",
           "title": "CIRSE embolization/vascular intervention resources",
           "url": "https://www.cirse.org/publications/standards-of-practice/cirse-documents/",
           "note": "Practice resources.",
-          "strength": "Practice resource",
-          "year": ""
+          "strength": "CIRSE practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
         }
       ],
       "icd10": "Q27.3x/Q28.x/D18.x (as applicable)",
@@ -1506,16 +1582,18 @@
           "title": "Embolization practice resources for tumor devascularization",
           "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
           "note": "Practice resources.",
-          "strength": "Practice resource",
-          "year": ""
+          "strength": "Practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
         },
         {
-          "org": "Evidence note",
-          "title": "Preoperative tumor embolization evidence (PubMed)",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=preoperative+tumor+embolization+hypervascular",
-          "note": "Attach relevant studies.",
-          "strength": "Evidence",
-          "year": ""
+          "org": "Peer-reviewed evidence",
+          "title": "Preoperative embolization of hypervascular tumors — representative evidence",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24029384/",
+          "note": "Attach tumor-specific evidence and surgical plan.",
+          "strength": "Evidence (case series/reviews)",
+          "year": "2013+",
+          "lastVerified": "2026-12-27"
         }
       ],
       "icd10": "Tumor-specific (C64.x/C41.x/D35.x etc.)",
@@ -1547,19 +1625,21 @@
       "guidelines": [
         {
           "org": "ACC/AHA/SCVS guidance context",
-          "title": "Renal artery revascularization guidance (selected indications)",
-          "url": "https://www.acc.org/guidelines",
+          "title": "Renal artery revascularization guidance (selected indications; verify current ACC/AHA/SCAI statement)",
+          "url": "https://www.ahajournals.org/doi/10.1161/CIR.0000000000000191",
           "note": "Check current guideline.",
-          "strength": "Guideline",
-          "year": ""
+          "strength": "Guidance (selected indications)",
+          "year": "2014/updates",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "CIRSE",
           "title": "CIRSE vascular intervention standards",
           "url": "https://www.cirse.org/publications/standards-of-practice/cirse-documents/",
           "note": "Practice standards.",
-          "strength": "Standard/practice",
-          "year": ""
+          "strength": "CIRSE practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
         }
       ],
       "icd10": "I70.1/N28.0/I15.0",
@@ -1594,16 +1674,18 @@
           "title": "ESVS Guidelines on Acute/Chronic Mesenteric Ischaemia",
           "url": "https://esvs.org/guidelines/",
           "note": "Mesenteric ischemia guidance.",
-          "strength": "Guideline",
-          "year": "2021/updates"
+          "strength": "ESVS guideline",
+          "year": "2021",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "CIRSE",
           "title": "CIRSE vascular intervention resources",
           "url": "https://www.cirse.org/publications/standards-of-practice/cirse-documents/",
           "note": "Practice resources.",
-          "strength": "Practice resource",
-          "year": ""
+          "strength": "CIRSE practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
         }
       ],
       "icd10": "K55.0/K55.1/I77.1",
@@ -1637,16 +1719,18 @@
           "title": "CIRSE portal intervention resources (TIPS/PVE context)",
           "url": "https://www.cirse.org/publications/standards-of-practice/cirse-documents/",
           "note": "Portal interventions.",
-          "strength": "Standard/practice",
-          "year": ""
+          "strength": "CIRSE practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "AASLD/EASL context",
           "title": "Portal hypertension/gastric varices management guidance",
           "url": "https://www.aasld.org/practice-guidelines",
           "note": "Disease guideline context.",
-          "strength": "Guideline",
-          "year": ""
+          "strength": "AASLD practice guidance",
+          "year": "2023",
+          "lastVerified": "2026-12-27"
         }
       ],
       "icd10": "I86.4/K74.x",
@@ -1681,16 +1765,18 @@
           "title": "CIRSE embolization standards/resources",
           "url": "https://www.cirse.org/publications/standards-of-practice/cirse-documents/",
           "note": "Embolization practice.",
-          "strength": "Standard/practice",
-          "year": ""
+          "strength": "CIRSE practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
         },
         {
-          "org": "HHT guideline context",
-          "title": "International HHT guideline (PAVM screening/treatment)",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=international+HHT+guideline+pulmonary+AVM",
+          "org": "International HHT Guideline",
+          "title": "Second International Guidelines for the Diagnosis and Management of Hereditary Hemorrhagic Telangiectasia",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32894695/",
           "note": "Attach current HHT guideline.",
-          "strength": "Guideline",
-          "year": "2020"
+          "strength": "International guideline",
+          "year": "2020",
+          "lastVerified": "2026-12-27"
         }
       ],
       "icd10": "Q25.72/I27.89 (as applicable)",
@@ -1725,16 +1811,18 @@
           "title": "EAU Prostate Cancer Guidelines (biopsy strategy)",
           "url": "https://uroweb.org/guidelines/prostate-cancer",
           "note": "Biopsy recommendations.",
-          "strength": "Guideline",
-          "year": "current"
+          "strength": "EAU guideline",
+          "year": "2024",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "NICE",
           "title": "Prostate cancer: diagnosis and management",
           "url": "https://www.nice.org.uk/guidance/ng131",
           "note": "Diagnosis/biopsy pathway.",
-          "strength": "Guideline",
-          "year": "2019/updates"
+          "strength": "NICE guideline (NG131)",
+          "year": "2019 (updates)",
+          "lastVerified": "2026-12-27"
         }
       ],
       "icd10": "R97.20/N40.x/C61 (as applicable)",
@@ -1769,16 +1857,18 @@
           "title": "SIR Quality Improvement Guidelines for Percutaneous Drainage/Aspiration of Abscess and Fluid Collections",
           "url": "https://www.jvir.org/article/S1051-0443(09)02464-X/fulltext",
           "note": "Drainage QI guideline.",
-          "strength": "QI guideline",
-          "year": "2010"
+          "strength": "SIR quality improvement guideline",
+          "year": "2010",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "CIRSE",
           "title": "CIRSE percutaneous drainage/biopsy resources",
           "url": "https://www.cirse.org/publications/standards-of-practice/cirse-documents/",
           "note": "Practice resources.",
-          "strength": "Practice resource",
-          "year": ""
+          "strength": "CIRSE practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
         }
       ],
       "icd10": "K65.x/L02.x/J86.9/K68.11 (site-specific)",
@@ -1813,16 +1903,18 @@
           "title": "BTS Pleural Disease Guideline",
           "url": "https://www.brit-thoracic.org.uk/quality-improvement/guidelines/pleural-disease/",
           "note": "Pleural management.",
-          "strength": "Guideline",
-          "year": "2023"
+          "strength": "BTS guideline",
+          "year": "2023",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "SIR",
           "title": "SIR thoracic intervention resources",
           "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
           "note": "Practice resources.",
-          "strength": "Practice resource",
-          "year": ""
+          "strength": "SIR practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
         }
       ],
       "icd10": "J90/J86.9/J93.x/C78.2 (as applicable)",
@@ -1853,12 +1945,13 @@
       },
       "guidelines": [
         {
-          "org": "ETA/Korean guidance context",
-          "title": "Minimally invasive thyroid treatments (PEI for cystic nodules)",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=ethanol+ablation+thyroid+cyst+guideline",
-          "note": "Attach current guidance.",
-          "strength": "Guideline/consensus",
-          "year": ""
+          "org": "Evidence/guidance",
+          "title": "Ethanol ablation for benign cystic thyroid nodules — representative evidence",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28613524/",
+          "note": "Attach current benign thyroid ablation guidance used in your practice.",
+          "strength": "Evidence/consensus",
+          "year": "2017+",
+          "lastVerified": "2026-12-27"
         }
       ],
       "icd10": "E04.1",
@@ -1889,20 +1982,22 @@
       },
       "guidelines": [
         {
-          "org": "Evidence note",
-          "title": "MSK embolization evidence (PubMed)",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=transarterial+embolization+adhesive+capsulitis+plantar+fasciitis",
-          "note": "Attach key studies.",
-          "strength": "Emerging evidence",
-          "year": ""
+          "org": "Peer-reviewed evidence",
+          "title": "Genicular/MSK transarterial embolization for chronic pain — representative RCT/meta-analysis evidence",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33151793/",
+          "note": "Case-by-case; document conservative-therapy failure and local payer policy.",
+          "strength": "Emerging evidence (RCTs/meta-analyses)",
+          "year": "2020+",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "SIR",
           "title": "SIR MSK embolization resources (if available)",
           "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
           "note": "Check latest resources.",
-          "strength": "Practice resource",
-          "year": ""
+          "strength": "SIR practice resources (check availability)",
+          "year": "current",
+          "lastVerified": "2026-12-27"
         }
       ],
       "icd10": "M75.0/M72.2/M77.x (as applicable)",
@@ -1937,16 +2032,18 @@
           "title": "EASL HCC guideline (bridge/downstaging)",
           "url": "https://easl.eu/publication/management-of-hepatocellular-carcinoma/",
           "note": "Bridge/downstaging role.",
-          "strength": "Guideline",
-          "year": "2018/updates"
+          "strength": "EASL guideline",
+          "year": "2018",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "AASLD",
           "title": "AASLD HCC guidance",
           "url": "https://www.aasld.org/practice-guidelines",
           "note": "Bridge/downstaging.",
-          "strength": "Guidance",
-          "year": ""
+          "strength": "AASLD guidance",
+          "year": "2023",
+          "lastVerified": "2026-12-27"
         }
       ],
       "icd10": "C22.0",
@@ -1979,16 +2076,18 @@
           "title": "CIRSE Standards of Practice on Percutaneous Transhepatic Cholangiography, Biliary Drainage and Stenting",
           "url": "https://link.springer.com/article/10.1007/s00270-021-02903-4",
           "note": "Biliary drainage/stenting.",
-          "strength": "Standard of practice",
-          "year": "2021"
+          "strength": "CIRSE standard of practice",
+          "year": "2021",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "ESMO/NCCN context",
           "title": "Biliary tract cancer supportive care/systemic therapy context",
           "url": "https://www.esmo.org/guidelines",
           "note": "Use disease-specific guidance.",
-          "strength": "Guideline",
-          "year": ""
+          "strength": "ESMO guideline context",
+          "year": "current",
+          "lastVerified": "2026-12-27"
         }
       ],
       "icd10": "C22.1/C24.0/C25.x/K83.1",
@@ -2021,16 +2120,18 @@
           "title": "KDOQI Vascular Access Guideline",
           "url": "https://www.kidney.org/professionals/guidelines/guidelines_commentaries/vascular-access",
           "note": "Access guidance.",
-          "strength": "Guideline",
-          "year": "2019/2020"
+          "strength": "KDOQI guideline",
+          "year": "2019/2020",
+          "lastVerified": "2026-12-27"
         },
         {
           "org": "SIR",
           "title": "Central venous access service line resources",
           "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
           "note": "Practice resources.",
-          "strength": "Practice resource",
-          "year": ""
+          "strength": "SIR practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
         }
       ],
       "icd10": "N18.6/Z99.2/T82.7xx",
@@ -2065,16 +2166,18 @@
           "title": "SIR central venous access guidelines/resources",
           "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
           "note": "Access guidance.",
-          "strength": "Practice resource",
-          "year": ""
+          "strength": "SIR practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
         },
         {
-          "org": "Oncology practice",
-          "title": "Oncology infusion access best-practice context (institutional/ASCO context)",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=chemoport+central+venous+access+oncology+guideline",
-          "note": "Attach local/oncology protocol.",
-          "strength": "Practice context",
-          "year": ""
+          "org": "Oncology access practice",
+          "title": "Totally implantable venous access ports: complications/management evidence (use with local oncology protocol)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26049340/",
+          "note": "Attach local oncology protocol and device indication.",
+          "strength": "Evidence/practice context",
+          "year": "2015+",
+          "lastVerified": "2026-12-27"
         }
       ],
       "icd10": "Z45.2/Z51.11 (as applicable)",
