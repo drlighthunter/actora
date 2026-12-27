@@ -332,7 +332,7 @@ const PROCEDURES = [
       {
         "org": "CIRSE",
         "title": "CIRSE Standards of Practice on Prostatic Artery Embolisation",
-        "url": "https://link.springer.com/article/10.1007/s00270-019-02379-3",
+        "url": "https://www.cirse.org/wp-content/uploads/2022/03/CIRSE_SOP_Prostatic_Artery_Embolisation.pdf",
         "note": "Indications, technique, outcomes, safety.",
         "strength": "CIRSE standard of practice",
         "year": "2020",
@@ -364,6 +364,15 @@ const PROCEDURES = [
         "strength": "NICE interventional procedure guidance",
         "year": "2018",
         "lastVerified": "2026-12-27"
+      },
+      {
+        "org": "Peer-reviewed evidence",
+        "title": "Prostatic artery embolization for BPH: randomized/long-term evidence (representative)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30316380/",
+        "note": "Attach selected randomized/comparative study relevant to case; cite local urology/IR shared decision.",
+        "strength": "Randomized/comparative evidence",
+        "year": "2018+",
+        "lastVerified": "2026-12-27"
       }
     ],
     "codes": "ICD-10: N40.x; Procedure: hospital package / IR embolization code (confirm local).",
@@ -375,7 +384,10 @@ const PROCEDURES = [
       "Medication trial record (alpha blocker/5-ARI)",
       "Anesthesia/fitness note if surgery high-risk",
       "Prior denial letter (for appeal)"
-    ]
+    ],
+    "icd10": "Verify ICD-10 for this case",
+    "procCodes": "ICD-10: N40.x; Procedure: hospital package / IR embolization code (confirm local).",
+    "gipsa": "Confirm insurer/GIPSA/non-GIPSA package mapping with TPA/hospital desk"
   },
   {
     "id": "uae",
@@ -445,7 +457,10 @@ const PROCEDURES = [
       "Prior medical therapy record",
       "Pap smear/endometrial assessment as indicated",
       "Prior denial letter"
-    ]
+    ],
+    "icd10": "Verify ICD-10 for this case",
+    "procCodes": "ICD-10: D25.x/D26.x/N92.x; Procedure: UAE (confirm local package).",
+    "gipsa": "Confirm insurer/GIPSA/non-GIPSA package mapping with TPA/hospital desk"
   },
   {
     "id": "tace",
@@ -512,7 +527,10 @@ const PROCEDURES = [
       "ECOG/PS",
       "Prior treatments",
       "Denial letter"
-    ]
+    ],
+    "icd10": "Verify ICD-10 for this case",
+    "procCodes": "ICD-10: C22.0/C78.7; Procedure: hepatic chemoembolization (confirm local).",
+    "gipsa": "Confirm insurer/GIPSA/non-GIPSA package mapping with TPA/hospital desk"
   },
   {
     "id": "tare",
@@ -536,39 +554,57 @@ const PROCEDURES = [
     },
     "guidelines": [
       {
-        "org": "CIRSE",
-        "title": "CIRSE Standards/IR oncology resources (TARE context via IO) ",
-        "url": "https://www.cirse.org/publications/standards-of-practice/cirse-documents/",
-        "note": "Use procedure/disease-specific IO evidence; attach local MDT rationale.",
-        "strength": "CIRSE standards index (IO/embolization)",
-        "year": "current",
-        "lastVerified": "2026-12-27"
-      },
-      {
-        "org": "SIR",
-        "title": "SIR Patient appeal letters / carrier advocacy (includes TARE/Y-90)",
-        "url": "https://www.sirweb.org/publications/news/patient-appeal-letters-available-for-ir-care/",
-        "note": "Patient appeal support for denials.",
-        "strength": "SIR appeal/coverage resource",
-        "year": "current",
-        "lastVerified": "2026-12-27"
-      },
-      {
         "org": "EASL",
-        "title": "EASL HCC guideline (locoregional therapies incl. TARE in selected cases)",
-        "url": "https://easl.eu/publication/management-of-hepatocellular-carcinoma/",
-        "note": "Framework for HCC.",
-        "strength": "EASL guideline (HCC locoregional therapy context)",
+        "title": "EASL Clinical Practice Guidelines: Management of hepatocellular carcinoma (locoregional therapies incl. TARE in selected cases)",
+        "url": "https://easl.eu/publication/easl-clinical-practice-guidelines-management-of-hepatocellular-carcinoma/",
+        "note": "HCC framework; cite selected indication (e.g., BCLC stage/PVT/bridging) and MDT decision.",
+        "strength": "EASL clinical practice guideline",
         "year": "2018",
         "lastVerified": "2026-12-27"
       },
       {
-        "org": "NCCN (reference)",
-        "title": "NCCN Guidelines (HCC/colon/NET - TARE in selected settings; verify current version)",
-        "url": "https://www.nccn.org/guidelines/category_1",
-        "note": "Check current disease-specific version; cite per access.",
-        "strength": "NCCN disease guideline (verify access/version)",
+        "org": "BCLC",
+        "title": "BCLC strategy for prognosis prediction and treatment recommendation (HCC)",
+        "url": "https://bclc-network.com/",
+        "note": "Use current BCLC stage/treatment context.",
+        "strength": "Treatment framework",
+        "year": "2022 update",
+        "lastVerified": "2026-12-27"
+      },
+      {
+        "org": "SIR",
+        "title": "Y-90 radioembolization / TARE appeal resources (SIR)",
+        "url": "https://www.sirweb.org/practice-resources/toolkits/yttrium-90/",
+        "note": "Appeal/coverage support; attach payer-specific letter if available.",
+        "strength": "SIR practice/appeal resource",
         "year": "current",
+        "lastVerified": "2026-12-27"
+      },
+      {
+        "org": "Peer-reviewed evidence",
+        "title": "LEGACY: Radiation segmentectomy for solitary HCC <8 cm (Salem et al.)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33739462/",
+        "note": "Attach when using radiation segmentectomy/curative-intent rationale in eligible HCC.",
+        "strength": "Multicenter prospective single-arm study",
+        "year": "2021",
+        "lastVerified": "2026-12-27"
+      },
+      {
+        "org": "Peer-reviewed evidence",
+        "title": "DOSISPHERE-01: Personalized dosimetry vs standard dosimetry in unresectable HCC (Garin et al.)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33358491/",
+        "note": "Supports dosimetry-based planning in selected HCC.",
+        "strength": "Randomized multicenter trial",
+        "year": "2021",
+        "lastVerified": "2026-12-27"
+      },
+      {
+        "org": "Peer-reviewed evidence",
+        "title": "SARAH / SIRveNIB (HCC) — representative randomized evidence (attach selected paper)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29107679/",
+        "note": "Use selectively; explain patient-specific reason TARE chosen over/after alternatives (PVT, intolerance, liver-dominant disease, MDT).",
+        "strength": "Randomized trials (context-dependent)",
+        "year": "2017-2018",
         "lastVerified": "2026-12-27"
       }
     ],
@@ -580,7 +616,11 @@ const PROCEDURES = [
       "Prior therapy lines",
       "LFTs/Child-Pugh/MELD",
       "Denial letter"
-    ]
+    ],
+    "icd10": "Verify ICD-10 for this case",
+    "procCodes": "ICD-10: C22.0/C78.7; Procedure: Y-90 radioembolization (confirm local).",
+    "gipsa": "Confirm insurer/GIPSA/non-GIPSA package mapping with TPA/hospital desk",
+    "rationale_note": "For TARE/Y-90, include BCLC stage, Child-Pugh, ECOG, PVT status, prior therapy, liver-dominant burden, MDT recommendation, mapping/dosimetry plan, and why TARE is preferred over alternatives."
   },
   {
     "id": "ablation",
@@ -648,7 +688,10 @@ const PROCEDURES = [
       "Fitness/surgical opinion",
       "Coagulation/renal labs",
       "Prior treatment history"
-    ]
+    ],
+    "icd10": "Verify ICD-10 for this case",
+    "procCodes": "ICD-10: tumor-specific (C22.0/C34.x/C64.x/C79.x etc.); Procedure: percutaneous ablation (confirm local).",
+    "gipsa": "Confirm insurer/GIPSA/non-GIPSA package mapping with TPA/hospital desk"
   },
   {
     "id": "varicose",
@@ -685,8 +728,8 @@ const PROCEDURES = [
       {
         "org": "ESVS",
         "title": "ESVS 2022 Clinical Practice Guidelines on the Management of Chronic Venous Disease",
-        "url": "https://esvs.org/guidelines/",
-        "note": "Strong guideline basis for ablation.",
+        "url": "https://www.esvs.org/wp-content/uploads/2022/02/ESVS-2022-CVD-Guidelines.pdf",
+        "note": "Use for CEAP/reflux-based indication and endovenous ablation first-line suitability (verify latest version).",
         "strength": "ESVS clinical practice guideline",
         "year": "2022",
         "lastVerified": "2026-12-27"
@@ -717,7 +760,10 @@ const PROCEDURES = [
       "Compression trial record",
       "Doppler DVT screen as needed",
       "Prior denial letter"
-    ]
+    ],
+    "icd10": "Verify ICD-10 for this case",
+    "procCodes": "ICD-10: I83.x; Procedure: endovenous ablation (confirm local).",
+    "gipsa": "Confirm insurer/GIPSA/non-GIPSA package mapping with TPA/hospital desk"
   },
   {
     "id": "pev",
@@ -765,7 +811,10 @@ const PROCEDURES = [
       "Pain score and duration",
       "Exclusion of other pelvic pathology",
       "Conservative therapy record"
-    ]
+    ],
+    "icd10": "Verify ICD-10 for this case",
+    "procCodes": "ICD-10: I86.2/N94.89 (as applicable); Procedure: ovarian/pelvic vein embolization.",
+    "gipsa": "Confirm insurer/GIPSA/non-GIPSA package mapping with TPA/hospital desk"
   },
   {
     "id": "pad",
@@ -816,9 +865,9 @@ const PROCEDURES = [
       },
       {
         "org": "SIR",
-        "title": "SIR PAD/Peripheral arterial resources",
-        "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
-        "note": "Practice resources.",
+        "title": "SIR PAD resources",
+        "url": "https://www.sirweb.org/practice-resources/clinical-practice/",
+        "note": "Use as supporting society resource; attach procedure-specific SOP/guideline where available.",
         "strength": "SIR practice resources",
         "year": "current",
         "lastVerified": "2026-12-27"
@@ -831,7 +880,10 @@ const PROCEDURES = [
       "Diabetes/renal status",
       "Prior medical/exercise therapy",
       "Surgical/vascular consult"
-    ]
+    ],
+    "icd10": "Verify ICD-10 for this case",
+    "procCodes": "ICD-10: I70.2x/I70.4x; Procedure: angioplasty/stenting (confirm local).",
+    "gipsa": "Confirm insurer/GIPSA/non-GIPSA package mapping with TPA/hospital desk"
   },
   {
     "id": "dvt_pe",
@@ -864,9 +916,9 @@ const PROCEDURES = [
       },
       {
         "org": "SIR",
-        "title": "SIR IVC filter/venous thromboembolism guidance resources",
-        "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
-        "note": "VTE resources.",
+        "title": "SIR venous thromboembolism resources",
+        "url": "https://www.sirweb.org/practice-resources/clinical-practice/",
+        "note": "Use as supporting society resource; attach procedure-specific SOP/guideline where available.",
         "strength": "SIR practice resources",
         "year": "current",
         "lastVerified": "2026-12-27"
@@ -888,7 +940,10 @@ const PROCEDURES = [
       "Hemodynamics",
       "Bleeding risk assessment",
       "Consent/shared decision note"
-    ]
+    ],
+    "icd10": "Verify ICD-10 for this case",
+    "procCodes": "ICD-10: I26.x/I82.4x; Procedure: CDT/thrombectomy.",
+    "gipsa": "Confirm insurer/GIPSA/non-GIPSA package mapping with TPA/hospital desk"
   },
   {
     "id": "bleed",
@@ -952,7 +1007,10 @@ const PROCEDURES = [
       "Hemoglobin trend",
       "Surgical/endoscopy note if any",
       "Retrospective emergency justification"
-    ]
+    ],
+    "icd10": "Verify ICD-10 for this case",
+    "procCodes": "ICD-10: cause-specific (K92.2/R04.2/O72.x/S36.x etc.); Procedure: embolization.",
+    "gipsa": "Confirm insurer/GIPSA/non-GIPSA package mapping with TPA/hospital desk"
   },
   {
     "id": "biliary",
@@ -983,9 +1041,9 @@ const PROCEDURES = [
       },
       {
         "org": "SIR",
-        "title": "SIR quality improvement guidelines for percutaneous transhepatic biliary drainage",
-        "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
-        "note": "See non-vascular interventions.",
+        "title": "SIR biliary interventions resources",
+        "url": "https://www.sirweb.org/practice-resources/clinical-practice/",
+        "note": "Use as supporting society resource; attach procedure-specific SOP/guideline where available.",
         "strength": "SIR QI/practice resources",
         "year": "current",
         "lastVerified": "2026-12-27"
@@ -998,7 +1056,10 @@ const PROCEDURES = [
       "ERCP report (failed/not possible)",
       "Fever/sepsis notes/cultures",
       "Oncology plan"
-    ]
+    ],
+    "icd10": "Verify ICD-10 for this case",
+    "procCodes": "ICD-10: K83.1/K80.x/C24.x; Procedure: PTBD/stent.",
+    "gipsa": "Confirm insurer/GIPSA/non-GIPSA package mapping with TPA/hospital desk"
   },
   {
     "id": "nephrostomy",
@@ -1044,7 +1105,10 @@ const PROCEDURES = [
       "Urine culture/fever notes",
       "Urology note",
       "Prior attempt record"
-    ]
+    ],
+    "icd10": "Verify ICD-10 for this case",
+    "procCodes": "ICD-10: N13.x/N20.0; Procedure: PCN/ureteric stent.",
+    "gipsa": "Confirm insurer/GIPSA/non-GIPSA package mapping with TPA/hospital desk"
   },
   {
     "id": "biopsy",
@@ -1088,7 +1152,10 @@ const PROCEDURES = [
       "Coagulation profile",
       "Consent",
       "Prior inconclusive diagnostics"
-    ]
+    ],
+    "icd10": "Verify ICD-10 for this case",
+    "procCodes": "ICD-10: site-specific; Procedure: biopsy/drainage.",
+    "gipsa": "Confirm insurer/GIPSA/non-GIPSA package mapping with TPA/hospital desk"
   },
   {
     "id": "vertebro",
@@ -1132,7 +1199,10 @@ const PROCEDURES = [
       "Pain score & mobility limitation",
       "Analgesic trial record",
       "Spine surgeon/IR note"
-    ]
+    ],
+    "icd10": "Verify ICD-10 for this case",
+    "procCodes": "ICD-10: M80.x/M84.48; Procedure: vertebroplasty/kyphoplasty.",
+    "gipsa": "Confirm insurer/GIPSA/non-GIPSA package mapping with TPA/hospital desk"
   },
   {
     "id": "genicular",
@@ -1177,7 +1247,10 @@ const PROCEDURES = [
       "NSAID/physio/injection trial record",
       "Ortho opinion",
       "Denial letter"
-    ]
+    ],
+    "icd10": "Verify ICD-10 for this case",
+    "procCodes": "ICD-10: M17.x; Procedure: genicular artery embolization (confirm local).",
+    "gipsa": "Confirm insurer/GIPSA/non-GIPSA package mapping with TPA/hospital desk"
   },
   {
     "id": "portal",
@@ -1223,7 +1296,10 @@ const PROCEDURES = [
       "LFTs/MELD",
       "Surgical oncology/HPB plan (PVE)",
       "GI/hepatology notes"
-    ]
+    ],
+    "icd10": "Verify ICD-10 for this case",
+    "procCodes": "ICD-10: K74.x/I85.x/R18.8; Procedure: TIPS/PVE/BRTO.",
+    "gipsa": "Confirm insurer/GIPSA/non-GIPSA package mapping with TPA/hospital desk"
   },
   {
     "id": "avf",
@@ -1370,7 +1446,8 @@ const PROCEDURES = [
       "Surgical fitness note",
       "Antibiotic record",
       "Sepsis/vitals chart"
-    ]
+    ],
+    "codes": "ICD-10: K81.0/K81.9/K80.x/A41.9 (as applicable); Procedure: Percutaneous cholecystostomy tube placement"
   },
   {
     "id": "adrenal_vein",
@@ -1417,7 +1494,8 @@ const PROCEDURES = [
       "CT/MRI adrenal",
       "Endocrinology note",
       "Surgical candidacy note"
-    ]
+    ],
+    "codes": "ICD-10: E26.01/E26.9; Procedure: Adrenal venous sampling (bilateral/selective)"
   },
   {
     "id": "varicocele",
@@ -1476,7 +1554,8 @@ const PROCEDURES = [
       "Pain score/duration",
       "Urology/andrology note",
       "Prior conservative treatment"
-    ]
+    ],
+    "codes": "ICD-10: I86.1, N46.x (as applicable); Procedure: Gonadal/varicocele vein embolization"
   },
   {
     "id": "thyroid_ablation",
@@ -1526,7 +1605,8 @@ const PROCEDURES = [
       "TFTs",
       "ENT/endocrine note",
       "Symptom score/photos if compression"
-    ]
+    ],
+    "codes": "ICD-10: E04.1/E04.2/E05.1 (as applicable); Procedure: Thyroid nodule RFA/MWA (confirm local)"
   },
   {
     "id": "lymphatic",
@@ -1573,7 +1653,8 @@ const PROCEDURES = [
       "CT/MR lymphangiography if any",
       "Surgical notes",
       "Conservative therapy record"
-    ]
+    ],
+    "codes": "ICD-10: I89.8/J94.0/K91.89 (as applicable); Procedure: Lymphangiography + thoracic duct embolization"
   },
   {
     "id": "stroke_mt",
@@ -1620,7 +1701,8 @@ const PROCEDURES = [
       "CT/MRI/CTA/CTP",
       "Time of onset/last known well",
       "Consent/emergency note"
-    ]
+    ],
+    "codes": "ICD-10: I63.x, I64; Procedure: Mechanical thrombectomy (cerebral)"
   },
   {
     "id": "carotid_stent",
@@ -1667,7 +1749,8 @@ const PROCEDURES = [
       "Neurology notes",
       "NIHSS/mRS",
       "Surgical risk assessment"
-    ]
+    ],
+    "codes": "ICD-10: I65.2/I63.x; Procedure: Carotid angioplasty/stenting"
   },
   {
     "id": "evar_tevar",
@@ -1716,7 +1799,8 @@ const PROCEDURES = [
       "Vascular surgery/IR note",
       "Anesthetic risk",
       "Implant details/quote"
-    ]
+    ],
+    "codes": "ICD-10: I71.x/I72.x; Procedure: EVAR/TEVAR graft placement"
   },
   {
     "id": "ivc_filter",
@@ -1763,7 +1847,8 @@ const PROCEDURES = [
       "Bleeding/contraindication note",
       "Anticoagulation history",
       "Filter retrieval plan"
-    ]
+    ],
+    "codes": "ICD-10: I26.x/I82.x/Z86.718; Procedure: IVC filter placement/removal"
   },
   {
     "id": "iliac_venous",
@@ -1810,7 +1895,8 @@ const PROCEDURES = [
       "CEAP/VCSS",
       "DVT history",
       "Conservative therapy record"
-    ]
+    ],
+    "codes": "ICD-10: I87.1/I83.x/I82.4x (as applicable); Procedure: Iliac venous angioplasty/stenting"
   },
   {
     "id": "vascular_malformation",
@@ -1860,7 +1946,8 @@ const PROCEDURES = [
       "MDT note",
       "Bleeding/pain history",
       "Prior treatments"
-    ]
+    ],
+    "codes": "ICD-10: Q27.3x/Q28.x/D18.x (as applicable); Procedure: Embolization/sclerotherapy (lesion-specific)"
   },
   {
     "id": "tumor_embolization",
@@ -1906,7 +1993,8 @@ const PROCEDURES = [
       "Surgical plan",
       "Hemoglobin/transfusion risk",
       "Consent/MDT note"
-    ]
+    ],
+    "codes": "ICD-10: Tumor-specific (C64.x/C41.x/D35.x etc.); Procedure: Tumor embolization (pre-op)"
   },
   {
     "id": "renal_stent",
@@ -1952,7 +2040,8 @@ const PROCEDURES = [
       "BP records/med list",
       "Creatinine/eGFR",
       "Cardiology/nephrology note"
-    ]
+    ],
+    "codes": "ICD-10: I70.1/N28.0/I15.0; Procedure: Renal artery angioplasty/stenting"
   },
   {
     "id": "mesenteric",
@@ -1998,7 +2087,8 @@ const PROCEDURES = [
       "Lactate/clinical notes",
       "Weight loss/food fear history",
       "Surgical consult"
-    ]
+    ],
+    "codes": "ICD-10: K55.0/K55.1/I77.1; Procedure: Mesenteric angioplasty/stenting/thrombectomy"
   },
   {
     "id": "brto",
@@ -2043,7 +2133,8 @@ const PROCEDURES = [
       "CT/MRI shunt anatomy",
       "LFTs/MELD",
       "GI/hepatology note"
-    ]
+    ],
+    "codes": "ICD-10: I86.4/K74.x; Procedure: BRTO/PARTO/CARTO"
   },
   {
     "id": "pavm",
@@ -2089,7 +2180,8 @@ const PROCEDURES = [
       "Oxygen saturation",
       "Neuro history (stroke/TIA/abscess)",
       "HHT evaluation if relevant"
-    ]
+    ],
+    "codes": "ICD-10: Q25.72/I27.89 (as applicable); Procedure: Pulmonary AVM embolization"
   },
   {
     "id": "prostate_biopsy",
@@ -2135,7 +2227,8 @@ const PROCEDURES = [
       "mpMRI report (PIRADS)",
       "DRE findings",
       "Urology note"
-    ]
+    ],
+    "codes": "ICD-10: R97.20/N40.x/C61 (as applicable); Procedure: Prostate biopsy (image-guided/targeted)"
   },
   {
     "id": "drainage_abscess",
@@ -2181,7 +2274,8 @@ const PROCEDURES = [
       "CBC/CRP/cultures",
       "Antibiotic record",
       "Surgical consult if needed"
-    ]
+    ],
+    "codes": "ICD-10: K65.x/L02.x/J86.9/K68.11 (site-specific); Procedure: Percutaneous abscess drainage catheter placement"
   },
   {
     "id": "pleural_drain",
@@ -2227,7 +2321,8 @@ const PROCEDURES = [
       "Respiratory status",
       "Pleural fluid analysis",
       "Oncology/pulmonology note"
-    ]
+    ],
+    "codes": "ICD-10: J90/J86.9/J93.x/C78.2 (as applicable); Procedure: Image-guided pleural drainage/tunneled catheter"
   },
   {
     "id": "thermal_thyroid_cyst",
@@ -2264,7 +2359,8 @@ const PROCEDURES = [
       "FNAC benign",
       "Symptom record",
       "Prior aspiration record"
-    ]
+    ],
+    "codes": "ICD-10: E04.1; Procedure: Percutaneous ethanol injection/aspiration"
   },
   {
     "id": "msk_embolization",
@@ -2310,7 +2406,8 @@ const PROCEDURES = [
       "Pain/VAS scores",
       "MRI/USG",
       "Failed conservative therapy record (>=3-6 months)"
-    ]
+    ],
+    "codes": "ICD-10: M75.0/M72.2/M77.x (as applicable); Procedure: Transarterial MSK embolization"
   },
   {
     "id": "hcc_ablation_bridge",
@@ -2356,7 +2453,8 @@ const PROCEDURES = [
       "Transplant listing/status",
       "Imaging",
       "AFP/LFT/MELD"
-    ]
+    ],
+    "codes": "ICD-10: C22.0; Procedure: Ablation/TACE as bridge (specify)"
   },
   {
     "id": "biliary_stent_malignant",
@@ -2400,7 +2498,8 @@ const PROCEDURES = [
       "Bilirubin trend",
       "Oncology plan",
       "ERCP attempt/failure if any"
-    ]
+    ],
+    "codes": "ICD-10: C22.1/C24.0/C25.x/K83.1; Procedure: PTBD + biliary stent"
   },
   {
     "id": "perm_cath",
@@ -2444,7 +2543,8 @@ const PROCEDURES = [
       "Access failure notes",
       "Infection/culture if exchange",
       "Nephrology note"
-    ]
+    ],
+    "codes": "ICD-10: N18.6/Z99.2/T82.7xx; Procedure: Tunneled dialysis catheter insertion/exchange"
   },
   {
     "id": "vascular_access_port",
@@ -2490,7 +2590,8 @@ const PROCEDURES = [
       "Venous access history",
       "Coagulation profile",
       "Consent"
-    ]
+    ],
+    "codes": "ICD-10: Z45.2/Z51.11 (as applicable); Procedure: Chemoport insertion"
   }
 ];
 const COMMON_DENIALS = [
@@ -2568,7 +2669,7 @@ function renderEvidence(p){
   byId('evidence').innerHTML = `
     <div class="banner"><b>Selected:</b> ${esc(p.name)}<br><span class="small">Click links to open society guideline pages. Verify latest version/access. Use these as evidence attachments/citations in appeals.</span></div>
     <div class="kv"><b>Guidelines / evidence links</b></div>
-    <ul class="list">${p.guidelines.map(g=>`<li><b>${esc(g.org)}:</b> <a href="${esc(safeUrl(g.url))}" target="_blank" rel="noopener noreferrer">${esc(g.title)}</a>${g.year?` <span class="badge year">${esc(g.year)}</span>`:''}${g.strength?` <span class="badge strength">${esc(g.strength)}</span>`:''}${g.note?` <span class="small">— ${esc(g.note)}</span>`:''}</li>`).join('')}</ul>
+    <ul class="list">${p.guidelines.map(g=>`<li><b>${esc(g.org)}:</b> <a href="${esc(safeUrl(g.url))}" target="_blank" rel="noopener noreferrer">${esc(g.title)}</a>${g.year?` <span class="badge year">${esc(g.year)}</span>`:''}${g.strength?` <span class="badge strength">${esc(g.strength)}</span>`:''}${g.lastVerified?` <span class="small">(verified ${esc(g.lastVerified)})</span>`:''}${g.note?` <span class="small">— ${esc(g.note)}</span>`:''}</li>`).join('')}</ul>
     <div class="kv" style="margin-top:10px"><b>Code suggestions (clinician must verify)</b></div>
     <ul class="list">
       <li><b>ICD-10 (suggested):</b> ${esc(p.icd10 || 'Verify')}</li>
