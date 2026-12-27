@@ -252,16 +252,16 @@ input[type=checkbox]{width:auto;margin-right:8px;accent-color:var(--accent)}
     <div class="progress"><div id="modelProgress"></div></div>
     <div id="modelStatus" class="status">No model loaded. Core letter generator works without AI.</div>
 
-    <label style="margin-top:10px">Upload rejection letter PDF (local only, not uploaded)</label>
+    <label style="margin-top:10px">Upload PDF (clinical summary or rejection letter, local only)</label>
     <input id="pdfInput" type="file" accept="application/pdf,.pdf">
     <div class="btns">
       <button onclick="extractPdfText()">1) Extract text from PDF</button>
-      <button class="primary" onclick="aiExtractAndDraft()">2) AI extract details & auto-draft appeal</button>
-      <button onclick="clearPdfText()">Clear extracted text</button>
+      <button class="primary" onclick="aiExtractAndDraft()">2) Extract details into form</button>
+      <button onclick="clearPdfText()">Clear text</button>
     </div>
-    <label>Extracted / pasted rejection text (you can also paste manually)</label>
-    <textarea id="rejectionText" placeholder="Paste insurer/TPA rejection letter text here, or upload PDF and click Extract text..." style="min-height:120px"></textarea>
-    <div class="small">AI will try to detect: insurer/TPA, patient/policy refs, diagnosis/procedure mentioned, denial reason, dates. Review before using. For best results use the 1.5B+ models.</div>
+    <label>Paste or review extracted text</label>
+    <textarea id="rejectionText" placeholder="Paste clinical visit summary / discharge summary / rejection letter here, or upload a PDF..." style="min-height:150px"></textarea>
+    <div class="small">Clinical mode extracts: patient/age/sex, MRN/policy, diagnosis, clinical summary, imaging/labs, prior treatment, conventional alternative, IR rationale, urgency/dates. Denial mode extracts: insurer, denial reason, procedure, appeal focus. Always review.</div>
 
     <details class="model-details" id="modelGuide">
       <summary>Model guide: which on-device model fits your device?</summary>
@@ -299,7 +299,7 @@ input[type=checkbox]{width:auto;margin-right:8px;accent-color:var(--accent)}
     </div>
     <div class="card" style="margin-top:16px">
       <h2>7) Patient-facing handout (optional, bilingual)</h2>
-      <div class="small" style="margin-bottom:8px">Simple explanation for patient/family (English + simple Hindi + simple Kannada). Verify and adapt to the actual case; not a consent form.</div>
+      <div class="small" style="margin-bottom:8px">Procedure-specific explanation for patient/family (English + simple Hindi + simple Kannada), using the selected procedure and case details. Verify and adapt to the actual case; not a consent form.</div>
       <div id="handout" class="handout">Click "Generate patient handout (EN/HI/KN)" to create a simple explanation.</div>
     </div>
   </div>
@@ -2863,6 +2863,11 @@ function generateHandout(){
   const urgency=v('urgency');
   const rationale=v('rationale')||'This is a minimally invasive, image-guided treatment recommended for your condition.';
   const clinical=v('clinical')||'';
+  const conventional=v('conventionalAlt')||'open surgery or prolonged medical treatment (as applicable)';
+  const irWhy=v('irVsConventional')||'smaller cut/pinhole access, less pain, faster recovery, and suitability for your condition';
+  const indications=(p.indications||[]).slice(0,4).map(x=>`- ${x}`).join('\n');
+  const attachments=(p.attachments||[]).slice(0,4).map(x=>`- ${x}`).join('\n');
+
   const en = `PATIENT INFORMATION HANDOUT (English)
 Patient: ${patient}
 Condition: ${diagnosis}
@@ -2870,27 +2875,36 @@ Planned procedure: ${procName}
 Treating team: ${doctor}
 
 What is this procedure?
-${procName} is a minimally invasive procedure performed by an Interventional Radiologist using imaging guidance. It is done through a small pinhole rather than a large surgery cut.
+${procName} is a minimally invasive procedure performed by an Interventional Radiologist (IR doctor) using imaging guidance (X-ray/ultrasound/CT as needed). It is usually done through a small pinhole rather than a large surgical cut.
 
-Why is it advised?
+Why is it advised for you?
 - Your condition: ${diagnosis}.
 - ${rationale}
 ${clinical ? '- Your symptoms/summary: '+clinical : ''}
+Common reasons this procedure is used:
+${indications || '- As advised by your doctor.'}
+
+Why IR/minimally invasive instead of conventional treatment?
+- Conventional option considered: ${conventional}.
+- IR may be preferred because: ${irWhy}.
+- This is a guideline-supported medical treatment for selected patients, not a cosmetic procedure.
 
 What to expect (general)
 - Usually done under local anesthesia/sedation or as advised.
-- Small puncture, imaging-guided treatment, shorter recovery than open surgery in many cases.
-- Risks/benefits and alternatives will be explained by your doctor before consent.
+- Small puncture, imaging-guided treatment.
+- Recovery is often faster than open surgery, but depends on your condition.
+- Risks, benefits, alternatives, and consent will be explained by your doctor.
 
 Urgency: ${urgency}.
 
+Please bring/keep ready
+${attachments || '- Reports, scans, blood tests, and previous treatment records.'}
+
 Questions to ask your doctor
-- Why this procedure is needed for me?
-- What are alternatives (including surgery/conservative care)?
+- Why is this procedure needed for me now?
+- What are the alternatives (surgery/conservative care)?
 - What are risks, success rate, and recovery time?
 - What documents are needed for insurance/TPA approval?
-
----
 `;
 
   const hi = `मरीज़ जानकारी पत्र (सरल हिंदी)
@@ -2900,26 +2914,33 @@ Questions to ask your doctor
 उपचार करने वाली टीम: ${doctor}
 
 यह प्रक्रिया क्या है?
-${procName} एक न्यूनतम-चीरा (मिनिमली इनवेसिव) प्रक्रिया है, जो इंटरवेंशनल रेडियोलॉजिस्ट द्वारा इमेजिंग मार्गदर्शन में की जाती है। इसमें बड़े ऑपरेशन के बजाय छोटे छेद से इलाज किया जाता है।
+${procName} एक न्यूनतम-चीरा (मिनिमली इनवेसिव) प्रक्रिया है। इसे इंटरवेंशनल रेडियोलॉजिस्ट (IR डॉक्टर) इमेजिंग (X-ray/अल्ट्रासाउंड/CT) की मदद से करते हैं। इसमें बड़े ऑपरेशन की बजाय छोटे छेद से इलाज होता है।
 
-यह क्यों जरूरी है?
+आपके लिए यह क्यों जरूरी है?
 - आपकी स्थिति: ${diagnosis}।
 - ${rationale}
+${clinical ? '- आपके लक्षण/सार: '+clinical : ''}
 
-सामान्य जानकारी
-- यह प्रक्रिया आमतौर पर स्थानीय एनेस्थीसिया/सिडेशन में की जा सकती है (डॉक्टर के अनुसार)।
-- इसमें छोटा चीरा होता है और अक्सर रिकवरी जल्दी होती है।
-- जोखिम, लाभ और विकल्प आपकी सहमति से पहले डॉक्टर आपको समझाएंगे।
+इस प्रक्रिया के सामान्य कारण:
+${indications || '- डॉक्टर की सलाह के अनुसार।'}
 
-महत्व/तत्कालता: ${urgency}।
+परंपरागत इलाज/बड़ी सर्जरी की जगह IR क्यों?
+- परंपरागत विकल्प: ${conventional}.
+- IR को पसंद करने का कारण: ${irWhy}.
+- यह चुने हुए मरीजों के लिए दिशानिर्देश-समर्थित चिकित्सा उपचार है, कॉस्मेटिक नहीं।
+
+क्या उम्मीद करें (सामान्य)
+- आमतौर पर लोकल एनेस्थीसिया/सिडेशन में किया जा सकता है (डॉक्टर के अनुसार)।
+- छोटा चीरा/छेद, जल्दी रिकवरी की संभावना।
+- जोखिम, लाभ, विकल्प और सहमति डॉक्टर समझाएंगे।
+
+महत्व/तत्कालता: ${urgency}.
 
 डॉक्टर से पूछें
-- मेरे लिए यह प्रक्रिया क्यों जरूरी है?
-- इसके विकल्प क्या हैं?
-- जोखिम, लाभ और ठीक होने का समय क्या है?
+- मेरे लिए यह अभी क्यों जरूरी है?
+- विकल्प क्या हैं (दवा/सर्जरी)?
+- जोखिम, सफलता दर और ठीक होने का समय?
 - बीमा/TPA के लिए कौन से कागज़ चाहिए?
-
----
 `;
 
   const kn = `ರೋಗಿಗೆ ಮಾಹಿತಿ ಪತ್ರ (ಸರಳ ಕನ್ನಡ)
@@ -2928,24 +2949,33 @@ ${procName} एक न्यूनतम-चीरा (मिनिमली इ
 ಸೂಚಿಸಿದ ಚಿಕಿತ್ಸೆ/ಪ್ರಕ್ರಿಯೆ: ${procName}
 ಚಿಕಿತ್ಸಕ ತಂಡ: ${doctor}
 
-ಈ પ્રક્રಿಯೆ ಏನು?
-${procName} ಇದು ಇಂಟರ್ವೆನ್ಷನಲ್ ರೇಡಿಯಾಲಜಿಸ್ಟ್ ಅವರು ಇಮೇಜಿಂಗ್ ಮಾರ್ಗದರ್ಶನದಲ್ಲಿ ಮಾಡುವ ಕನಿಷ್ಠ ಚೀರು (ಮಿನಿಮಲಿ ಇನ್ವೇಸಿವ್) ಚಿಕಿತ್ಸೆಯಾಗಿದೆ. ದೊಡ್ಡ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆಯ ಬದಲು ಸಣ್ಣ ರಂಧ್ರದ ಮೂಲಕ ಚಿಕಿತ್ಸೆ ಮಾಡಲಾಗುತ್ತದೆ.
+ಈ ಚಿಕಿತ್ಸೆಯೇನು?
+${procName} ಇದು ಕನಿಷ್ಠ ಚೀರು (ಮಿನಿಮಲಿ ಇನ್ವೇಸಿವ್) ಚಿಕಿತ್ಸೆಯಾಗಿದೆ. ಇಂಟರ್ವೆನ್ಷನಲ್ ರೇಡಿಯಾಲಜಿಸ್ಟ್ (IR ವೈದ್ಯರು) ಎಕ್ಸ್-ರೆ/ಅಲ್ಟ್ರಾಸೌಂಡ್/CT ಮಾರ್ಗದರ್ಶನದಲ್ಲಿ ಇದನ್ನು ಮಾಡುತ್ತಾರೆ. ದೊಡ್ಡ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆಯ ಬದಲು ಸಣ್ಣ ರಂಧ್ರದ ಮೂಲಕ ಚಿಕಿತ್ಸೆ ನೀಡಲಾಗುತ್ತದೆ.
 
-ಇದು ಏಕೆ ಅಗತ್ಯ?
+ನಿಮಗೆ ಇದು ಏಕೆ ಸೂಚಿಸಲಾಗಿದೆ?
 - ನಿಮ್ಮ ಸ್ಥಿತಿ: ${diagnosis}.
 - ${rationale}
+${clinical ? '- ನಿಮ್ಮ ಲಕ್ಷಣಗಳು/ಸಾರಾಂಶ: '+clinical : ''}
 
-ಸಾಮಾನ್ಯ ಮಾಹಿತಿ
-- ಸಾಮಾನ್ಯವಾಗಿ ಸ್ಥಳೀಯ ಅರಿವಳಿಕೆ ಕಡಿಮೆಗೊಳಿಸುವ ಔಷಧ/ಸೆಡೇಶನ್‌ನಲ್ಲಿ ಮಾಡಬಹುದು (ಡಾಕ್ಟರ್ ಸಲಹೆ ప్రకారం).
-- ಸಣ್ಣ ಚೀರು, ಕಡಿಮೆ ನೋವು, ಹಲವು ಸಂದರ್ಭಗಳಲ್ಲಿ ವೇಗವಾದ ಚೇತರಿಕೆ.
-- ಅಪಾಯಗಳು, ಲಾಭಗಳು ಮತ್ತು ಪರ್ಯಾಯಗಳನ್ನು ಒಪ್ಪಿಗೆ ಪಡೆಯುವ ಮೊದಲು ಡಾಕ್ಟರ್ ವಿವರಿಸುತ್ತಾರೆ.
+ಈ ಚಿಕಿತ್ಸೆಯ ಸಾಮಾನ್ಯ ಕಾರಣಗಳು:
+${indications || '- ವೈದ್ಯರ ಸಲಹೆಯ ಪ್ರಕಾರ.'}
+
+ಸಾಂಪ್ರದಾಯಿಕ ಚಿಕಿತ್ಸೆ/ದೊಡ್ಡ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ ಬದಲು IR ಏಕೆ?
+- ಪರಿಗಣಿಸಿದ ಸಾಂಪ್ರದಾಯಿಕ ಆಯ್ಕೆ: ${conventional}.
+- IR ಅನ್ನು ಆಯ್ಕೆ ಮಾಡುವ ಕಾರಣ: ${irWhy}.
+- ಇದು ಆಯ್ಕೆ ಮಾಡಿದ ರೋಗಿಗಳಿಗೆ ಮಾರ್ಗಸೂಚಿ-ಬೆಂಬಲಿತ ವೈದ್ಯಕೀಯ ಚಿಕಿತ್ಸೆ; ಕಾಸ್ಮೆಟಿಕ್ ಅಲ್ಲ.
+
+ಏನು ನಿರೀಕ್ಷಿಸಬಹುದು (ಸಾಮಾನ್ಯ)
+- ಸಾಮಾನ್ಯವಾಗಿ ಸ್ಥಳೀಯ ನಿಶ್ಚೇತನ/ಸೆಡೇಶನ್‌ನಲ್ಲಿ ಮಾಡಬಹುದು (ಡಾಕ್ಟರ್ ಸಲಹೆ ప్రకಾರ).
+- ಸಣ್ಣ ರಂಧ್ರ, ಸಾಮಾನ್ಯವಾಗಿ ವೇಗವಾದ ಚೇತರಿಕೆ.
+- ಅಪಾಯಗಳು, ಲಾಭಗಳು, ಪರ್ಯಾಯಗಳು ಮತ್ತು ಒಪ್ಪಿಗೆಯನ್ನು ವೈದ್ಯರು ವಿವರಿಸುತ್ತಾರೆ.
 
 ತುರ್ತು/ಅವಶ್ಯಕತೆ: ${urgency}.
 
 ಡಾಕ್ಟರ್‌ను ಕೇಳಿ
-- ನನಗೆ ಇದು ಏಕೆ ಬೇಕು?
-- ಪರ್ಯಾಯಗಳು ಏನು?
-- ಅಪಾಯ/ಲಾಭ/ಚೇತರಿಕೆ ಸಮಯ ಎಷ್ಟು?
+- ನನಗೆ ಇದು ಈಗ ಏಕೆ ಬೇಕು?
+- ಪರ್ಯಾಯಗಳು ಏನು (ಔಷಧಿ/ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ)?
+- ಅಪಾಯ, ಯಶಸ್ಸಿನ ಪ್ರಮಾಣ, ಚೇತರಿಕೆ ಸಮಯ ಎಷ್ಟು?
 - ವಿಮೆ/TPA ಗೆ ಯಾವ ದಾಖಲೆಗಳು ಬೇಕು?
 `;
 
@@ -3403,68 +3433,45 @@ function pickProcedureFromText(text){
   return bestScore >= 2 ? best : null;
 }
 
-async function aiExtractAndDraft(){
-  const rejection = byId('rejectionText').value.trim();
-  if(!rejection){ alert('Paste or extract rejection letter text first.'); return; }
-  if(!engine){
-    // Fallback: no model loaded - do a lightweight heuristic fill and draft.
-    heuristicExtractAndDraft(rejection);
-    return;
-  }
-  const proc = getProc();
-  const procList = PROCEDURES.map(p=>`${p.id}: ${p.name}`).join('\n');
-  const prompt = `You are an assistant helping an Indian Interventional Radiologist respond to an insurance/TPA rejection. 
-Extract key details from the rejection letter text and return ONLY valid JSON (no markdown, no explanation) with these keys:
-{
-  "insurer_tpa": "",
-  "patient_name_or_ref": "",
-  "policy_claim_uhid": "",
-  "date_on_letter": "",
-  "diagnosis": "",
-  "procedure_mentioned": "",
-  "denial_reason": "",
-  "denial_category": "experimental|not_medically_necessary|cosmetic|conservative_not_tried|surgery_preferred|no_preauth|insufficient_docs|policy_exclusion|other",
-  "key_points_to_rebut": ["..."],
-  "suggested_appeal_focus": ""
-}
-If unknown, use empty string or empty array.
 
-Known procedure options (id: name):
-${procList}
-
-Rejection letter text:
-${rejection.slice(0,6000)}`;
-  try{
-    setModelStatus('Running on-device extraction...', 100);
-    const reply = await engine.chat.completions.create({
-      messages: [
-        {role:'system', content:'Return only valid JSON. No extra text.'},
-        {role:'user', content: prompt}
-      ],
-      temperature: 0.1,
-      max_tokens: 700
-    });
-    const content = reply && reply.choices && reply.choices[0] && reply.choices[0].message ? reply.choices[0].message.content : '';
-    const data = tryParseJsonObject(content);
-    if(!data){
-      setModelStatus('AI responded but JSON could not be parsed. Falling back to heuristic extraction. Raw response saved in console.', 0);
-      console.log('AI raw response:', content);
-      heuristicExtractAndDraft(rejection);
-      return;
-    }
-    applyExtractedData(data, rejection);
-    setModelStatus('AI extraction complete. Review the filled fields, then click Generate letter.', 100);
-  }catch(err){
-    console.error(err);
-    setModelStatus('AI extraction failed: '+(err && err.message?err.message:err)+'. Falling back to heuristic extraction.', 0);
-    heuristicExtractAndDraft(rejection);
+function pickProcedureFromText(text){
+  const t=(text||'').toLowerCase();
+  let best=null, score=0;
+  for(const p of PROCEDURES){
+    let s0=0;
+    const name=p.name.toLowerCase();
+    const words=name.split(/[^a-z0-9]+/).filter(w=>w.length>3);
+    for(const w of words){ if(t.includes(w)) s0++; }
+    if(p.id && t.includes(p.id.toLowerCase())) s0+=3;
+    if(s0>score){ score=s0; best=p; }
   }
+  return score>=2 ? best : null;
 }
 
-function heuristicExtractAndDraft(rejection){
-  const t = rejection;
+function heuristicClinicalExtract(t){
+  const find=(re,g=1)=>{ const m=t.match(re); return m?(m[g]||'').trim():''; };
+  const ageSex = find(/\b(\d{1,3}\s*[\/\-]\s*[MFmf]|\b(?:male|female)\b\s*,?\s*\d{1,3}|\d{1,3}\s*(?:year|yr|y)\s*(?:old)?\s*[\/\-]?\s*(?:male|female)?)/i);
+  return {
+    mode:'clinical',
+    patient_name_or_ref: find(/(?:patient name|name|pt name)[:\-\s]+([A-Za-z .]{2,60})/i),
+    age_sex: ageSex,
+    mrn_uhid_policy: find(/(?:mrn|uhid|ip no|op no|hospital no|admission no|policy no|claim no)[:\-\s]+([A-Z0-9\-\/]{2,40})/i),
+    diagnosis: find(/(?:diagnosis|final diagnosis|impression|assessment)[:\-\s]+([^\n]{5,180})/i),
+    procedure_mentioned: find(/(?:planned procedure|procedure planned|procedure|advised procedure|treatment plan|intervention)[:\-\s]+([^\n]{5,160})/i),
+    clinical_summary: find(/(?:history|presenting complaint|chief complaint|clinical summary|hpi)[:\-\s]+([^\n]{10,300})/i),
+    imaging_findings: find(/(?:ct|mri|usg|doppler|angiography|findings|imaging)[:\-\s]+([^\n]{10,300})/i),
+    prior_treatment: find(/(?:previous treatment|prior treatment|conservative|medical management|failed|tried)[:\-\s]+([^\n]{5,260})/i),
+    conventional_alternative: find(/(?:surgery advised|open surgery|conventional treatment|alternative)[:\-\s]+([^\n]{5,180})/i),
+    ir_rationale: find(/(?:reason for ir|why ir|minimally invasive|preferred because)[:\-\s]+([^\n]{5,220})/i),
+    procedure_date: find(/(?:date of procedure|procedure date|admission date|date)[:\-\s]+([0-9]{1,2}[\/\-][0-9]{1,2}[\/\-][0-9]{2,4}|[0-9]{4}-[0-9]{2}-[0-9]{2})/i),
+    urgency_hint: /emergency|urgent|stat|life saving|limb saving|unstable|bleeding/i.test(t) ? 'Emergency / limb or life saving' : ''
+  };
+}
+
+function heuristicDenialExtract(t){
   const find = (re, group=1)=>{ const m=t.match(re); return m? (m[group]||'').trim():''; };
-  const data = {
+  return {
+    mode:'denial',
     insurer_tpa: find(/(?:insurer|tpa|insurance company|payer)[:\-\s]+([A-Za-z0-9 .,&()\/-]{3,60})/i) || find(/^([A-Z][A-Za-z .,&()]{3,60}(?:TPA|Insurance|Health|General|Mediclaim)[A-Za-z .,&()]*)/m),
     patient_name_or_ref: find(/(?:patient name|name of patient|insured|member)[:\-\s]+([A-Za-z .]{2,60})/i),
     policy_claim_uhid: find(/(?:policy no\.?|policy number|claim no\.?|claim id|uhid|member id|card no\.?)[:\-\s]+([A-Z0-9\-\/]{3,40})/i),
@@ -3476,6 +3483,68 @@ function heuristicExtractAndDraft(rejection){
     key_points_to_rebut: [],
     suggested_appeal_focus: ''
   };
+}
+
+function applyClinicalData(data, sourceText){
+  if(!confirm('Apply extracted clinical details to the form? (Review before use.)')) return;
+  if(data.patient_name_or_ref) byId('patientName').value = data.patient_name_or_ref;
+  if(data.age_sex) byId('ageSex').value = data.age_sex;
+  if(data.mrn_uhid_policy) byId('mrn').value = data.mrn_uhid_policy;
+  if(data.diagnosis) byId('diagnosis').value = data.diagnosis;
+  if(data.clinical_summary) byId('clinical').value = data.clinical_summary;
+  if(data.imaging_findings) byId('imaging').value = data.imaging_findings;
+  if(data.prior_treatment) byId('failed').value = data.prior_treatment;
+  if(data.conventional_alternative) byId('conventionalAlt').value = data.conventional_alternative;
+  if(data.ir_rationale) byId('irVsConventional').value = data.ir_rationale;
+  if(data.procedure_date) byId('procDateTime').value = data.procedure_date;
+  if(data.urgency_hint) byId('urgency').value = data.urgency_hint;
+  const procText = (data.procedure_mentioned || '') + ' ' + (sourceText||'');
+  const matched = pickProcedureFromText(procText);
+  if(matched){ byId('procedure').value = matched.id; onProcChange(); }
+  // if no specific fields but text exists, put a useful summary
+  if(!v('clinical') && sourceText){ byId('clinical').value = sourceText.slice(0,600); }
+  saveDraft();
+  setModelStatus('Clinical details extracted into the form. Review/edit, then generate letter.', 100);
+}
+
+async function aiExtractAndDraft(){
+  const sourceText = byId('rejectionText').value.trim();
+  if(!sourceText){ alert('Paste or extract clinical summary / rejection letter text first.'); return; }
+  const mode = (byId('extractMode') && byId('extractMode').value) || 'clinical';
+  if(!engine){
+    if(mode==='clinical') { applyClinicalData(heuristicClinicalExtract(sourceText), sourceText); return; }
+    heuristicExtractAndDraft(sourceText); return;
+  }
+  const procList = PROCEDURES.map(p=>`${p.id}: ${p.name}`).join('\n');
+  const prompt = mode==='clinical'
+    ? `You are an assistant helping an Indian Interventional Radiologist. Extract key case details from the clinical visit/discharge summary text and return ONLY valid JSON (no markdown) with keys:
+{"mode":"clinical","patient_name_or_ref":"","age_sex":"","mrn_uhid_policy":"","diagnosis":"","procedure_mentioned":"","clinical_summary":"","imaging_findings":"","prior_treatment":"","conventional_alternative":"","ir_rationale":"","procedure_date":"","urgency_hint":""}
+If unknown use empty string. urgency_hint should be one of: Emergency / limb or life saving, Urgent (within 24-72h), Early (within 1-2 weeks), Elective (planned), or empty.
+Known procedure options (id: name):\n${procList}\n\nClinical text:\n${sourceText.slice(0,7000)}`
+    : `You are an assistant helping an Indian Interventional Radiologist respond to an insurance/TPA rejection. Extract key details and return ONLY valid JSON (no markdown) with keys:
+{"mode":"denial","insurer_tpa":"","patient_name_or_ref":"","policy_claim_uhid":"","date_on_letter":"","diagnosis":"","procedure_mentioned":"","denial_reason":"","denial_category":"experimental|not_medically_necessary|cosmetic|conservative_not_tried|surgery_preferred|no_preauth|insufficient_docs|policy_exclusion|other","key_points_to_rebut":[],"suggested_appeal_focus":""}
+Known procedure options (id: name):\n${procList}\n\nRejection letter text:\n${sourceText.slice(0,6000)}`;
+  try{
+    setModelStatus('Running on-device extraction...', 100);
+    const reply = await engine.chat.completions.create({
+      messages: [{role:'system', content:'Return only valid JSON. No extra text.'},{role:'user', content: prompt}],
+      temperature: 0.1,
+      max_tokens: 900
+    });
+    const content = reply && reply.choices && reply.choices[0] && reply.choices[0].message ? reply.choices[0].message.content : '';
+    const data = tryParseJsonObject(content);
+    if(!data){ console.log('AI raw response:', content); setModelStatus('AI response not parseable JSON. Falling back to heuristic extraction.', 0); if(mode==='clinical') applyClinicalData(heuristicClinicalExtract(sourceText), sourceText); else heuristicExtractAndDraft(sourceText); return; }
+    if(mode==='clinical' || data.mode==='clinical') applyClinicalData(data, sourceText);
+    else { applyExtractedData(data, sourceText); setModelStatus('AI extraction complete. Review fields, then generate letter.', 100); }
+  }catch(err){
+    console.error(err);
+    setModelStatus('AI extraction failed: '+(err && err.message?err.message:err)+'. Falling back to heuristic extraction.', 0);
+    if(mode==='clinical') applyClinicalData(heuristicClinicalExtract(sourceText), sourceText); else heuristicExtractAndDraft(sourceText);
+  }
+}
+
+function heuristicExtractAndDraft(rejection){
+  const data = heuristicDenialExtract(rejection);
   applyExtractedData(data, rejection);
   setModelStatus('Heuristic extraction used (no on-device model loaded, or AI unavailable). Review and edit fields.', 100);
 }
@@ -3486,10 +3555,8 @@ function applyExtractedData(data, rejection){
   if(data.patient_name_or_ref) byId('patientName').value = data.patient_name_or_ref;
   if(data.policy_claim_uhid) byId('policy').value = data.policy_claim_uhid;
   if(data.diagnosis) byId('diagnosis').value = data.diagnosis;
-  // denial
   const denialText = data.denial_reason || '';
   if(denialText) byId('denialText').value = denialText;
-  // map category
   const catMap = {
     experimental:'Termed experimental/investigational',
     not_medically_necessary:'Not medically necessary / not covered',
@@ -3505,7 +3572,6 @@ function applyExtractedData(data, rejection){
     const dl = byId('denial');
     if([...dl.options].some(o=>o.value===mapped)) dl.value = mapped;
   } else if(denialText){
-    // try to match by keywords
     const dl = byId('denial');
     const lower = denialText.toLowerCase();
     for(const o of dl.options){
@@ -3513,21 +3579,12 @@ function applyExtractedData(data, rejection){
       if(v && lower.split(/\W+/).some(w=>w.length>4 && v.includes(w))){ dl.value=o.value; break; }
     }
   }
-  // procedure match
   const procText = (data.procedure_mentioned || '') + ' ' + (rejection||'');
   const matched = pickProcedureFromText(procText);
-  if(matched){
-    byId('procedure').value = matched.id;
-    onProcChange();
-  }
-  // rationale/clinical hints
+  if(matched){ byId('procedure').value = matched.id; onProcChange(); }
   const focus = data.suggested_appeal_focus || (Array.isArray(data.key_points_to_rebut)?data.key_points_to_rebut.join('; '):'');
-  if(focus && !byId('rationale').value){
-    byId('rationale').value = 'Appeal focus (AI-assisted, verify): ' + focus;
-  }
-  // set appeal type
+  if(focus && !byId('rationale').value){ byId('rationale').value = 'Appeal focus (AI-assisted, verify): ' + focus; }
   byId('letterType').value = 'Appeal against denial';
-  // put summary into clinical if empty
   if(!byId('clinical').value){
     const bits = [];
     if(data.procedure_mentioned) bits.push('Procedure mentioned in denial: '+data.procedure_mentioned);
