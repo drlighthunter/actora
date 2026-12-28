@@ -1,0 +1,27 @@
+{
+  "dependencies": {
+    "@capacitor-community/admob": "9.1.2",
+    "@capacitor/android": "9.2.1",
+    "@capacitor/app": "9.0.3",
+    "@capacitor/core": "9.2.1",
+    "@capacitor/ios": "9.2.1",
+    "@capacitor/splash-screen": "9.0.3",
+    "@capacitor/status-bar": "9.0.3"
+  },
+  "description": "Actora JustifyIR \u2014 IR pre-auth & appeal letters (Android/iOS wrapper)",
+  "devDependencies": {
+    "@capacitor/cli": "9.2.1",
+    "sharp": "0.34.5"
+  },
+  "name": "actora-justifyir-mobile",
+  "private": true,
+  "scripts": {
+    "cap:android": "npm run cap:sync && cap open android",
+    "cap:ios": "npm run cap:sync && cap open ios",
+    "cap:sync": "npm run sync:web && cap sync",
+    "sync:web": "node scripts/sync-web.mjs",
+    "verify": "node scripts/verify.mjs",
+    "icons": "node scripts/generate-icons.mjs"
+  },
+  "version": "1.0.0"
+}
