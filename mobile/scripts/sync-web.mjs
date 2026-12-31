@@ -1,8 +1,12 @@
 import fs from 'fs';
 import path from 'path';
+import { fileURLToPath } from 'url';
 
-const root = path.resolve(process.cwd(), '..');
-const www = path.resolve(process.cwd(), 'www');
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const mobileDir = path.resolve(__dirname, '..');
+const root = path.resolve(mobileDir, '..');
+const www = path.resolve(mobileDir, 'www');
 fs.mkdirSync(www, { recursive: true });
 
 const files = [
@@ -26,6 +30,59 @@ for (const f of files) {
   }
 }
 
-// Make sure service worker registration works from / in capacitor context; keep as-is.
-// Ensure index.html has viewport/meta already (it does).
+// Keep the full app as app.html for the mobile wrapper shell.
+fs.copyFileSync(path.join(root, 'index.html'), path.join(www, 'app.html'));
+console.log('copied index.html -> app.html (wrapped app)');
+
+// Mobile wrapper: loads bundled Actora app + small bottom support/ad banner slot.
+// Default banner is a non-tracking support message (FOSS-safe). Replace with AdMob
+// banner logic in a store build if desired.
+const wrapper = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Actora JustifyIR</title>
+  <meta name="theme-color" content="#0b1220">
+  <style>
+    html,body{margin:0;padding:0;height:100%;background:#0b1220;color:#e8eefc;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    #app-frame{position:fixed;top:0;left:0;right:0;bottom:56px;border:0;width:100%;height:calc(100% - 56px);background:#0b1220}
+    #ad-banner{position:fixed;left:0;right:0;bottom:0;min-height:56px;height:calc(56px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;background:#0f1830;border-top:1px solid #22314f;color:#9fb2cc;font-size:12px;z-index:9999;padding:6px 10px calc(6px + env(safe-area-inset-bottom));box-sizing:border-box}
+    #ad-banner .inner{max-width:100%;text-align:center;line-height:1.35}
+    #ad-label{font-size:10px;border:1px solid #35507f;border-radius:4px;padding:1px 5px;color:#bcd0f5;margin-right:6px;vertical-align:middle}
+    #ad-banner a{color:#8ecbff;text-decoration:none}
+    #ad-banner button{margin-left:8px;background:transparent;border:1px solid #35507f;color:#bcd0f5;border-radius:6px;padding:3px 8px;font-size:11px;cursor:pointer}
+  </style>
+</head>
+<body>
+  <iframe id="app-frame" src="./app.html" title="Actora" loading="eager"></iframe>
+  <div id="ad-banner" role="note" aria-label="Support banner">
+    <div class="inner">
+      <span id="ad-label">AD / SUPPORT</span>
+      <span id="ad-text">Actora is free for IRs. <a href="https://github.com/sponsors/drlighthunter" target="_blank" rel="noopener noreferrer">Sponsor</a> or share it with a colleague.</span>
+      <button id="ad-hide" type="button" aria-label="Hide banner">Hide</button>
+    </div>
+  </div>
+  <script>
+    // Small non-intrusive banner. Default is a no-tracking support message.
+    // For Play Store/App Store AdMob builds, replace this block with Capacitor AdMob
+    // banner initialization (and keep the banner small/non-deceptive).
+    (function(){
+      var key='actora_banner_hidden_until';
+      var hideUntil=+localStorage.getItem(key)||0;
+      var banner=document.getElementById('ad-banner');
+      var frame=document.getElementById('app-frame');
+      function show(){ banner.style.display='flex'; frame.style.bottom='56px'; frame.style.height='calc(100% - 56px)'; }
+      function hide(){ banner.style.display='none'; frame.style.bottom='0'; frame.style.height='100%'; }
+      if(Date.now()<hideUntil){ hide(); } else { show(); }
+      document.getElementById('ad-hide').addEventListener('click', function(){
+        localStorage.setItem(key, String(Date.now()+7*24*60*60*1000)); // hide for 7 days
+        hide();
+      });
+    })();
+  </script>
+</body>
+</html>`;
+fs.writeFileSync(path.join(www, 'index.html'), wrapper);
+console.log('wrote mobile wrapper index.html with support/ad banner slot');
 console.log('sync complete');
