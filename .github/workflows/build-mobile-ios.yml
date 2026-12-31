@@ -2,18 +2,35 @@ name: Build Actora JustifyIR (iOS check)
 on:
   workflow_dispatch:
   push:
-    paths: ['mobile/**', 'index.html', 'guidelines-db.json', '.github/workflows/build-mobile-ios.yml']
+    paths:
+      - 'mobile/**'
+      - 'index.html'
+      - 'guidelines-db.json'
+      - 'icon.svg'
+      - '.github/workflows/build-mobile-ios.yml'
+
 jobs:
   ios:
     runs-on: macos-latest
-    defaults: { run: { working-directory: mobile } }
+    defaults:
+      run:
+        working-directory: mobile
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - run: npm ci
-      - run: npm run icons # PNG icons/splash are generated, not committed
-      - run: npm run sync:web && npm run verify && npx cap sync ios
-      - name: Unsigned simulator build check (signing/App Store needs Apple Developer account)
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate icons/splash
+        run: npm run icons
+
+      - name: Sync web assets
+        run: npm run sync:web && npm run verify && npx cap sync ios
+
+      - name: Unsigned simulator build check
         working-directory: mobile/ios/App
-        run: xcodebuild -project App.xcodeproj -scheme App -sdk iphonesimulator -configuration Debug CODE_SIGNING_ALLOWED=NO build
+        run: xcodebuild -project App.xcodeproj -scheme App -destination 'generic/platform=iOS Simulator' -configuration Debug CODE_SIGNING_ALLOWED=NO build
