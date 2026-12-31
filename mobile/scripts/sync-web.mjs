@@ -30,13 +30,12 @@ for (const f of files) {
   }
 }
 
-// Keep the full app as app.html for the mobile wrapper shell.
 fs.copyFileSync(path.join(root, 'index.html'), path.join(www, 'app.html'));
 console.log('copied index.html -> app.html (wrapped app)');
 
-// Mobile wrapper: loads bundled Actora app + small bottom support/ad banner slot.
-// Default banner is a non-tracking support message (FOSS-safe). Replace with AdMob
-// banner logic in a store build if desired.
+// Mobile wrapper: loads bundled Actora app + small bottom banner slot.
+// On Android (Capacitor + AdMob plugin), shows a real AdMob banner using the configured ad unit.
+// On web/FOSS without plugin, falls back to a non-tracking support banner.
 const wrapper = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -64,9 +63,6 @@ const wrapper = `<!DOCTYPE html>
     </div>
   </div>
   <script>
-    // Small non-intrusive banner. Default is a no-tracking support message.
-    // For Play Store/App Store AdMob builds, replace this block with Capacitor AdMob
-    // banner initialization (and keep the banner small/non-deceptive).
     (function(){
       var key='actora_banner_hidden_until';
       var hideUntil=+localStorage.getItem(key)||0;
@@ -78,11 +74,40 @@ const wrapper = `<!DOCTYPE html>
       document.getElementById('ad-hide').addEventListener('click', function(){
         localStorage.setItem(key, String(Date.now()+7*24*60*60*1000)); // hide for 7 days
         hide();
+        try {
+          var AdMob = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob;
+          if (AdMob && AdMob.hideBanner) AdMob.hideBanner();
+        } catch(e) {}
       });
+
+      async function initAdMob(){
+        try {
+          var cap = window.Capacitor;
+          var AdMob = cap && cap.Plugins && cap.Plugins.AdMob;
+          if (!AdMob || !cap.isNativePlatform || !cap.isNativePlatform()) return; // web/foss fallback banner stays
+          await AdMob.initialize({ requestTrackingAuthorization: false, initializeForTesting: false });
+          // Small bottom banner (non-intrusive). AdMob Android banner unit ID provided by app owner.
+          await AdMob.showBanner({
+            adId: 'ca-app-pub-2194842602094934/6211839377',
+            adSize: 'BANNER',
+            position: 'BOTTOM_CENTER',
+            margin: 0,
+            isTesting: false
+          });
+          // Native banner overlays the bottom slot; keep iframe spacing so UI not covered.
+          show();
+          var inner = banner.querySelector('.inner');
+          if (inner) inner.style.visibility = 'hidden';
+        } catch (e) {
+          // Keep support banner visible as fallback.
+          console.log('AdMob init failed, using support banner fallback', e);
+        }
+      }
+      document.addEventListener('DOMContentLoaded', initAdMob);
     })();
   </script>
 </body>
 </html>`;
 fs.writeFileSync(path.join(www, 'index.html'), wrapper);
-console.log('wrote mobile wrapper index.html with support/ad banner slot');
+console.log('wrote mobile wrapper index.html with AdMob/support banner slot');
 console.log('sync complete');
