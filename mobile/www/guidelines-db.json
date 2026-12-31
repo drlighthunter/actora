@@ -1,0 +1,2295 @@
+{
+  "version": "2.0.1",
+  "updated": "2026-12-27",
+  "lastVerified": "2026-12-27",
+  "count": 43,
+  "procedures": [
+    {
+      "id": "pae",
+      "cat": "Embolization / Mens health",
+      "name": "Prostatic Artery Embolization (PAE) for BPH/LUTS",
+      "indications": [
+        "Symptomatic BPH/LUTS refractory/intolerant to medical therapy",
+        "Large prostate or poor surgical candidate",
+        "Patient preference for minimally invasive organ-preserving option",
+        "Recurrent urinary retention/hematuria of prostatic origin (selected)"
+      ],
+      "denials": [
+        "Termed experimental/investigational",
+        "Cosmetic/not medically necessary",
+        "Surgery (TURP) should be done instead",
+        "Lack of long-term evidence"
+      ],
+      "rebuttals": {
+        "Termed experimental/investigational": "PAE is supported by society guidance and growing randomized/long-term evidence for symptomatic BPH; it is an established minimally invasive alternative in appropriate patients.",
+        "Cosmetic/not medically necessary": "Indication is functional urinary obstruction/LUTS/retention/hematuria affecting health and QoL, not cosmetic.",
+        "Surgery (TURP) should be done instead": "PAE is a recognized alternative when medical therapy fails or surgery is unsuitable/declined; offers lower invasiveness and symptom relief with prostate/sexual-function preservation goals.",
+        "Lack of long-term evidence": "Multiple prospective and comparative studies show durable symptom improvement; decision should be individualized with documented failed medical therapy and shared decision-making."
+      },
+      "guidelines": [
+        {
+          "org": "CIRSE",
+          "title": "CIRSE Standards of Practice on Prostatic Artery Embolisation",
+          "url": "https://www.cirse.org/wp-content/uploads/2022/03/CIRSE_SOP_Prostatic_Artery_Embolisation.pdf",
+          "note": "Indications, technique, outcomes, safety.",
+          "strength": "CIRSE standard of practice",
+          "year": "2020",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "SIR",
+          "title": "SIR Guidelines and Statements (PAE / genitourinary embolization resources)",
+          "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
+          "note": "See embolization/men’s health sections; SIR carrier advocacy letters available.",
+          "strength": "SIR guidance/resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "SIR",
+          "title": "SIR Carrier Advocacy Coverage Letter - PAE (member resource/news)",
+          "url": "https://www.sirweb.org/publications/news/updated-carrier-advocacy-coverage-letters/",
+          "note": "Coverage/appeal support context.",
+          "strength": "SIR coverage/appeal resource",
+          "year": "current",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "NICE (UK)",
+          "title": "Prostate artery embolisation for lower urinary tract symptoms caused by benign prostatic hyperplasia",
+          "url": "https://www.nice.org.uk/guidance/ipg611",
+          "note": "Evidence-based interventional procedure guidance.",
+          "strength": "NICE interventional procedure guidance",
+          "year": "2018",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "Peer-reviewed evidence",
+          "title": "Prostatic artery embolization for BPH: randomized/long-term evidence (representative)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30316380/",
+          "note": "Attach selected randomized/comparative study relevant to case; cite local urology/IR shared decision.",
+          "strength": "Randomized/comparative evidence",
+          "year": "2018+",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "codes": "ICD-10: N40.x; Procedure: hospital package / IR embolization code (confirm local).",
+      "attachments": [
+        "Urology/IR consult note",
+        "IPSS/uroflow/PVR records",
+        "USG/MRI prostate volume",
+        "PSA/renal function",
+        "Medication trial record (alpha blocker/5-ARI)",
+        "Anesthesia/fitness note if surgery high-risk",
+        "Prior denial letter (for appeal)"
+      ],
+      "icd10": "Verify ICD-10 for this case",
+      "procCodes": "ICD-10: N40.x; Procedure: hospital package / IR embolization code (confirm local).",
+      "gipsa": "Confirm insurer/GIPSA/non-GIPSA package mapping with TPA/hospital desk"
+    },
+    {
+      "id": "uae",
+      "cat": "Embolization / Womens health",
+      "name": "Uterine Artery Embolization (UAE/Fibroid Embolization) for symptomatic fibroids/adenomyosis",
+      "indications": [
+        "Symptomatic fibroids (menorrhagia, bulk/pressure, pain, anemia)",
+        "Adenomyosis with symptoms",
+        "Failed/contraindicated medical therapy",
+        "Uterus-preserving alternative to hysterectomy/myomectomy"
+      ],
+      "denials": [
+        "Not medically necessary / elective",
+        "Experimental",
+        "Hysterectomy preferred / not covered",
+        "Fertility concerns used as denial"
+      ],
+      "rebuttals": {
+        "Not medically necessary / elective": "Symptomatic fibroids cause anemia, bleeding, pain and functional impairment; treatment is medically necessary.",
+        "Experimental": "UAE is an established, guideline-supported treatment for symptomatic uterine fibroids with robust evidence.",
+        "Hysterectomy preferred / not covered": "UAE is a uterus-preserving, minimally invasive alternative with shorter recovery; choice depends on patient factors and informed preference.",
+        "Fertility concerns used as denial": "Fertility/pregnancy considerations require individualized counseling; UAE is appropriate for many symptomatic patients seeking uterine preservation."
+      },
+      "guidelines": [
+        {
+          "org": "CIRSE",
+          "title": "Uterine Artery Embolization for Symptomatic Leiomyomata (CIRSE/Quality assurance context)",
+          "url": "https://link.springer.com/article/10.1007/s00270-014-1031-x",
+          "note": "Quality improvement/standards context.",
+          "strength": "CIRSE quality improvement/standard context",
+          "year": "2014",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "ACR/SIR",
+          "title": "ACR-SIR Practice Parameter / quality resources for uterine fibroid embolization",
+          "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
+          "note": "See SIR guidelines/statements and ACR parameters.",
+          "strength": "ACR/SIR practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "NICE (UK)",
+          "title": "Heavy menstrual bleeding: assessment and management (includes UAE)",
+          "url": "https://www.nice.org.uk/guidance/ng88",
+          "note": "Recommends UAE as option for fibroids >=3cm.",
+          "strength": "NICE guideline (NG88)",
+          "year": "2018/2021 update",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "RCOG/NICE context",
+          "title": "Uterine artery embolisation for fibroids",
+          "url": "https://www.nice.org.uk/guidance/ipg367",
+          "note": "Interventional procedure guidance.",
+          "strength": "NICE interventional procedure guidance",
+          "year": "2010",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "codes": "ICD-10: D25.x/D26.x/N92.x; Procedure: UAE (confirm local package).",
+      "attachments": [
+        "Gyn consult",
+        "USG/MRI pelvis with fibroid mapping",
+        "CBC/ferritin (anemia)",
+        "Prior medical therapy record",
+        "Pap smear/endometrial assessment as indicated",
+        "Prior denial letter"
+      ],
+      "icd10": "Verify ICD-10 for this case",
+      "procCodes": "ICD-10: D25.x/D26.x/N92.x; Procedure: UAE (confirm local package).",
+      "gipsa": "Confirm insurer/GIPSA/non-GIPSA package mapping with TPA/hospital desk"
+    },
+    {
+      "id": "tace",
+      "cat": "Interventional Oncology",
+      "name": "Transarterial Chemoembolization (TACE) for HCC/liver tumors",
+      "indications": [
+        "Unresectable/intermediate-stage HCC (BCLC B / bridging/downstaging per MDT)",
+        "Symptom/bleeding control or tumor control in selected cases",
+        "Not suitable for resection/ablation alone"
+      ],
+      "denials": [
+        "Experimental/unproven",
+        "Not medically necessary / palliative only",
+        "Systemic therapy only required"
+      ],
+      "rebuttals": {
+        "Experimental/unproven": "TACE is a standard-of-care locoregional therapy in appropriately selected HCC within established guidelines and MDT decisions.",
+        "Not medically necessary / palliative only": "TACE provides tumor control, bridging/downstaging to transplant/resection, and survival benefit in selected populations.",
+        "Systemic therapy only required": "Treatment selection is stage- and patient-specific; guidelines support TACE for defined HCC subsets and as part of multimodality care."
+      },
+      "guidelines": [
+        {
+          "org": "CIRSE",
+          "title": "CIRSE Standards of Practice on Hepatic Transarterial Chemoembolisation",
+          "url": "https://link.springer.com/article/10.1007/s00270-021-02968-1",
+          "note": "Indications, technique, complications, follow-up.",
+          "strength": "CIRSE standard of practice",
+          "year": "2021",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "EASL",
+          "title": "EASL Clinical Practice Guidelines: Management of HCC",
+          "url": "https://easl.eu/publication/management-of-hepatocellular-carcinoma/",
+          "note": "Locoregional therapy role including TACE.",
+          "strength": "EASL clinical practice guideline",
+          "year": "2018",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "AASLD",
+          "title": "AASLD Guidance on HCC",
+          "url": "https://www.aasld.org/practice-guidelines",
+          "note": "HCC management framework.",
+          "strength": "AASLD guidance",
+          "year": "2023",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "BCLC",
+          "title": "BCLC Strategy for Prognosis Prediction and Treatment Recommendation",
+          "url": "https://www.bclc-network.com/",
+          "note": "Stage-based treatment selection.",
+          "strength": "BCLC staging/treatment framework",
+          "year": "2022 update",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "codes": "ICD-10: C22.0/C78.7; Procedure: hepatic chemoembolization (confirm local).",
+      "attachments": [
+        "MDT/tumor board note",
+        "Triphasic CT/MRI report",
+        "AFP, LFTs, INR, CBC, Child-Pugh/MELD",
+        "ECOG/PS",
+        "Prior treatments",
+        "Denial letter"
+      ],
+      "icd10": "Verify ICD-10 for this case",
+      "procCodes": "ICD-10: C22.0/C78.7; Procedure: hepatic chemoembolization (confirm local).",
+      "gipsa": "Confirm insurer/GIPSA/non-GIPSA package mapping with TPA/hospital desk"
+    },
+    {
+      "id": "tare",
+      "cat": "Interventional Oncology",
+      "name": "Transarterial Radioembolization (TARE / Y-90) for HCC/liver-dominant tumors",
+      "indications": [
+        "Unresectable HCC not suitable for TACE/ablation or as selected alternative",
+        "Portal vein invasion in selected HCC cases (per guideline/center protocol)",
+        "Bridging/downstaging/segmentectomy/radiation lobectomy concepts in selected cases",
+        "Liver-dominant metastases (e.g., colorectal) in selected lines per MDT"
+      ],
+      "denials": [
+        "Experimental/investigational",
+        "Not covered / category exclusion",
+        "TACE preferred only"
+      ],
+      "rebuttals": {
+        "Experimental/investigational": "Y-90/TARE is an established locoregional therapy with guideline support in selected HCC and metastatic settings; evidence and indications should be documented per patient.",
+        "Not covered / category exclusion": "Medical necessity is based on tumor board recommendation, liver-dominant disease, anatomy/vascular suitability, and lack of better alternatives.",
+        "TACE preferred only": "TARE may be preferable in specific scenarios (e.g., portal vein thrombosis, larger/segmental disease, outpatient single-session needs) per MDT."
+      },
+      "guidelines": [
+        {
+          "org": "EASL",
+          "title": "EASL Clinical Practice Guidelines: Management of hepatocellular carcinoma (locoregional therapies incl. TARE in selected cases)",
+          "url": "https://easl.eu/publication/easl-clinical-practice-guidelines-management-of-hepatocellular-carcinoma/",
+          "note": "HCC framework; cite selected indication (e.g., BCLC stage/PVT/bridging) and MDT decision.",
+          "strength": "EASL clinical practice guideline",
+          "year": "2018",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "BCLC",
+          "title": "BCLC strategy for prognosis prediction and treatment recommendation (HCC)",
+          "url": "https://bclc-network.com/",
+          "note": "Use current BCLC stage/treatment context.",
+          "strength": "Treatment framework",
+          "year": "2022 update",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "SIR",
+          "title": "Y-90 radioembolization / TARE appeal resources (SIR)",
+          "url": "https://www.sirweb.org/practice-resources/toolkits/yttrium-90/",
+          "note": "Appeal/coverage support; attach payer-specific letter if available.",
+          "strength": "SIR practice/appeal resource",
+          "year": "current",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "Peer-reviewed evidence",
+          "title": "LEGACY: Radiation segmentectomy for solitary HCC <8 cm (Salem et al.)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33739462/",
+          "note": "Attach when using radiation segmentectomy/curative-intent rationale in eligible HCC.",
+          "strength": "Multicenter prospective single-arm study",
+          "year": "2021",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "Peer-reviewed evidence",
+          "title": "DOSISPHERE-01: Personalized dosimetry vs standard dosimetry in unresectable HCC (Garin et al.)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33358491/",
+          "note": "Supports dosimetry-based planning in selected HCC.",
+          "strength": "Randomized multicenter trial",
+          "year": "2021",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "Peer-reviewed evidence",
+          "title": "SARAH / SIRveNIB (HCC) — representative randomized evidence (attach selected paper)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29107679/",
+          "note": "Use selectively; explain patient-specific reason TARE chosen over/after alternatives (PVT, intolerance, liver-dominant disease, MDT).",
+          "strength": "Randomized trials (context-dependent)",
+          "year": "2017-2018",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "codes": "ICD-10: C22.0/C78.7; Procedure: Y-90 radioembolization (confirm local).",
+      "attachments": [
+        "Tumor board note",
+        "Mapping angiography/dosimetry plan",
+        "CT/MRI/PET as applicable",
+        "Prior therapy lines",
+        "LFTs/Child-Pugh/MELD",
+        "Denial letter"
+      ],
+      "icd10": "Verify ICD-10 for this case",
+      "procCodes": "ICD-10: C22.0/C78.7; Procedure: Y-90 radioembolization (confirm local).",
+      "gipsa": "Confirm insurer/GIPSA/non-GIPSA package mapping with TPA/hospital desk",
+      "rationale_note": "For TARE/Y-90, include BCLC stage, Child-Pugh, ECOG, PVT status, prior therapy, liver-dominant burden, MDT recommendation, mapping/dosimetry plan, and why TARE is preferred over alternatives."
+    },
+    {
+      "id": "ablation",
+      "cat": "Interventional Oncology",
+      "name": "Percutaneous Thermal Ablation (RFA/MWA/Cryo) of liver/lung/kidney/bone tumors",
+      "indications": [
+        "Oligometastatic or primary tumor amenable to ablation",
+        "Not surgical candidate or prefers minimally invasive option",
+        "Adjunct to surgery/systemic therapy",
+        "Pain/palliation (bone)"
+      ],
+      "denials": [
+        "Experimental",
+        "Surgery required",
+        "Not indicated for this tumor size/number"
+      ],
+      "rebuttals": {
+        "Experimental": "Percutaneous ablation is guideline-supported for selected primary and metastatic tumors (liver, lung, renal, bone) with established safety/efficacy.",
+        "Surgery required": "Ablation is appropriate when surgery is contraindicated/high-risk, for parenchymal preservation, or as part of oligometastatic strategy.",
+        "Not indicated for this tumor size/number": "Indication depends on size, location, number, organ function and MDT plan; provide lesion-specific measurements and rationale."
+      },
+      "guidelines": [
+        {
+          "org": "CIRSE",
+          "title": "CIRSE Standards of Practice on Thermal Ablation of Liver Tumours",
+          "url": "https://link.springer.com/article/10.1007/s00270-020-02471-z",
+          "note": "Liver ablation standards.",
+          "strength": "CIRSE standard of practice",
+          "year": "2020",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "CIRSE",
+          "title": "CIRSE Standards of Practice on Thermal Ablation of Primary and Secondary Lung Tumours",
+          "url": "https://link.springer.com/article/10.1007/s00270-020-02432-6",
+          "note": "Lung ablation.",
+          "strength": "CIRSE standard of practice",
+          "year": "2020",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "CIRSE",
+          "title": "CIRSE Standards of Practice on Percutaneous Ablation of Small Renal Cell Carcinoma",
+          "url": "https://link.springer.com/article/10.1007/s00270-016-1531-y",
+          "note": "Small RCC ablation.",
+          "strength": "CIRSE standard of practice",
+          "year": "2017",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "CIRSE",
+          "title": "CIRSE Standards of Practice on Thermal Ablation of Bone Tumours",
+          "url": "https://link.springer.com/article/10.1007/s00270-022-03126-x",
+          "note": "Bone tumor ablation/palliation.",
+          "strength": "CIRSE standard of practice",
+          "year": "2022",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "codes": "ICD-10: tumor-specific (C22.0/C34.x/C64.x/C79.x etc.); Procedure: percutaneous ablation (confirm local).",
+      "attachments": [
+        "Imaging showing lesion size/location",
+        "MDT note",
+        "Biopsy/pathology if available",
+        "Fitness/surgical opinion",
+        "Coagulation/renal labs",
+        "Prior treatment history"
+      ],
+      "icd10": "Verify ICD-10 for this case",
+      "procCodes": "ICD-10: tumor-specific (C22.0/C34.x/C64.x/C79.x etc.); Procedure: percutaneous ablation (confirm local).",
+      "gipsa": "Confirm insurer/GIPSA/non-GIPSA package mapping with TPA/hospital desk"
+    },
+    {
+      "id": "varicose",
+      "cat": "Venous",
+      "name": "Endovenous Ablation (Laser/RFA/Glue/Mechanochemical) for symptomatic varicose veins",
+      "indications": [
+        "Symptomatic varicose veins (pain, heaviness, edema, skin changes, ulcer)",
+        "CEAP C2-C6 with reflux on duplex",
+        "Failed conservative management (stockings, lifestyle, meds) when appropriate",
+        "Recurrent varicose veins/post-surgical recurrence"
+      ],
+      "denials": [
+        "Cosmetic",
+        "Conservative treatment not tried",
+        "Not medically necessary for CEAP C2",
+        "Experimental (for specific modality)"
+      ],
+      "rebuttals": {
+        "Cosmetic": "Symptoms/skin changes/ulceration (CEAP clinical class) and duplex-proven reflux establish medical necessity; cosmetic concern is secondary.",
+        "Conservative treatment not tried": "Documented trial of compression/lifestyle/medical management with persistent symptoms or progression; provide duration and response.",
+        "Not medically necessary for CEAP C2": "Persistent symptomatic C2 with documented reflux and functional impairment can be medically necessary after conservative trial per payer policy.",
+        "Experimental (for specific modality)": "Endovenous thermal ablation is established standard of care; non-thermal modalities have growing evidence—cite modality-specific evidence and society guidance."
+      },
+      "guidelines": [
+        {
+          "org": "CIRSE/ESVS context",
+          "title": "CIRSE venous intervention resources / endovascular venous practice",
+          "url": "https://www.cirse.org/publications/standards-of-practice/cirse-documents/",
+          "note": "See venous-related standards.",
+          "strength": "CIRSE/venous practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "ESVS",
+          "title": "ESVS 2022 Clinical Practice Guidelines on the Management of Chronic Venous Disease",
+          "url": "https://www.esvs.org/wp-content/uploads/2022/02/ESVS-2022-CVD-Guidelines.pdf",
+          "note": "Use for CEAP/reflux-based indication and endovenous ablation first-line suitability (verify latest version).",
+          "strength": "ESVS clinical practice guideline",
+          "year": "2022",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "NICE (UK)",
+          "title": "Varicose veins: diagnosis and management (NG168)",
+          "url": "https://www.nice.org.uk/guidance/ng168",
+          "note": "Endothermal ablation first-line for suitable reflux.",
+          "strength": "NICE guideline (NG168)",
+          "year": "2013 (updates reviewed)",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "SIR",
+          "title": "SIR venous/embolization guidance resources",
+          "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
+          "note": "Practice resources.",
+          "strength": "SIR practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "codes": "ICD-10: I83.x; Procedure: endovenous ablation (confirm local).",
+      "attachments": [
+        "Duplex venous reflux report (map)",
+        "CEAP/VCSS score/photos of skin changes/ulcer",
+        "Compression trial record",
+        "Doppler DVT screen as needed",
+        "Prior denial letter"
+      ],
+      "icd10": "Verify ICD-10 for this case",
+      "procCodes": "ICD-10: I83.x; Procedure: endovenous ablation (confirm local).",
+      "gipsa": "Confirm insurer/GIPSA/non-GIPSA package mapping with TPA/hospital desk"
+    },
+    {
+      "id": "pev",
+      "cat": "Venous / Womens health",
+      "name": "Pelvic Venous Disorder / Ovarian Vein Embolization for pelvic congestion syndrome",
+      "indications": [
+        "Chronic pelvic pain of venous origin with imaging evidence of reflux/obstruction",
+        "Symptomatic pelvic varices",
+        "Failed conservative/medical management"
+      ],
+      "denials": [
+        "Experimental",
+        "Pain not proven venous",
+        "Not medically necessary"
+      ],
+      "rebuttals": {
+        "Experimental": "Embolization for pelvic venous disorders is supported by society standards and evidence in appropriately selected patients.",
+        "Pain not proven venous": "Provide imaging (USG Doppler/MRV/CTV/venography) showing reflux/venous dilation and clinical correlation after exclusion of other causes.",
+        "Not medically necessary": "Chronic pelvic pain impacts function/QoL; minimally invasive embolization is appropriate after workup and failed conservative care."
+      },
+      "guidelines": [
+        {
+          "org": "CIRSE",
+          "title": "CIRSE Standards of Practice for the Endovascular Treatment of Pelvic Venous Disorders in Women",
+          "url": "https://link.springer.com/article/10.1007/s00270-026-04700-3",
+          "note": "2026 standards.",
+          "strength": "CIRSE standard of practice",
+          "year": "2026",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "SIR",
+          "title": "SIR Guidelines/Statements (venous embolization)",
+          "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
+          "note": "See embolization/venous.",
+          "strength": "SIR practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "codes": "ICD-10: I86.2/N94.89 (as applicable); Procedure: ovarian/pelvic vein embolization.",
+      "attachments": [
+        "Gyn/urology/IR assessment",
+        "Duplex/MRV/CTV findings",
+        "Pain score and duration",
+        "Exclusion of other pelvic pathology",
+        "Conservative therapy record"
+      ],
+      "icd10": "Verify ICD-10 for this case",
+      "procCodes": "ICD-10: I86.2/N94.89 (as applicable); Procedure: ovarian/pelvic vein embolization.",
+      "gipsa": "Confirm insurer/GIPSA/non-GIPSA package mapping with TPA/hospital desk"
+    },
+    {
+      "id": "pad",
+      "cat": "Arterial",
+      "name": "Peripheral Arterial Angioplasty/Stenting for critical/limiting limb ischemia",
+      "indications": [
+        "CLTI with rest pain/tissue loss/gangrene (Rutherford 4-6)",
+        "Lifestyle-limiting claudication after supervised exercise/medical therapy (selected)",
+        "Limb salvage"
+      ],
+      "denials": [
+        "Not medically necessary",
+        "Trial of exercise/meds required",
+        "Stent/angioplasty experimental for level"
+      ],
+      "rebuttals": {
+        "Not medically necessary": "CLTI threatens limb; revascularization is limb-salvage and medically necessary.",
+        "Trial of exercise/meds required": "For CLTI, urgent revascularization is indicated; for claudication, document failed conservative therapy and functional limitation.",
+        "Stent/angioplasty experimental for level": "Endovascular revascularization is standard of care per global guidelines; device/technique choice is anatomy- and operator-dependent."
+      },
+      "guidelines": [
+        {
+          "org": "CIRSE",
+          "title": "CIRSE Standards of Practice on Below-the-Knee Revascularisation",
+          "url": "https://link.springer.com/article/10.1007/s00270-021-02891-5",
+          "note": "BTK revascularization.",
+          "strength": "CIRSE standard of practice",
+          "year": "2021",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "CIRSE",
+          "title": "CIRSE Guidelines on Endovascular Treatment in Aortoiliac Arterial Disease",
+          "url": "https://link.springer.com/article/10.1007/s00270-013-0741-9",
+          "note": "Aortoiliac.",
+          "strength": "CIRSE guideline",
+          "year": "2014",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "ESVS",
+          "title": "ESVS 2024 Peripheral Arterial and Aortic Diseases Guidelines (and CLTI guidance)",
+          "url": "https://esvs.org/guidelines/",
+          "note": "Comprehensive PAD/CLTI guidance.",
+          "strength": "ESVS clinical practice guideline",
+          "year": "2024",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "SIR",
+          "title": "SIR PAD resources",
+          "url": "https://www.sirweb.org/practice-resources/clinical-practice/",
+          "note": "Use as supporting society resource; attach procedure-specific SOP/guideline where available.",
+          "strength": "SIR practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "codes": "ICD-10: I70.2x/I70.4x; Procedure: angioplasty/stenting (confirm local).",
+      "attachments": [
+        "ABI/TBI/duplex/CTA/MRA",
+        "Wound photos/classification (WIfI)",
+        "Diabetes/renal status",
+        "Prior medical/exercise therapy",
+        "Surgical/vascular consult"
+      ],
+      "icd10": "Verify ICD-10 for this case",
+      "procCodes": "ICD-10: I70.2x/I70.4x; Procedure: angioplasty/stenting (confirm local).",
+      "gipsa": "Confirm insurer/GIPSA/non-GIPSA package mapping with TPA/hospital desk"
+    },
+    {
+      "id": "dvt_pe",
+      "cat": "Venous thromboembolism",
+      "name": "Catheter-Directed Thrombolysis/Thrombectomy for DVT/PE (selected)",
+      "indications": [
+        "Acute iliofemoral DVT with severe symptoms/limb threat (phlegmasia) in selected patients",
+        "High/intermediate-high risk PE with deterioration or contraindication to systemic lysis (selected)",
+        "Preservation of venous function / limb salvage"
+      ],
+      "denials": [
+        "Systemic anticoagulation only",
+        "Experimental",
+        "Not indicated"
+      ],
+      "rebuttals": {
+        "Systemic anticoagulation only": "Selected patients benefit from catheter-directed therapy for rapid clot reduction, limb salvage, or hemodynamic compromise per guidelines.",
+        "Experimental": "Catheter-directed therapies are recognized options in selected PE/DVT populations within society guidelines and institutional protocols.",
+        "Not indicated": "Provide risk stratification, hemodynamics, clot burden, bleeding risk, and rationale for endovascular approach."
+      },
+      "guidelines": [
+        {
+          "org": "CIRSE",
+          "title": "CIRSE Standards of Practice on Endovascular Treatment of Acute Pulmonary Embolism",
+          "url": "https://link.springer.com/article/10.1007/s00270-025-04312-3",
+          "note": "Acute PE endovascular management.",
+          "strength": "CIRSE standard of practice",
+          "year": "2026",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "SIR",
+          "title": "SIR venous thromboembolism resources",
+          "url": "https://www.sirweb.org/practice-resources/clinical-practice/",
+          "note": "Use as supporting society resource; attach procedure-specific SOP/guideline where available.",
+          "strength": "SIR practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "ESC/ERS",
+          "title": "ESC/ERS Guidelines for diagnosis and management of acute PE",
+          "url": "https://www.escardio.org/Guidelines",
+          "note": "Risk-stratified PE management.",
+          "strength": "ESC/ERS guideline",
+          "year": "2019",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "codes": "ICD-10: I26.x/I82.4x; Procedure: CDT/thrombectomy.",
+      "attachments": [
+        "CTPA/duplex",
+        "Echo/troponin/BNP (PE)",
+        "Hemodynamics",
+        "Bleeding risk assessment",
+        "Consent/shared decision note"
+      ],
+      "icd10": "Verify ICD-10 for this case",
+      "procCodes": "ICD-10: I26.x/I82.4x; Procedure: CDT/thrombectomy.",
+      "gipsa": "Confirm insurer/GIPSA/non-GIPSA package mapping with TPA/hospital desk"
+    },
+    {
+      "id": "bleed",
+      "cat": "Emergency embolization",
+      "name": "Emergency Embolization for Acute Hemorrhage (GI, trauma, obstetric, post-op, visceral)",
+      "indications": [
+        "Active bleeding with hemodynamic instability or transfusion requirement",
+        "Endoscopy/surgery not feasible or failed",
+        "Pseudoaneurysm/active extravasation on imaging"
+      ],
+      "denials": [
+        "Should be managed surgically/conservatively",
+        "Not pre-authorized (emergency)"
+      ],
+      "rebuttals": {
+        "Should be managed surgically/conservatively": "Endovascular embolization is rapid, organ-preserving and often first-line/lifesaving in appropriate bleeding; clinical urgency and imaging evidence support it.",
+        "Not pre-authorized (emergency)": "Emergency/lifesaving procedure; retrospective authorization requested per policy. Delay would risk life/organ loss."
+      },
+      "guidelines": [
+        {
+          "org": "CIRSE",
+          "title": "CIRSE Standards of Practice for the Provision of Emergency IR Care on a 24/7 Basis",
+          "url": "https://link.springer.com/article/10.1007/s00270-025-04321-2",
+          "note": "Emergency IR service standards.",
+          "strength": "CIRSE standard of practice",
+          "year": "2026",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "CIRSE",
+          "title": "Quality Improvement Guidelines for Endovascular Treatment of Traumatic Hemorrhage",
+          "url": "https://link.springer.com/article/10.1007/s00270-012-0339-7",
+          "note": "Trauma hemorrhage.",
+          "strength": "CIRSE quality improvement guideline",
+          "year": "2012",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "CIRSE",
+          "title": "CIRSE Standards of Practice on Bronchial Artery Embolisation",
+          "url": "https://link.springer.com/article/10.1007/s00270-022-03127-w",
+          "note": "Hemoptysis example.",
+          "strength": "CIRSE standard of practice",
+          "year": "2022",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "CIRSE",
+          "title": "CIRSE Standards of Practice on Gynaecological and Obstetric Haemorrhage",
+          "url": "https://cvirendovasc.springeropen.com/articles/10.1186/s42155-020-00174-7",
+          "note": "Obstetric/gyn hemorrhage.",
+          "strength": "CIRSE standard of practice",
+          "year": "2020",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "codes": "ICD-10: cause-specific (K92.2/R04.2/O72.x/S36.x etc.); Procedure: embolization.",
+      "attachments": [
+        "ER notes/vitals/transfusion record",
+        "CT angio/DSA findings",
+        "Hemoglobin trend",
+        "Surgical/endoscopy note if any",
+        "Retrospective emergency justification"
+      ],
+      "icd10": "Verify ICD-10 for this case",
+      "procCodes": "ICD-10: cause-specific (K92.2/R04.2/O72.x/S36.x etc.); Procedure: embolization.",
+      "gipsa": "Confirm insurer/GIPSA/non-GIPSA package mapping with TPA/hospital desk"
+    },
+    {
+      "id": "biliary",
+      "cat": "Non-vascular",
+      "name": "Percutaneous Transhepatic Biliary Drainage/Stenting (PTBD)",
+      "indications": [
+        "Obstructive jaundice/cholangitis with failed or inaccessible ERCP",
+        "Biliary access for stenting/drainage in malignant/benign obstruction",
+        "Sepsis control"
+      ],
+      "denials": [
+        "ERCP should be done",
+        "Not necessary"
+      ],
+      "rebuttals": {
+        "ERCP should be done": "ERCP failed/not feasible (anatomy, proximal/hilar block, altered anatomy). PTBD is guideline-supported for biliary decompression.",
+        "Not necessary": "Biliary obstruction with cholangitis/jaundice is dangerous; drainage is medically necessary to treat/prevent sepsis and enable therapy."
+      },
+      "guidelines": [
+        {
+          "org": "CIRSE",
+          "title": "CIRSE Standards of Practice on Percutaneous Transhepatic Cholangiography, Biliary Drainage and Stenting",
+          "url": "https://link.springer.com/article/10.1007/s00270-021-02903-4",
+          "note": "PTC/PTBD/stenting standards.",
+          "strength": "CIRSE standard of practice",
+          "year": "2021",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "SIR",
+          "title": "SIR biliary interventions resources",
+          "url": "https://www.sirweb.org/practice-resources/clinical-practice/",
+          "note": "Use as supporting society resource; attach procedure-specific SOP/guideline where available.",
+          "strength": "SIR QI/practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "codes": "ICD-10: K83.1/K80.x/C24.x; Procedure: PTBD/stent.",
+      "attachments": [
+        "Bilirubin/LFTs",
+        "USG/CT/MRCP",
+        "ERCP report (failed/not possible)",
+        "Fever/sepsis notes/cultures",
+        "Oncology plan"
+      ],
+      "icd10": "Verify ICD-10 for this case",
+      "procCodes": "ICD-10: K83.1/K80.x/C24.x; Procedure: PTBD/stent.",
+      "gipsa": "Confirm insurer/GIPSA/non-GIPSA package mapping with TPA/hospital desk"
+    },
+    {
+      "id": "nephrostomy",
+      "cat": "Non-vascular",
+      "name": "Percutaneous Nephrostomy / Ureteric Stent (PCN)",
+      "indications": [
+        "Obstructive uropathy/hydronephrosis with infection or rising creatinine",
+        "Ureteric obstruction (stone/tumor/stricture)",
+        "Access for antegrade stenting"
+      ],
+      "denials": [
+        "Not necessary / can wait",
+        "Retrograde stent preferred"
+      ],
+      "rebuttals": {
+        "Not necessary / can wait": "Obstruction with infection/AKI risks sepsis and permanent renal loss; urgent decompression is necessary.",
+        "Retrograde stent preferred": "Retrograde approach failed/not feasible/unsafe; percutaneous decompression is established standard."
+      },
+      "guidelines": [
+        {
+          "org": "CIRSE",
+          "title": "CIRSE Standards of Practice on Nephrostomy and Ureteric Stent Placement and Exchange",
+          "url": "https://link.springer.com/article/10.1007/s00270-025-04328-9",
+          "note": "2026 nephrostomy/ureteric stent standards.",
+          "strength": "CIRSE standard of practice",
+          "year": "2025/2026",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "SIR",
+          "title": "SIR Quality Improvement Guidelines for Percutaneous Nephrostomy",
+          "url": "https://www.jvir.org/article/S1051-0443(15)01397-7/fulltext",
+          "note": "QI guideline.",
+          "strength": "SIR quality improvement guideline",
+          "year": "2016",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "codes": "ICD-10: N13.x/N20.0; Procedure: PCN/ureteric stent.",
+      "attachments": [
+        "Creatinine/KFT",
+        "USG/CT KUB",
+        "Urine culture/fever notes",
+        "Urology note",
+        "Prior attempt record"
+      ],
+      "icd10": "Verify ICD-10 for this case",
+      "procCodes": "ICD-10: N13.x/N20.0; Procedure: PCN/ureteric stent.",
+      "gipsa": "Confirm insurer/GIPSA/non-GIPSA package mapping with TPA/hospital desk"
+    },
+    {
+      "id": "biopsy",
+      "cat": "Non-vascular",
+      "name": "Image-Guided Percutaneous Biopsy/Drainage",
+      "indications": [
+        "Tissue diagnosis needed for oncology treatment planning",
+        "Undrained abscess/collection"
+      ],
+      "denials": [
+        "Not necessary",
+        "Open biopsy preferred"
+      ],
+      "rebuttals": {
+        "Not necessary": "Histopathology/microbiology is required to guide definitive therapy; imaging-guided approach is minimally invasive and standard.",
+        "Open biopsy preferred": "Percutaneous image-guided biopsy/drainage has lower morbidity/cost and is guideline-supported."
+      },
+      "guidelines": [
+        {
+          "org": "CIRSE",
+          "title": "CIRSE Guidelines on Percutaneous Needle Biopsy (PNB)",
+          "url": "https://link.springer.com/article/10.1007/s00270-017-1658-5",
+          "note": "Biopsy guideline.",
+          "strength": "CIRSE guideline",
+          "year": "2017",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "SIR",
+          "title": "SIR Quality Improvement Guidelines for Percutaneous Drainage/Aspiration",
+          "url": "https://www.jvir.org/article/S1051-0443(09)02464-X/fulltext",
+          "note": "Drainage QI.",
+          "strength": "SIR quality improvement guideline",
+          "year": "2010",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "codes": "ICD-10: site-specific; Procedure: biopsy/drainage.",
+      "attachments": [
+        "Imaging",
+        "Coagulation profile",
+        "Consent",
+        "Prior inconclusive diagnostics"
+      ],
+      "icd10": "Verify ICD-10 for this case",
+      "procCodes": "ICD-10: site-specific; Procedure: biopsy/drainage.",
+      "gipsa": "Confirm insurer/GIPSA/non-GIPSA package mapping with TPA/hospital desk"
+    },
+    {
+      "id": "vertebro",
+      "cat": "MSK / Pain",
+      "name": "Vertebral Augmentation (Vertebroplasty/Kyphoplasty) for painful vertebral fracture",
+      "indications": [
+        "Painful osteoporotic/malignant vertebral compression fracture refractory to medical therapy",
+        "Immobilizing pain with MRI/STIR edema or bone scan positivity"
+      ],
+      "denials": [
+        "Conservative management sufficient",
+        "Experimental"
+      ],
+      "rebuttals": {
+        "Conservative management sufficient": "Document failed adequate analgesia/bracing/rest and persistent disabling pain; augmentation provides rapid pain relief and mobility.",
+        "Experimental": "Vertebral augmentation is supported by society guidance for selected patients with painful fractures."
+      },
+      "guidelines": [
+        {
+          "org": "CIRSE",
+          "title": "CIRSE Guidelines on Percutaneous Vertebral Augmentation",
+          "url": "https://link.springer.com/article/10.1007/s00270-017-1574-8",
+          "note": "Vertebral augmentation guideline.",
+          "strength": "CIRSE guideline",
+          "year": "2017",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "SIR",
+          "title": "SIR Standards/Practice parameters for vertebral augmentation",
+          "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
+          "note": "SIR guidance.",
+          "strength": "SIR practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "codes": "ICD-10: M80.x/M84.48; Procedure: vertebroplasty/kyphoplasty.",
+      "attachments": [
+        "MRI/STIR or DEXA/bone scan",
+        "Pain score & mobility limitation",
+        "Analgesic trial record",
+        "Spine surgeon/IR note"
+      ],
+      "icd10": "Verify ICD-10 for this case",
+      "procCodes": "ICD-10: M80.x/M84.48; Procedure: vertebroplasty/kyphoplasty.",
+      "gipsa": "Confirm insurer/GIPSA/non-GIPSA package mapping with TPA/hospital desk"
+    },
+    {
+      "id": "genicular",
+      "cat": "MSK / Pain",
+      "name": "Genicular Artery Embolization (GAE) for knee OA pain (selected)",
+      "indications": [
+        "Moderate-severe knee OA pain refractory to conservative therapy",
+        "Not candidate for/deferring TKR"
+      ],
+      "denials": [
+        "Experimental/investigational",
+        "Not standard of care"
+      ],
+      "rebuttals": {
+        "Experimental/investigational": "GAE has emerging evidence and society practice resources; for Indian payers, frame as medically necessary minimally invasive option after failed conservative care with documented disability. Confirm local payer policy.",
+        "Not standard of care": "Acknowledge evolving evidence; provide trial failure, imaging, pain scores, orthopedic opinion, and request case-by-case consideration."
+      },
+      "guidelines": [
+        {
+          "org": "SIR",
+          "title": "SIR GAE resources/guidance page",
+          "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
+          "note": "Check latest GAE guidance/position.",
+          "strength": "SIR practice resource (emerging indication)",
+          "year": "current",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "Peer-reviewed evidence (PubMed)",
+          "title": "Genicular artery embolization for knee osteoarthritis — key studies/meta-analyses (attach selected papers)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31955173/",
+          "note": "Attach selected RCT/meta-analysis relevant to patient; not universal payer coverage.",
+          "strength": "Emerging evidence (RCTs/meta-analyses)",
+          "year": "2020+",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "codes": "ICD-10: M17.x; Procedure: genicular artery embolization (confirm local).",
+      "attachments": [
+        "X-ray/MRI knee",
+        "Pain score/WOMAC",
+        "NSAID/physio/injection trial record",
+        "Ortho opinion",
+        "Denial letter"
+      ],
+      "icd10": "Verify ICD-10 for this case",
+      "procCodes": "ICD-10: M17.x; Procedure: genicular artery embolization (confirm local).",
+      "gipsa": "Confirm insurer/GIPSA/non-GIPSA package mapping with TPA/hospital desk"
+    },
+    {
+      "id": "portal",
+      "cat": "Portal hypertension",
+      "name": "TIPS / Portal Vein Embolization / BRTO (portal interventions)",
+      "indications": [
+        "Refractory ascites/variceal bleeding (TIPS)",
+        "Preoperative FLR augmentation (PVE/DVE)",
+        "Gastric varices with shunt (BRTO) per anatomy"
+      ],
+      "denials": [
+        "High risk/not necessary",
+        "Experimental (selected)"
+      ],
+      "rebuttals": {
+        "High risk/not necessary": "Procedure indicated per guideline for specific complication of portal hypertension or to enable curative surgery; risk mitigated by selection and IR expertise.",
+        "Experimental (selected)": "TIPS/PVE/BRTO are established in appropriate indications with society standards."
+      },
+      "guidelines": [
+        {
+          "org": "CIRSE",
+          "title": "CIRSE Standards of Practice on Transjugular Intrahepatic Portosystemic Shunts",
+          "url": "https://link.springer.com/article/10.1007/s00270-024-03866-y",
+          "note": "TIPS standards.",
+          "strength": "CIRSE standard of practice",
+          "year": "2025",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "CIRSE",
+          "title": "CIRSE Standards of Practice on Portal Vein Embolization and Double Vein Embolization/Liver Venous Deprivation",
+          "url": "https://link.springer.com/article/10.1007/s00270-024-03743-8",
+          "note": "PVE/DVE.",
+          "strength": "CIRSE standard of practice",
+          "year": "2024",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "codes": "ICD-10: K74.x/I85.x/R18.8; Procedure: TIPS/PVE/BRTO.",
+      "attachments": [
+        "Endoscopy reports",
+        "USG Doppler/CT/MRI",
+        "LFTs/MELD",
+        "Surgical oncology/HPB plan (PVE)",
+        "GI/hepatology notes"
+      ],
+      "icd10": "Verify ICD-10 for this case",
+      "procCodes": "ICD-10: K74.x/I85.x/R18.8; Procedure: TIPS/PVE/BRTO.",
+      "gipsa": "Confirm insurer/GIPSA/non-GIPSA package mapping with TPA/hospital desk"
+    },
+    {
+      "id": "avf",
+      "cat": "Dialysis access",
+      "name": "Dialysis Access Interventions (fistuloplasty/thrombectomy/central venous stenting)",
+      "indications": [
+        "Failing/thrombosed AVF/AVG",
+        "Central venous stenosis causing access dysfunction/arm swelling",
+        "Preservation of dialysis access"
+      ],
+      "denials": [
+        "New access/surgery preferred",
+        "Not necessary"
+      ],
+      "rebuttals": {
+        "New access/surgery preferred": "Endovascular salvage preserves existing access, reduces catheter dependence and infection risk; standard of care.",
+        "Not necessary": "Access dysfunction threatens dialysis adequacy; intervention is medically necessary."
+      },
+      "guidelines": [
+        {
+          "org": "KDOQI",
+          "title": "KDOQI Clinical Practice Guideline for Vascular Access",
+          "url": "https://www.kidney.org/professionals/guidelines/guidelines_commentaries/vascular-access",
+          "note": "Access management guidance.",
+          "strength": "KDOQI guideline",
+          "year": "2019/2020",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "SIR",
+          "title": "SIR dialysis access/intervention resources",
+          "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
+          "note": "Practice resources.",
+          "strength": "SIR practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "codes": "ICD-10: N18.6/Z99.2/T82.868x; Procedure: fistuloplasty/thrombectomy.",
+      "icd10": "N18.6, Z99.2, T82.858A/T82.868A (as applicable)",
+      "procCodes": "AVF angioplasty/thrombectomy/stent (hospital package/CPT placeholder)",
+      "gipsa": "Confirm dialysis access intervention package with TPA/hospital.",
+      "attachments": [
+        "Dialysis records/flow issues",
+        "Doppler/fistulogram",
+        "Nephrology note",
+        "Infection/catheter history"
+      ]
+    },
+    {
+      "id": "pcg",
+      "cat": "Non-vascular",
+      "name": "Percutaneous Radiologic Gastrostomy (PRG/PEG-R) / Gastrojejunostomy",
+      "indications": [
+        "Need for enteral nutrition with unsafe/impossible oral intake",
+        "Head-neck cancer, stroke, neurodegenerative dysphagia",
+        "Gastric decompression (selected)"
+      ],
+      "denials": [
+        "Nasogastric tube sufficient",
+        "Not medically necessary",
+        "Endoscopic PEG preferred only"
+      ],
+      "rebuttals": {
+        "Nasogastric tube sufficient": "NG tube is not appropriate for long-term feeding and carries aspiration/discomfort risks; gastrostomy is indicated for sustained enteral access.",
+        "Not medically necessary": "Enteral nutrition is medically necessary to prevent malnutrition/aspiration; PRG is standard of care.",
+        "Endoscopic PEG preferred only": "PRG is appropriate when endoscopic PEG is not feasible/unsafe (tumor obstruction, altered anatomy, prior surgery) or per local expertise."
+      },
+      "guidelines": [
+        {
+          "org": "CIRSE",
+          "title": "CIRSE Standards of Practice on Percutaneous Gastrostomy",
+          "url": "https://www.cirse.org/publications/standards-of-practice/cirse-documents/",
+          "note": "Check current CIRSE gastrostomy guidance.",
+          "strength": "Standard of practice",
+          "year": "",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "SIR",
+          "title": "SIR Practice Parameters for Percutaneous Gastrostomy",
+          "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
+          "note": "Practice parameters.",
+          "strength": "Practice parameter",
+          "year": "",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "codes": "ICD-10: R13.1/R63.3/Z93.1 (context)",
+      "icd10": "R13.10-R13.19, R63.3, C00-C14 (as applicable)",
+      "procCodes": "Percutaneous gastrostomy placement (confirm package/code)",
+      "gipsa": "Confirm enteral access procedure package.",
+      "attachments": [
+        "Speech/swallow assessment",
+        "Nutrition assessment",
+        "Oncology/neuro notes",
+        "Imaging/anatomy notes",
+        "Consent"
+      ]
+    },
+    {
+      "id": "cholecystostomy",
+      "cat": "Non-vascular",
+      "name": "Percutaneous Cholecystostomy (PC) for acute cholecystitis",
+      "indications": [
+        "Acute calculous/acalculous cholecystitis unfit for surgery",
+        "Sepsis/severe cholecystitis needing source control",
+        "Bridge to surgery"
+      ],
+      "denials": [
+        "Surgery should be done",
+        "Not necessary"
+      ],
+      "rebuttals": {
+        "Surgery should be done": "Patient is high-risk for immediate cholecystectomy; percutaneous cholecystostomy is guideline-supported bridge/definitive drainage in selected patients.",
+        "Not necessary": "Gallbladder infection/sepsis requires source control; drainage is medically necessary."
+      },
+      "guidelines": [
+        {
+          "org": "Tokyo Guidelines",
+          "title": "Tokyo Guidelines for Acute Cholecystitis/Cholangitis (severity-based management)",
+          "url": "https://www.jshbps.jp/modules/en/index.php?content_id=7",
+          "note": "Severity-based biliary/gallbladder management.",
+          "strength": "Guideline",
+          "year": "2018/2023 context",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "SIR",
+          "title": "SIR percutaneous biliary/gallbladder intervention resources",
+          "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
+          "note": "IR practice resources.",
+          "strength": "Practice resource",
+          "year": "",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "icd10": "K81.0/K81.9/K80.x/A41.9 (as applicable)",
+      "procCodes": "Percutaneous cholecystostomy tube placement",
+      "gipsa": "Confirm package with TPA.",
+      "attachments": [
+        "USG/CT findings",
+        "WBC/CRP/cultures",
+        "Surgical fitness note",
+        "Antibiotic record",
+        "Sepsis/vitals chart"
+      ],
+      "codes": "ICD-10: K81.0/K81.9/K80.x/A41.9 (as applicable); Procedure: Percutaneous cholecystostomy tube placement"
+    },
+    {
+      "id": "adrenal_vein",
+      "cat": "Endocrine / Venous sampling",
+      "name": "Adrenal Venous Sampling (AVS) for primary aldosteronism subtype localization",
+      "indications": [
+        "Biochemically confirmed primary aldosteronism being considered for adrenalectomy",
+        "Need to lateralize aldosterone hypersecretion"
+      ],
+      "denials": [
+        "CT/MRI sufficient",
+        "Not necessary/experimental"
+      ],
+      "rebuttals": {
+        "CT/MRI sufficient": "Cross-sectional imaging can miss/misclassify microadenomas or bilateral hyperplasia; AVS is recommended before surgery in appropriate candidates.",
+        "Not necessary/experimental": "AVS is standard diagnostic procedure for subtype differentiation to avoid inappropriate adrenalectomy."
+      },
+      "guidelines": [
+        {
+          "org": "Endocrine Society",
+          "title": "Primary Aldosteronism Guideline (AVS recommended before surgery in eligible patients)",
+          "url": "https://www.endocrine.org/clinical-practice-guidelines/primary-aldosteronism",
+          "note": "Subtype evaluation.",
+          "strength": "Guideline",
+          "year": "2016",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "SIR",
+          "title": "SIR venous sampling/intervention resources",
+          "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
+          "note": "Practice resources.",
+          "strength": "Practice resource",
+          "year": "",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "icd10": "E26.01/E26.9",
+      "procCodes": "Adrenal venous sampling (bilateral/selective)",
+      "gipsa": "Confirm diagnostic IR package.",
+      "attachments": [
+        "Aldosterone/renin labs",
+        "Saline suppression/confirmatory test",
+        "CT/MRI adrenal",
+        "Endocrinology note",
+        "Surgical candidacy note"
+      ],
+      "codes": "ICD-10: E26.01/E26.9; Procedure: Adrenal venous sampling (bilateral/selective)"
+    },
+    {
+      "id": "varicocele",
+      "cat": "Embolization / Mens health",
+      "name": "Varicocele Embolization (male infertility/pain)",
+      "indications": [
+        "Symptomatic varicocele (pain) refractory to conservative care",
+        "Male infertility with clinically significant varicocele and abnormal semen parameters (selected)",
+        "Recurrent/post-surgical varicocele"
+      ],
+      "denials": [
+        "Not medically necessary/cosmetic",
+        "Surgery preferred only",
+        "Experimental for infertility"
+      ],
+      "rebuttals": {
+        "Not medically necessary/cosmetic": "Indication is pain, testicular dysfunction, or infertility-related clinical issue; not cosmetic.",
+        "Surgery preferred only": "Endovascular embolization is minimally invasive alternative to surgical ligation with comparable outcomes in selected cases.",
+        "Experimental for infertility": "Varicocele treatment is supported in selected infertile men with palpable varicocele and abnormal semen parameters; embolization is an accepted technique."
+      },
+      "guidelines": [
+        {
+          "org": "CIRSE",
+          "title": "CIRSE Standards of Practice on Varicocele Embolisation",
+          "url": "https://link.springer.com/article/10.1007/s00270-022-03148-5",
+          "note": "CIRSE standard.",
+          "strength": "Standard of practice",
+          "year": "2022",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "SIR",
+          "title": "SIR Carrier Advocacy Coverage Letter - Varicocele Embolization",
+          "url": "https://www.sirweb.org/publications/news/updated-carrier-advocacy-coverage-letters/",
+          "note": "Coverage/appeal support.",
+          "strength": "Coverage letter",
+          "year": "",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "EAU/AUA context",
+          "title": "Male infertility/varicocele guideline resources (clinician to attach current version)",
+          "url": "https://uroweb.org/guidelines/sexual-and-reproductive-health",
+          "note": "Urology guideline context.",
+          "strength": "Guideline",
+          "year": "",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "icd10": "I86.1, N46.x (as applicable)",
+      "procCodes": "Gonadal/varicocele vein embolization",
+      "gipsa": "Confirm package; attach infertility/pain documentation.",
+      "attachments": [
+        "Scrotal Doppler USG",
+        "Semen analysis (if infertility)",
+        "Pain score/duration",
+        "Urology/andrology note",
+        "Prior conservative treatment"
+      ],
+      "codes": "ICD-10: I86.1, N46.x (as applicable); Procedure: Gonadal/varicocele vein embolization"
+    },
+    {
+      "id": "thyroid_ablation",
+      "cat": "Interventional Oncology / Endocrine",
+      "name": "Thyroid Nodule Thermal Ablation (RFA/MWA) for benign/autonomously functioning nodules",
+      "indications": [
+        "Symptomatic benign thyroid nodule (compressive/cosmetic concern with functional impact)",
+        "Autonomously functioning thyroid nodule in selected patients",
+        "Patient unsuitable for/refusing surgery with appropriate indication"
+      ],
+      "denials": [
+        "Experimental",
+        "Surgery preferred",
+        "Cosmetic"
+      ],
+      "rebuttals": {
+        "Experimental": "Thermal ablation for selected benign thyroid nodules is supported by international guidelines/consensus in appropriate candidates.",
+        "Surgery preferred": "Ablation is a thyroid-preserving minimally invasive option for selected patients, especially high surgical risk or refusing surgery.",
+        "Cosmetic": "Document compressive symptoms, dysphagia, voice/pressure symptoms, or functional/autonomous dysfunction; not purely cosmetic."
+      },
+      "guidelines": [
+        {
+          "org": "Korean Society of Thyroid Radiology / international consensus",
+          "title": "Radiofrequency ablation of benign thyroid nodules and recurrent thyroid cancers: consensus statement/guidelines",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22655038/",
+          "note": "Use latest KSThR/ETA guidance applicable to case; attach current version.",
+          "strength": "Consensus/guideline",
+          "year": "2012 (updates later)",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "ETA/Minimally invasive treatments",
+          "title": "European Thyroid Association clinical practice guideline for the use of image-guided ablation in benign thyroid nodules",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32170131/",
+          "note": "Verify latest ETA guidance.",
+          "strength": "ETA clinical practice guideline",
+          "year": "2020",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "icd10": "E04.1/E04.2/E05.1 (as applicable)",
+      "procCodes": "Thyroid nodule RFA/MWA (confirm local)",
+      "gipsa": "Confirm package mapping.",
+      "attachments": [
+        "Thyroid USG with size/volume",
+        "FNAC Bethesda benign (2 benign FNAs when indicated)",
+        "TFTs",
+        "ENT/endocrine note",
+        "Symptom score/photos if compression"
+      ],
+      "codes": "ICD-10: E04.1/E04.2/E05.1 (as applicable); Procedure: Thyroid nodule RFA/MWA (confirm local)"
+    },
+    {
+      "id": "lymphatic",
+      "cat": "Lymphatic",
+      "name": "Lymphangiography / Thoracic Duct Embolization for chyle leak / lymphatic leak",
+      "indications": [
+        "High-output chylothorax/chylous ascites/lymphatic leak refractory to conservative management",
+        "Post-surgical traumatic lymphatic leak"
+      ],
+      "denials": [
+        "Conservative management only",
+        "Experimental"
+      ],
+      "rebuttals": {
+        "Conservative management only": "Documented failure of conservative therapy (diet/TPN/octreotide/drainage) and ongoing high-output leak; embolization is minimally invasive therapeutic option.",
+        "Experimental": "Lymphatic embolization is established in specialized IR practice for refractory chyle leaks with supporting evidence/guidance."
+      },
+      "guidelines": [
+        {
+          "org": "CIRSE",
+          "title": "CIRSE IR lymphatic intervention resources/standards (check current documents)",
+          "url": "https://www.cirse.org/publications/standards-of-practice/cirse-documents/",
+          "note": "Lymphatic intervention practice resources.",
+          "strength": "CIRSE practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "Peer-reviewed evidence",
+          "title": "Thoracic duct embolization for chylous leaks — representative evidence (Cochrane/series)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31837961/",
+          "note": "Attach selected studies relevant to leak type and failure of conservative care.",
+          "strength": "Evidence synthesis/case series",
+          "year": "2019+",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "icd10": "I89.8/J94.0/K91.89 (as applicable)",
+      "procCodes": "Lymphangiography + thoracic duct embolization",
+      "gipsa": "Confirm package.",
+      "attachments": [
+        "Drain output records",
+        "Triglyceride/chylomicron confirmation",
+        "CT/MR lymphangiography if any",
+        "Surgical notes",
+        "Conservative therapy record"
+      ],
+      "codes": "ICD-10: I89.8/J94.0/K91.89 (as applicable); Procedure: Lymphangiography + thoracic duct embolization"
+    },
+    {
+      "id": "stroke_mt",
+      "cat": "Neurointervention",
+      "name": "Mechanical Thrombectomy for Acute Ischemic Stroke (LVO)",
+      "indications": [
+        "Acute ischemic stroke with large vessel occlusion within guideline time window / selected late window by imaging",
+        "Disabling deficit (NIHSS as per protocol)",
+        "ASPECTS/imaging criteria met"
+      ],
+      "denials": [
+        "Not covered / experimental (unlikely)",
+        "Out of window / not necessary"
+      ],
+      "rebuttals": {
+        "Not covered / experimental (unlikely)": "Mechanical thrombectomy is standard of care for LVO stroke in eligible patients with Class I evidence.",
+        "Out of window / not necessary": "Eligibility is based on last-known-well and/or perfusion imaging selection; attach imaging and protocol criteria."
+      },
+      "guidelines": [
+        {
+          "org": "AHA/ASA",
+          "title": "AHA/ASA Guideline for the Early Management of Patients With Acute Ischemic Stroke (2019 update)",
+          "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000211",
+          "note": "MT for LVO.",
+          "strength": "AHA/ASA guideline (Class I for eligible LVO)",
+          "year": "2019",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "ESO",
+          "title": "European Stroke Organisation (ESO) – ESMINT Guidelines on Mechanical Thrombectomy in Acute Ischaemic Stroke",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30808653/",
+          "note": "European guideline.",
+          "strength": "ESO-ESMINT guideline",
+          "year": "2019",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "icd10": "I63.x, I64",
+      "procCodes": "Mechanical thrombectomy (cerebral)",
+      "gipsa": "Confirm stroke package/emergency authorization.",
+      "attachments": [
+        "NIHSS",
+        "CT/MRI/CTA/CTP",
+        "Time of onset/last known well",
+        "Consent/emergency note"
+      ],
+      "codes": "ICD-10: I63.x, I64; Procedure: Mechanical thrombectomy (cerebral)"
+    },
+    {
+      "id": "carotid_stent",
+      "cat": "Neurointervention / Arterial",
+      "name": "Carotid Artery Stenting (CAS) for symptomatic/high-risk carotid stenosis",
+      "indications": [
+        "Symptomatic carotid stenosis meeting criteria",
+        "High-risk for carotid endarterectomy (selected)",
+        "Recurrent stenosis/post-radiation neck"
+      ],
+      "denials": [
+        "Surgery preferred",
+        "Not indicated"
+      ],
+      "rebuttals": {
+        "Surgery preferred": "CAS is appropriate in selected symptomatic/high CEA-risk patients per guideline and anatomy.",
+        "Not indicated": "Provide degree of stenosis, symptoms/TIA/stroke, and high-risk features."
+      },
+      "guidelines": [
+        {
+          "org": "ESVS",
+          "title": "ESVS Guidelines on Carotid/TIAs management (current version)",
+          "url": "https://esvs.org/guidelines/",
+          "note": "Carotid intervention guidance.",
+          "strength": "ESVS guideline",
+          "year": "2023",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "SIR/neuro IR resources",
+          "title": "Endovascular carotid intervention resources",
+          "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
+          "note": "Practice resources.",
+          "strength": "Practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "icd10": "I65.2/I63.x",
+      "procCodes": "Carotid angioplasty/stenting",
+      "gipsa": "Confirm vascular/neuro package.",
+      "attachments": [
+        "CTA/MRA/Doppler stenosis report",
+        "Neurology notes",
+        "NIHSS/mRS",
+        "Surgical risk assessment"
+      ],
+      "codes": "ICD-10: I65.2/I63.x; Procedure: Carotid angioplasty/stenting"
+    },
+    {
+      "id": "evar_tevar",
+      "cat": "Aortic",
+      "name": "EVAR/TEVAR for aortic aneurysm/dissection (endovascular repair)",
+      "indications": [
+        "Aortic aneurysm meeting size/growth/symptom criteria",
+        "Aortic dissection/rupture/penetrating ulcer (selected)",
+        "High surgical risk for open repair"
+      ],
+      "denials": [
+        "Open surgery preferred",
+        "Not indicated by size",
+        "Experimental"
+      ],
+      "rebuttals": {
+        "Open surgery preferred": "EVAR/TEVAR is guideline-supported endovascular option based on anatomy and patient risk; reduces perioperative morbidity in selected patients.",
+        "Not indicated by size": "Provide aneurysm diameter/growth/symptoms/rupture risk and guideline threshold.",
+        "Experimental": "EVAR/TEVAR are established therapies for appropriate aortic pathology."
+      },
+      "guidelines": [
+        {
+          "org": "ESVS",
+          "title": "ESVS Aortic Guidelines (AAA/TAA/dissection as applicable)",
+          "url": "https://esvs.org/guidelines/",
+          "note": "Aortic disease guidance.",
+          "strength": "ESVS guideline",
+          "year": "2024",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "CIRSE",
+          "title": "CIRSE aortic/endovascular standards resources",
+          "url": "https://www.cirse.org/publications/standards-of-practice/cirse-documents/",
+          "note": "Endovascular standards.",
+          "strength": "CIRSE practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "icd10": "I71.x/I72.x",
+      "procCodes": "EVAR/TEVAR graft placement",
+      "gipsa": "Confirm high-cost implant/package pre-auth.",
+      "attachments": [
+        "CT angiography with measurements",
+        "Vascular surgery/IR note",
+        "Anesthetic risk",
+        "Implant details/quote"
+      ],
+      "codes": "ICD-10: I71.x/I72.x; Procedure: EVAR/TEVAR graft placement"
+    },
+    {
+      "id": "ivc_filter",
+      "cat": "Venous thromboembolism",
+      "name": "IVC Filter Placement / Retrieval",
+      "indications": [
+        "VTE with absolute contraindication to anticoagulation",
+        "Recurrent PE despite anticoagulation (selected)",
+        "Peri-procedural protection in selected high-risk cases"
+      ],
+      "denials": [
+        "Not indicated",
+        "Anticoagulation only"
+      ],
+      "rebuttals": {
+        "Not indicated": "IVC filter is indicated when anticoagulation is contraindicated/fails or in selected high-risk scenarios; follow retrieval plan.",
+        "Anticoagulation only": "Document contraindication/failure/bleeding risk making anticoagulation unsafe."
+      },
+      "guidelines": [
+        {
+          "org": "SIR",
+          "title": "SIR IVC Filter Guideline/Practice resources",
+          "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
+          "note": "Filter indications and retrieval.",
+          "strength": "SIR guideline/practice resource",
+          "year": "2020",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "ACC/AHA/ESC context",
+          "title": "VTE/PE guidelines for IVC filter indications (selected)",
+          "url": "https://www.escardio.org/Guidelines",
+          "note": "Use PE/VTE guidance.",
+          "strength": "ESC guideline context",
+          "year": "2019",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "icd10": "I26.x/I82.x/Z86.718",
+      "procCodes": "IVC filter placement/removal",
+      "gipsa": "Confirm package.",
+      "attachments": [
+        "DVT/PE imaging",
+        "Bleeding/contraindication note",
+        "Anticoagulation history",
+        "Filter retrieval plan"
+      ],
+      "codes": "ICD-10: I26.x/I82.x/Z86.718; Procedure: IVC filter placement/removal"
+    },
+    {
+      "id": "iliac_venous",
+      "cat": "Venous",
+      "name": "Iliac Venous Stenting for May-Thurner / chronic venous outflow obstruction",
+      "indications": [
+        "Symptomatic iliac vein compression/obstruction with edema/pain/ulcer/DVT",
+        "Post-thrombotic iliac venous obstruction",
+        "Quality-of-life limiting venous claudication"
+      ],
+      "denials": [
+        "Experimental",
+        "Conservative management sufficient"
+      ],
+      "rebuttals": {
+        "Experimental": "Iliac venous stenting is established for selected obstructive venous disease with imaging-confirmed stenosis/occlusion and symptoms.",
+        "Conservative management sufficient": "Document persistent symptoms, CEAP/CVD burden, and imaging-proven obstruction despite conservative care."
+      },
+      "guidelines": [
+        {
+          "org": "ESVS",
+          "title": "ESVS 2022 Clinical Practice Guidelines on Chronic Venous Disease",
+          "url": "https://esvs.org/guidelines/",
+          "note": "Venous obstruction management.",
+          "strength": "ESVS guideline",
+          "year": "2022",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "CIRSE",
+          "title": "CIRSE venous intervention standards/resources",
+          "url": "https://www.cirse.org/publications/standards-of-practice/cirse-documents/",
+          "note": "Venous standards.",
+          "strength": "CIRSE practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "icd10": "I87.1/I83.x/I82.4x (as applicable)",
+      "procCodes": "Iliac venous angioplasty/stenting",
+      "gipsa": "Confirm stent/package pre-auth.",
+      "attachments": [
+        "Duplex/CTV/MRV/IVUS findings",
+        "CEAP/VCSS",
+        "DVT history",
+        "Conservative therapy record"
+      ],
+      "codes": "ICD-10: I87.1/I83.x/I82.4x (as applicable); Procedure: Iliac venous angioplasty/stenting"
+    },
+    {
+      "id": "vascular_malformation",
+      "cat": "Embolization / Vascular malformation",
+      "name": "Embolization/Sclerotherapy for symptomatic vascular malformation (AVM/venous/lymphatic)",
+      "indications": [
+        "Symptomatic bleeding/pain/swelling/functional impairment from vascular malformation",
+        "High-flow AVM with steal/heart failure (selected)",
+        "Lesion not amenable to simple surgery or as staged therapy"
+      ],
+      "denials": [
+        "Cosmetic",
+        "Experimental",
+        "Not necessary"
+      ],
+      "rebuttals": {
+        "Cosmetic": "Indication is pain, bleeding, infection, functional impairment, or organ threat; not cosmetic.",
+        "Experimental": "Image-guided embolization/sclerotherapy is standard in multidisciplinary care for selected vascular malformations.",
+        "Not necessary": "Document symptoms, complications, and MDT rationale; untreated lesions may progress/bleed."
+      },
+      "guidelines": [
+        {
+          "org": "ISSVA-aligned practice",
+          "title": "Vascular malformation classification/management resources (ISSVA context)",
+          "url": "https://www.issva.org/classification",
+          "note": "Classification reference.",
+          "strength": "ISSVA classification",
+          "year": "2018",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "CIRSE",
+          "title": "CIRSE embolization/vascular intervention resources",
+          "url": "https://www.cirse.org/publications/standards-of-practice/cirse-documents/",
+          "note": "Practice resources.",
+          "strength": "CIRSE practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "icd10": "Q27.3x/Q28.x/D18.x (as applicable)",
+      "procCodes": "Embolization/sclerotherapy (lesion-specific)",
+      "gipsa": "Confirm package; may be multi-stage.",
+      "attachments": [
+        "MRI/USG/Doppler",
+        "Clinical photos (if appropriate)",
+        "MDT note",
+        "Bleeding/pain history",
+        "Prior treatments"
+      ],
+      "codes": "ICD-10: Q27.3x/Q28.x/D18.x (as applicable); Procedure: Embolization/sclerotherapy (lesion-specific)"
+    },
+    {
+      "id": "tumor_embolization",
+      "cat": "Embolization / Pre-op",
+      "name": "Preoperative Tumor Embolization (renal/bone/spinal/paraganglioma etc.)",
+      "indications": [
+        "Reduce intraoperative blood loss for hypervascular tumor surgery",
+        "Palliation of bleeding/pain in selected tumors"
+      ],
+      "denials": [
+        "Not necessary",
+        "Experimental"
+      ],
+      "rebuttals": {
+        "Not necessary": "Pre-op embolization is used to reduce surgical blood loss/transfusion need and facilitate resection in hypervascular tumors.",
+        "Experimental": "Established adjunctive IR procedure in selected hypervascular tumors with surgical planning."
+      },
+      "guidelines": [
+        {
+          "org": "SIR/CIRSE context",
+          "title": "Embolization practice resources for tumor devascularization",
+          "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
+          "note": "Practice resources.",
+          "strength": "Practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "Peer-reviewed evidence",
+          "title": "Preoperative embolization of hypervascular tumors — representative evidence",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24029384/",
+          "note": "Attach tumor-specific evidence and surgical plan.",
+          "strength": "Evidence (case series/reviews)",
+          "year": "2013+",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "icd10": "Tumor-specific (C64.x/C41.x/D35.x etc.)",
+      "procCodes": "Tumor embolization (pre-op)",
+      "gipsa": "Confirm package.",
+      "attachments": [
+        "CT/MRI showing hypervascular tumor",
+        "Surgical plan",
+        "Hemoglobin/transfusion risk",
+        "Consent/MDT note"
+      ],
+      "codes": "ICD-10: Tumor-specific (C64.x/C41.x/D35.x etc.); Procedure: Tumor embolization (pre-op)"
+    },
+    {
+      "id": "renal_stent",
+      "cat": "Arterial",
+      "name": "Renal Artery Angioplasty/Stenting (selected indications)",
+      "indications": [
+        "Hemodynamically significant renal artery stenosis with refractory hypertension/flash pulmonary edema (selected)",
+        "Renal artery stenosis with deteriorating renal function in selected cases"
+      ],
+      "denials": [
+        "Medical therapy only",
+        "Not indicated"
+      ],
+      "rebuttals": {
+        "Medical therapy only": "Document refractory hypertension/flash pulmonary edema/ischemic nephropathy despite optimal medical therapy; selected patients benefit.",
+        "Not indicated": "Provide duplex/CTA findings, hemodynamic significance, and clinical syndrome."
+      },
+      "guidelines": [
+        {
+          "org": "ACC/AHA/SCVS guidance context",
+          "title": "Renal artery revascularization guidance (selected indications; verify current ACC/AHA/SCAI statement)",
+          "url": "https://www.ahajournals.org/doi/10.1161/CIR.0000000000000191",
+          "note": "Check current guideline.",
+          "strength": "Guidance (selected indications)",
+          "year": "2014/updates",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "CIRSE",
+          "title": "CIRSE vascular intervention standards",
+          "url": "https://www.cirse.org/publications/standards-of-practice/cirse-documents/",
+          "note": "Practice standards.",
+          "strength": "CIRSE practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "icd10": "I70.1/N28.0/I15.0",
+      "procCodes": "Renal artery angioplasty/stenting",
+      "gipsa": "Confirm package.",
+      "attachments": [
+        "Renal Doppler/CTA",
+        "BP records/med list",
+        "Creatinine/eGFR",
+        "Cardiology/nephrology note"
+      ],
+      "codes": "ICD-10: I70.1/N28.0/I15.0; Procedure: Renal artery angioplasty/stenting"
+    },
+    {
+      "id": "mesenteric",
+      "cat": "Arterial",
+      "name": "Mesenteric Artery Stenting / Acute Mesenteric Ischemia Intervention",
+      "indications": [
+        "Chronic mesenteric ischemia with symptomatic stenosis and weight loss/food fear",
+        "Acute mesenteric ischemia requiring revascularization (selected)"
+      ],
+      "denials": [
+        "Not necessary",
+        "Surgery preferred"
+      ],
+      "rebuttals": {
+        "Not necessary": "Mesenteric ischemia can cause bowel infarction and malnutrition; revascularization is medically necessary.",
+        "Surgery preferred": "Endovascular-first approach is appropriate in many cases depending on acuity/anatomy."
+      },
+      "guidelines": [
+        {
+          "org": "ESVS",
+          "title": "ESVS Guidelines on Acute/Chronic Mesenteric Ischaemia",
+          "url": "https://esvs.org/guidelines/",
+          "note": "Mesenteric ischemia guidance.",
+          "strength": "ESVS guideline",
+          "year": "2021",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "CIRSE",
+          "title": "CIRSE vascular intervention resources",
+          "url": "https://www.cirse.org/publications/standards-of-practice/cirse-documents/",
+          "note": "Practice resources.",
+          "strength": "CIRSE practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "icd10": "K55.0/K55.1/I77.1",
+      "procCodes": "Mesenteric angioplasty/stenting/thrombectomy",
+      "gipsa": "Confirm emergency/vascular package.",
+      "attachments": [
+        "CTA abdomen",
+        "Lactate/clinical notes",
+        "Weight loss/food fear history",
+        "Surgical consult"
+      ],
+      "codes": "ICD-10: K55.0/K55.1/I77.1; Procedure: Mesenteric angioplasty/stenting/thrombectomy"
+    },
+    {
+      "id": "brto",
+      "cat": "Portal hypertension",
+      "name": "BRTO / PARTO / CARTO for gastric varices (selected)",
+      "indications": [
+        "Gastric varices with bleeding or high-risk with portosystemic shunt (GOV2/IGV1)"
+      ],
+      "denials": [
+        "Experimental",
+        "TIPS only"
+      ],
+      "rebuttals": {
+        "Experimental": "BRTO and variants are established IR options for selected gastric varices with suitable shunt anatomy.",
+        "TIPS only": "BRTO may be preferred when TIPS is unsuitable or when shunt occlusion is anatomically appropriate; MDT decision."
+      },
+      "guidelines": [
+        {
+          "org": "CIRSE",
+          "title": "CIRSE portal intervention resources (TIPS/PVE context)",
+          "url": "https://www.cirse.org/publications/standards-of-practice/cirse-documents/",
+          "note": "Portal interventions.",
+          "strength": "CIRSE practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "AASLD/EASL context",
+          "title": "Portal hypertension/gastric varices management guidance",
+          "url": "https://www.aasld.org/practice-guidelines",
+          "note": "Disease guideline context.",
+          "strength": "AASLD practice guidance",
+          "year": "2023",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "icd10": "I86.4/K74.x",
+      "procCodes": "BRTO/PARTO/CARTO",
+      "gipsa": "Confirm package.",
+      "attachments": [
+        "Endoscopy report",
+        "CT/MRI shunt anatomy",
+        "LFTs/MELD",
+        "GI/hepatology note"
+      ],
+      "codes": "ICD-10: I86.4/K74.x; Procedure: BRTO/PARTO/CARTO"
+    },
+    {
+      "id": "pavm",
+      "cat": "Embolization / Pulmonary",
+      "name": "Pulmonary AVM Embolization (including HHT-related)",
+      "indications": [
+        "Pulmonary AVM with right-to-left shunt, hypoxemia, paradoxical embolism risk, or prior stroke/TIA/brain abscess",
+        "Feeding artery amenable to embolization"
+      ],
+      "denials": [
+        "Not necessary",
+        "Experimental"
+      ],
+      "rebuttals": {
+        "Not necessary": "PAVMs carry risk of paradoxical embolism, stroke, and brain abscess; embolization is preventive and medically necessary in appropriate cases.",
+        "Experimental": "Transcatheter embolization is standard treatment for suitable PAVMs."
+      },
+      "guidelines": [
+        {
+          "org": "CIRSE",
+          "title": "CIRSE embolization standards/resources",
+          "url": "https://www.cirse.org/publications/standards-of-practice/cirse-documents/",
+          "note": "Embolization practice.",
+          "strength": "CIRSE practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "International HHT Guideline",
+          "title": "Second International Guidelines for the Diagnosis and Management of Hereditary Hemorrhagic Telangiectasia",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32894695/",
+          "note": "Attach current HHT guideline.",
+          "strength": "International guideline",
+          "year": "2020",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "icd10": "Q25.72/I27.89 (as applicable)",
+      "procCodes": "Pulmonary AVM embolization",
+      "gipsa": "Confirm package/device costs.",
+      "attachments": [
+        "CT chest/bubble echo",
+        "Oxygen saturation",
+        "Neuro history (stroke/TIA/abscess)",
+        "HHT evaluation if relevant"
+      ],
+      "codes": "ICD-10: Q25.72/I27.89 (as applicable); Procedure: Pulmonary AVM embolization"
+    },
+    {
+      "id": "prostate_biopsy",
+      "cat": "Non-vascular / Biopsy",
+      "name": "Transperineal/Targeted Prostate Biopsy (image-guided)",
+      "indications": [
+        "Elevated PSA/abnormal MRI PIRADS lesion requiring tissue diagnosis",
+        "Prior negative TRUS biopsy with persistent suspicion"
+      ],
+      "denials": [
+        "Not necessary",
+        "Conventional biopsy sufficient"
+      ],
+      "rebuttals": {
+        "Not necessary": "Tissue diagnosis is required for cancer detection/risk stratification and treatment planning.",
+        "Conventional biopsy sufficient": "MRI-targeted/transperineal approach may improve detection and reduce infection risk in selected patients; provide MRI and risk rationale."
+      },
+      "guidelines": [
+        {
+          "org": "EAU",
+          "title": "EAU Prostate Cancer Guidelines (biopsy strategy)",
+          "url": "https://uroweb.org/guidelines/prostate-cancer",
+          "note": "Biopsy recommendations.",
+          "strength": "EAU guideline",
+          "year": "2024",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "NICE",
+          "title": "Prostate cancer: diagnosis and management",
+          "url": "https://www.nice.org.uk/guidance/ng131",
+          "note": "Diagnosis/biopsy pathway.",
+          "strength": "NICE guideline (NG131)",
+          "year": "2019 (updates)",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "icd10": "R97.20/N40.x/C61 (as applicable)",
+      "procCodes": "Prostate biopsy (image-guided/targeted)",
+      "gipsa": "Confirm package.",
+      "attachments": [
+        "PSA trend",
+        "mpMRI report (PIRADS)",
+        "DRE findings",
+        "Urology note"
+      ],
+      "codes": "ICD-10: R97.20/N40.x/C61 (as applicable); Procedure: Prostate biopsy (image-guided/targeted)"
+    },
+    {
+      "id": "drainage_abscess",
+      "cat": "Non-vascular",
+      "name": "Percutaneous Abscess Drainage (abdominal/pelvic/thoracic)",
+      "indications": [
+        "Drainable fluid collection/abscess with sepsis/pain/fever not responding to antibiotics alone",
+        "Post-op collection"
+      ],
+      "denials": [
+        "Antibiotics only",
+        "Surgery preferred"
+      ],
+      "rebuttals": {
+        "Antibiotics only": "Source control is required for abscess; percutaneous drainage is minimally invasive standard of care.",
+        "Surgery preferred": "Image-guided drainage has lower morbidity and is first-line for accessible collections."
+      },
+      "guidelines": [
+        {
+          "org": "SIR",
+          "title": "SIR Quality Improvement Guidelines for Percutaneous Drainage/Aspiration of Abscess and Fluid Collections",
+          "url": "https://www.jvir.org/article/S1051-0443(09)02464-X/fulltext",
+          "note": "Drainage QI guideline.",
+          "strength": "SIR quality improvement guideline",
+          "year": "2010",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "CIRSE",
+          "title": "CIRSE percutaneous drainage/biopsy resources",
+          "url": "https://www.cirse.org/publications/standards-of-practice/cirse-documents/",
+          "note": "Practice resources.",
+          "strength": "CIRSE practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "icd10": "K65.x/L02.x/J86.9/K68.11 (site-specific)",
+      "procCodes": "Percutaneous abscess drainage catheter placement",
+      "gipsa": "Confirm package.",
+      "attachments": [
+        "CT/USG report",
+        "CBC/CRP/cultures",
+        "Antibiotic record",
+        "Surgical consult if needed"
+      ],
+      "codes": "ICD-10: K65.x/L02.x/J86.9/K68.11 (site-specific); Procedure: Percutaneous abscess drainage catheter placement"
+    },
+    {
+      "id": "pleural_drain",
+      "cat": "Non-vascular",
+      "name": "Pleural Drainage / Tunneled Pleural Catheter / Chest Tube (image-guided)",
+      "indications": [
+        "Symptomatic pleural effusion/empyema/pneumothorax",
+        "Malignant recurrent effusion requiring palliation"
+      ],
+      "denials": [
+        "Not necessary",
+        "Conservative only"
+      ],
+      "rebuttals": {
+        "Not necessary": "Drainage relieves dyspnea and treats infection/air leak; medically necessary.",
+        "Conservative only": "Document symptoms, effusion size, infection, or recurrence requiring drainage/catheter."
+      },
+      "guidelines": [
+        {
+          "org": "BTS",
+          "title": "BTS Pleural Disease Guideline",
+          "url": "https://www.brit-thoracic.org.uk/quality-improvement/guidelines/pleural-disease/",
+          "note": "Pleural management.",
+          "strength": "BTS guideline",
+          "year": "2023",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "SIR",
+          "title": "SIR thoracic intervention resources",
+          "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
+          "note": "Practice resources.",
+          "strength": "SIR practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "icd10": "J90/J86.9/J93.x/C78.2 (as applicable)",
+      "procCodes": "Image-guided pleural drainage/tunneled catheter",
+      "gipsa": "Confirm package.",
+      "attachments": [
+        "CXR/CT/USG",
+        "Respiratory status",
+        "Pleural fluid analysis",
+        "Oncology/pulmonology note"
+      ],
+      "codes": "ICD-10: J90/J86.9/J93.x/C78.2 (as applicable); Procedure: Image-guided pleural drainage/tunneled catheter"
+    },
+    {
+      "id": "thermal_thyroid_cyst",
+      "cat": "Non-vascular",
+      "name": "Thyroid Cyst/ Nodular Cyst Ethanol Ablation (PEI) (selected)",
+      "indications": [
+        "Recurrent symptomatic benign thyroid cyst after aspiration",
+        "Compressive symptoms or cosmetic concern with functional impact"
+      ],
+      "denials": [
+        "Cosmetic",
+        "Surgery only"
+      ],
+      "rebuttals": {
+        "Cosmetic": "Document compressive symptoms or recurrent fluid reaccumulation causing dysfunction.",
+        "Surgery only": "PEI is minimally invasive option for recurrent benign cysts in selected patients."
+      },
+      "guidelines": [
+        {
+          "org": "Evidence/guidance",
+          "title": "Ethanol ablation for benign cystic thyroid nodules — representative evidence",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28613524/",
+          "note": "Attach current benign thyroid ablation guidance used in your practice.",
+          "strength": "Evidence/consensus",
+          "year": "2017+",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "icd10": "E04.1",
+      "procCodes": "Percutaneous ethanol injection/aspiration",
+      "gipsa": "Confirm package.",
+      "attachments": [
+        "USG thyroid",
+        "FNAC benign",
+        "Symptom record",
+        "Prior aspiration record"
+      ],
+      "codes": "ICD-10: E04.1; Procedure: Percutaneous ethanol injection/aspiration"
+    },
+    {
+      "id": "msk_embolization",
+      "cat": "MSK / Pain",
+      "name": "MSK Embolization (adhesive capsulitis / plantar fasciitis / tendinopathy) - selected emerging",
+      "indications": [
+        "Chronic refractory pain (adhesive capsulitis/plantar fasciitis/tendinopathy) after conservative therapy",
+        "Not candidate for/deferring surgery"
+      ],
+      "denials": [
+        "Experimental",
+        "Not standard of care"
+      ],
+      "rebuttals": {
+        "Experimental": "Emerging evidence supports MSK embolization in selected refractory cases; present as case-by-case medically necessary option with documented conservative failure.",
+        "Not standard of care": "Acknowledge evolving evidence; provide pain scores, failed physiotherapy/meds/injections, and specialist opinion."
+      },
+      "guidelines": [
+        {
+          "org": "Peer-reviewed evidence",
+          "title": "Genicular/MSK transarterial embolization for chronic pain — representative RCT/meta-analysis evidence",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33151793/",
+          "note": "Case-by-case; document conservative-therapy failure and local payer policy.",
+          "strength": "Emerging evidence (RCTs/meta-analyses)",
+          "year": "2020+",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "SIR",
+          "title": "SIR MSK embolization resources (if available)",
+          "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
+          "note": "Check latest resources.",
+          "strength": "SIR practice resources (check availability)",
+          "year": "current",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "icd10": "M75.0/M72.2/M77.x (as applicable)",
+      "procCodes": "Transarterial MSK embolization",
+      "gipsa": "Usually non-standard package; submit case-by-case.",
+      "attachments": [
+        "Ortho/physio notes",
+        "Pain/VAS scores",
+        "MRI/USG",
+        "Failed conservative therapy record (>=3-6 months)"
+      ],
+      "codes": "ICD-10: M75.0/M72.2/M77.x (as applicable); Procedure: Transarterial MSK embolization"
+    },
+    {
+      "id": "hcc_ablation_bridge",
+      "cat": "Interventional Oncology",
+      "name": "Tumor Ablation for Transplant Bridge/Downstaging (HCC)",
+      "indications": [
+        "HCC within/near transplant criteria needing local control",
+        "Bridge to transplant or downstaging per MDT"
+      ],
+      "denials": [
+        "Not necessary",
+        "Transplant only"
+      ],
+      "rebuttals": {
+        "Not necessary": "Local therapy prevents progression/dropout while awaiting transplant and is guideline-supported.",
+        "Transplant only": "Ablation/TACE are accepted bridge/downstaging strategies per HCC guidelines and tumor board."
+      },
+      "guidelines": [
+        {
+          "org": "EASL",
+          "title": "EASL HCC guideline (bridge/downstaging)",
+          "url": "https://easl.eu/publication/management-of-hepatocellular-carcinoma/",
+          "note": "Bridge/downstaging role.",
+          "strength": "EASL guideline",
+          "year": "2018",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "AASLD",
+          "title": "AASLD HCC guidance",
+          "url": "https://www.aasld.org/practice-guidelines",
+          "note": "Bridge/downstaging.",
+          "strength": "AASLD guidance",
+          "year": "2023",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "icd10": "C22.0",
+      "procCodes": "Ablation/TACE as bridge (specify)",
+      "gipsa": "Confirm oncology package.",
+      "attachments": [
+        "Tumor board note",
+        "Transplant listing/status",
+        "Imaging",
+        "AFP/LFT/MELD"
+      ],
+      "codes": "ICD-10: C22.0; Procedure: Ablation/TACE as bridge (specify)"
+    },
+    {
+      "id": "biliary_stent_malignant",
+      "cat": "Non-vascular",
+      "name": "Malignant Biliary Obstruction Stenting (PTBD + stent)",
+      "indications": [
+        "Malignant biliary obstruction with jaundice/pruritus/cholangitis",
+        "Need to reduce bilirubin for chemotherapy"
+      ],
+      "denials": [
+        "Not necessary/palliative only"
+      ],
+      "rebuttals": {
+        "Not necessary/palliative only": "Biliary drainage/stenting treats sepsis, relieves obstruction, enables chemotherapy, and improves quality of life; medically necessary."
+      },
+      "guidelines": [
+        {
+          "org": "CIRSE",
+          "title": "CIRSE Standards of Practice on Percutaneous Transhepatic Cholangiography, Biliary Drainage and Stenting",
+          "url": "https://link.springer.com/article/10.1007/s00270-021-02903-4",
+          "note": "Biliary drainage/stenting.",
+          "strength": "CIRSE standard of practice",
+          "year": "2021",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "ESMO/NCCN context",
+          "title": "Biliary tract cancer supportive care/systemic therapy context",
+          "url": "https://www.esmo.org/guidelines",
+          "note": "Use disease-specific guidance.",
+          "strength": "ESMO guideline context",
+          "year": "current",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "icd10": "C22.1/C24.0/C25.x/K83.1",
+      "procCodes": "PTBD + biliary stent",
+      "gipsa": "Confirm oncology stent/package.",
+      "attachments": [
+        "MRCP/CT",
+        "Bilirubin trend",
+        "Oncology plan",
+        "ERCP attempt/failure if any"
+      ],
+      "codes": "ICD-10: C22.1/C24.0/C25.x/K83.1; Procedure: PTBD + biliary stent"
+    },
+    {
+      "id": "perm_cath",
+      "cat": "Dialysis access",
+      "name": "Tunneled Dialysis Catheter Placement/Exchange (when access fails)",
+      "indications": [
+        "Need for immediate dialysis access when AVF/AVG not usable",
+        "Catheter dysfunction/infection exchange per protocol"
+      ],
+      "denials": [
+        "Not necessary"
+      ],
+      "rebuttals": {
+        "Not necessary": "Dialysis is life-sustaining; tunneled catheter is required when permanent access is unavailable/nonfunctional."
+      },
+      "guidelines": [
+        {
+          "org": "KDOQI",
+          "title": "KDOQI Vascular Access Guideline",
+          "url": "https://www.kidney.org/professionals/guidelines/guidelines_commentaries/vascular-access",
+          "note": "Access guidance.",
+          "strength": "KDOQI guideline",
+          "year": "2019/2020",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "SIR",
+          "title": "Central venous access service line resources",
+          "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
+          "note": "Practice resources.",
+          "strength": "SIR practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "icd10": "N18.6/Z99.2/T82.7xx",
+      "procCodes": "Tunneled dialysis catheter insertion/exchange",
+      "gipsa": "Confirm package.",
+      "attachments": [
+        "Dialysis schedule",
+        "Access failure notes",
+        "Infection/culture if exchange",
+        "Nephrology note"
+      ],
+      "codes": "ICD-10: N18.6/Z99.2/T82.7xx; Procedure: Tunneled dialysis catheter insertion/exchange"
+    },
+    {
+      "id": "vascular_access_port",
+      "cat": "Non-vascular / Access",
+      "name": "Chemoport / Tunneled Central Venous Access Placement",
+      "indications": [
+        "Need for reliable venous access for chemotherapy/long-term infusions/TPN",
+        "Poor peripheral access with ongoing infusion need"
+      ],
+      "denials": [
+        "Peripheral line sufficient",
+        "Not necessary"
+      ],
+      "rebuttals": {
+        "Peripheral line sufficient": "Long-term vesicant/irritant infusions require central access; port reduces repeated cannulation and extravasation risk.",
+        "Not necessary": "Reliable access is required to deliver prescribed therapy safely."
+      },
+      "guidelines": [
+        {
+          "org": "SIR",
+          "title": "SIR central venous access guidelines/resources",
+          "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
+          "note": "Access guidance.",
+          "strength": "SIR practice resources",
+          "year": "current",
+          "lastVerified": "2026-12-27"
+        },
+        {
+          "org": "Oncology access practice",
+          "title": "Totally implantable venous access ports: complications/management evidence (use with local oncology protocol)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26049340/",
+          "note": "Attach local oncology protocol and device indication.",
+          "strength": "Evidence/practice context",
+          "year": "2015+",
+          "lastVerified": "2026-12-27"
+        }
+      ],
+      "icd10": "Z45.2/Z51.11 (as applicable)",
+      "procCodes": "Chemoport insertion",
+      "gipsa": "Confirm implant/package.",
+      "attachments": [
+        "Oncology plan",
+        "Venous access history",
+        "Coagulation profile",
+        "Consent"
+      ],
+      "codes": "ICD-10: Z45.2/Z51.11 (as applicable); Procedure: Chemoport insertion"
+    }
+  ]
+}
