@@ -34,22 +34,18 @@ jobs:
         run: |
           node scripts/prepare-foss.mjs
           npm install --package-lock=false --ignore-scripts --no-audit --no-fund
-          # ensure no admob remains in source/config (exclude the prep script itself)
-          ! grep -R "@capacitor-community/admob\|com.google.android.gms.ads.APPLICATION_ID\|GADApplicationIdentifier" \
-            android/app/src android/capacitor.settings.gradle android/app/capacitor.build.gradle \
-            capacitor.config.json package.json ios/App/App/Info.plist || (echo "AdMob references remain" && exit 1)
 
       - name: Generate icons/splash
         run: npm run icons
 
-      - name: Sync web assets
+      - name: Sync web assets (regenerates Capacitor android files without AdMob)
         run: npm run sync:web && npm run verify && npx cap sync android
 
-      - name: Verify no AdMob after sync
+      - name: Verify no AdMob remains
         run: |
           ! grep -R "@capacitor-community/admob\|com.google.android.gms.ads.APPLICATION_ID\|GADApplicationIdentifier" \
             android/app/src android/capacitor.settings.gradle android/app/capacitor.build.gradle \
-            capacitor.config.json package.json ios/App/App/Info.plist || (echo "AdMob references remain after sync" && exit 1)
+            capacitor.config.json package.json ios/App/App/Info.plist || (echo "AdMob references remain" && exit 1)
 
       - name: Build debug APK and unsigned release bundle
         working-directory: mobile/android
