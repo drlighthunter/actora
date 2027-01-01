@@ -1,0 +1,65 @@
+name: Build Actora JustifyIR (Android FOSS)
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'mobile/**'
+      - 'index.html'
+      - 'guidelines-db.json'
+      - 'icon.svg'
+      - '.github/workflows/build-mobile-android-foss.yml'
+
+jobs:
+  android-foss:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Prepare FOSS build (remove AdMob/Google Mobile Ads SDK)
+        run: |
+          node scripts/prepare-foss.mjs
+          npm install --package-lock=false --ignore-scripts --no-audit --no-fund
+          # ensure no admob remains in source/config (exclude the prep script itself)
+          ! grep -R "@capacitor-community/admob\|com.google.android.gms.ads.APPLICATION_ID\|GADApplicationIdentifier" \
+            android/app/src android/capacitor.settings.gradle android/app/capacitor.build.gradle \
+            capacitor.config.json package.json ios/App/App/Info.plist || (echo "AdMob references remain" && exit 1)
+
+      - name: Generate icons/splash
+        run: npm run icons
+
+      - name: Sync web assets
+        run: npm run sync:web && npm run verify && npx cap sync android
+
+      - name: Verify no AdMob after sync
+        run: |
+          ! grep -R "@capacitor-community/admob\|com.google.android.gms.ads.APPLICATION_ID\|GADApplicationIdentifier" \
+            android/app/src android/capacitor.settings.gradle android/app/capacitor.build.gradle \
+            capacitor.config.json package.json ios/App/App/Info.plist || (echo "AdMob references remain after sync" && exit 1)
+
+      - name: Build debug APK and unsigned release bundle
+        working-directory: mobile/android
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleDebug bundleRelease
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: actora-justifyir-android-foss
+          path: |
+            mobile/android/app/build/outputs/apk/debug/*.apk
+            mobile/android/app/build/outputs/bundle/release/*.aab

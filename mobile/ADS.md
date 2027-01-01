@@ -22,3 +22,15 @@ Current mobile wrapper (`mobile/www/index.html`, generated from `scripts/sync-we
 
 ## FOSS / no-ads
 - If distributing a no-ads/FOSS build, remove AdMob plugin and use only the support banner (no tracking).
+
+## FOSS build (automated)
+A FOSS-clean build (no AdMob / no Google Mobile Ads SDK) can be produced by:
+- GitHub Actions workflow: `.github/workflows/build-mobile-android-foss.yml` (artifact: `actora-justifyir-android-foss`)
+- Or locally:
+  - `cd mobile`
+  - `node scripts/prepare-foss.mjs`
+  - `npm uninstall @capacitor-community/admob`
+  - `npm run sync:web && npm run verify && npx cap sync android`
+  - `cd android && ./gradlew assembleDebug`
+
+The FOSS build keeps the small bottom support banner (no tracking) and falls back automatically because the AdMob plugin is absent.
