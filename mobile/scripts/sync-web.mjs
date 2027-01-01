@@ -86,9 +86,19 @@ const wrapper = `<!DOCTYPE html>
           var AdMob = cap && cap.Plugins && cap.Plugins.AdMob;
           if (!AdMob || !cap.isNativePlatform || !cap.isNativePlatform()) return; // web/foss fallback banner stays
           await AdMob.initialize({ requestTrackingAuthorization: false, initializeForTesting: false });
-          // Small bottom banner (non-intrusive). AdMob Android banner unit ID provided by app owner.
+          // Small bottom banner (non-intrusive). Use platform-specific AdMob banner unit IDs.
+          var platform = (cap.getPlatform && cap.getPlatform()) || 'android';
+          var adIds = {
+            android: 'ca-app-pub-2194842602094934/6211839377',
+            ios: 'ca-app-pub-2194842602094934/5839238625'
+          };
+          var adId = adIds[platform] || adIds.android;
+          if (!adId || adId.indexOf('XXXX') !== -1) {
+            console.log('No AdMob banner unit ID configured for platform:', platform);
+            return; // keep support banner fallback visible
+          }
           await AdMob.showBanner({
-            adId: 'ca-app-pub-2194842602094934/6211839377',
+            adId: adId,
             adSize: 'BANNER',
             position: 'BOTTOM_CENTER',
             margin: 0,
