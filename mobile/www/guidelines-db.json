@@ -1,7 +1,7 @@
 {
   "version": "2.0.2",
-  "updated": "2027-01-01",
-  "lastVerified": "2027-01-01",
+  "updated": "2027-01-02",
+  "lastVerified": "2027-01-02",
   "count": 43,
   "procedures": [
     {
@@ -81,7 +81,8 @@
         "PSA/renal function",
         "Medication trial record (alpha blocker/5-ARI)",
         "Anesthesia/fitness note if surgery high-risk",
-        "Prior denial letter (for appeal)"
+        "Prior denial letter (for appeal)",
+        "Multidisciplinary note (urology + interventional radiology) and shared decision-making documented"
       ],
       "icd10": "Verify ICD-10 for this case",
       "procCodes": "ICD-10: N40.x; Procedure: hospital package / IR embolization code (confirm local).",
@@ -154,7 +155,8 @@
         "CBC/ferritin (anemia)",
         "Prior medical therapy record",
         "Pap smear/endometrial assessment as indicated",
-        "Prior denial letter"
+        "Prior denial letter",
+        "Multidisciplinary note (gynecology + interventional radiology) with fertility/pregnancy preference documented"
       ],
       "icd10": "Verify ICD-10 for this case",
       "procCodes": "ICD-10: D25.x/D26.x/N92.x; Procedure: UAE (confirm local package).",
@@ -180,6 +182,33 @@
         "Systemic therapy only required": "Treatment selection is stage- and patient-specific; guidelines support TACE for defined HCC subsets and as part of multimodality care."
       },
       "guidelines": [
+        {
+          "org": "India (ICMR/MoHFW STW)",
+          "title": "ICMR Standard Treatment Workflow: Therapies for Primary Liver Tumors (HCC) - includes TACE/TARE/ablation",
+          "url": "https://stw.icmr.org.in/pdfs/1726644027_3_therapies_for_primary_liver_tumors.pdf",
+          "note": "India government STW with MDT pathway for HCC; IR therapies (TACE/TARE/ablation) indications and selection.",
+          "strength": "National STW (India, multidisciplinary)",
+          "year": "2024",
+          "lastVerified": "2027-01-02"
+        },
+        {
+          "org": "India (ISVIR, IR consensus)",
+          "title": "ISVIR Consensus Practice Guidelines for Conventional Transarterial Chemoembolization (cTACE) in HCC (JCIR ISVIR)",
+          "url": "https://doi.org/10.1055/s-0045-1815730",
+          "note": "ISVIR expert-panel India-specific cTACE practice guideline: patient selection, technique, response assessment, MDT/tumor board context.",
+          "strength": "National IR society consensus (India)",
+          "year": "2026",
+          "lastVerified": "2027-01-02"
+        },
+        {
+          "org": "India (INASL, multidisciplinary)",
+          "title": "2023 Update of INASL Consensus on Management of Intermediate and Advanced HCC: The Puri III Recommendations",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38107186/",
+          "note": "India-specific multidisciplinary HCC guideline (hepatology, IR, oncology, surgery, radiation oncology). Supports TACE/TARE/ablation selection, MDT tumor board, downstaging/bridging.",
+          "strength": "National society guideline (India, multidisciplinary)",
+          "year": "2023",
+          "lastVerified": "2027-01-02"
+        },
         {
           "org": "CIRSE",
           "title": "CIRSE Standards of Practice on Hepatic Transarterial Chemoembolisation",
@@ -224,7 +253,8 @@
         "AFP, LFTs, INR, CBC, Child-Pugh/MELD",
         "ECOG/PS",
         "Prior treatments",
-        "Denial letter"
+        "Denial letter",
+        "Multidisciplinary Tumor Board (MDT) note: hepatology/medical oncology/surgical oncology/IR/radiation oncology/diagnostic radiology"
       ],
       "icd10": "Verify ICD-10 for this case",
       "procCodes": "ICD-10: C22.0/C78.7; Procedure: hepatic chemoembolization (confirm local).",
@@ -251,6 +281,24 @@
         "TACE preferred only": "TARE may be preferable in specific scenarios (e.g., portal vein thrombosis, larger/segmental disease, outpatient single-session needs) per MDT."
       },
       "guidelines": [
+        {
+          "org": "India (ICMR/MoHFW STW)",
+          "title": "ICMR Standard Treatment Workflow: Therapies for Primary Liver Tumors (HCC) - includes TACE/TARE/ablation",
+          "url": "https://stw.icmr.org.in/pdfs/1726644027_3_therapies_for_primary_liver_tumors.pdf",
+          "note": "India STW for HCC IR therapies; supports TARE in selected cases (e.g., PVTT/lesion considerations) with MDT.",
+          "strength": "National STW (India, multidisciplinary)",
+          "year": "2024",
+          "lastVerified": "2027-01-02"
+        },
+        {
+          "org": "India (INASL, multidisciplinary)",
+          "title": "2023 Update of INASL Consensus on Management of Intermediate and Advanced HCC: The Puri III Recommendations",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38107186/",
+          "note": "India-specific MDT guideline supporting TARE (segmental/lobar, PVTT select, bridging/downstaging, radiation segmentectomy/lobectomy) with tumor board decision.",
+          "strength": "National society guideline (India, multidisciplinary)",
+          "year": "2023",
+          "lastVerified": "2027-01-02"
+        },
         {
           "org": "EASL",
           "title": "EASL Clinical Practice Guidelines: Management of hepatocellular carcinoma (locoregional therapies incl. TARE in selected cases)",
@@ -313,7 +361,8 @@
         "CT/MRI/PET as applicable",
         "Prior therapy lines",
         "LFTs/Child-Pugh/MELD",
-        "Denial letter"
+        "Denial letter",
+        "Multidisciplinary Tumor Board (MDT) note: hepatology/medical oncology/HPB surgery/IR/radiation oncology/nuclear medicine as applicable"
       ],
       "icd10": "Verify ICD-10 for this case",
       "procCodes": "ICD-10: C22.0/C78.7; Procedure: Y-90 radioembolization (confirm local).",
@@ -341,6 +390,24 @@
         "Not indicated for this tumor size/number": "Indication depends on size, location, number, organ function and MDT plan; provide lesion-specific measurements and rationale."
       },
       "guidelines": [
+        {
+          "org": "India (ICMR/MoHFW STW)",
+          "title": "ICMR Standard Treatment Workflow: Therapies for Primary Liver Tumors (HCC) - ablation/TACE/TARE",
+          "url": "https://stw.icmr.org.in/pdfs/1726644027_3_therapies_for_primary_liver_tumors.pdf",
+          "note": "India STW supporting percutaneous ablation in appropriate HCC lesions with MDT selection.",
+          "strength": "National STW (India, multidisciplinary)",
+          "year": "2024",
+          "lastVerified": "2027-01-02"
+        },
+        {
+          "org": "India (INASL, multidisciplinary)",
+          "title": "2023 Update of INASL Consensus on Management of Intermediate and Advanced HCC (includes ablation/TACE+ablation/bridging)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38107186/",
+          "note": "India MDT guideline; supports ablation in early/selected cases and combination strategies (e.g., TACE+ablation) within tumor board pathway.",
+          "strength": "National society guideline (India, multidisciplinary)",
+          "year": "2023",
+          "lastVerified": "2027-01-02"
+        },
         {
           "org": "CIRSE",
           "title": "CIRSE Standards of Practice on Thermal Ablation of Liver Tumours",
@@ -385,7 +452,8 @@
         "Biopsy/pathology if available",
         "Fitness/surgical opinion",
         "Coagulation/renal labs",
-        "Prior treatment history"
+        "Prior treatment history",
+        "Multidisciplinary Tumor Board (MDT) note: hepatology/surgical oncology/IR/medical oncology"
       ],
       "icd10": "Verify ICD-10 for this case",
       "procCodes": "ICD-10: tumor-specific (C22.0/C34.x/C64.x/C79.x etc.); Procedure: percutaneous ablation (confirm local).",
@@ -508,7 +576,8 @@
         "Duplex/MRV/CTV findings",
         "Pain score and duration",
         "Exclusion of other pelvic pathology",
-        "Conservative therapy record"
+        "Conservative therapy record",
+        "Multidisciplinary note (gynecology/vascular medicine + interventional radiology) after exclusion of other pelvic pathology"
       ],
       "icd10": "Verify ICD-10 for this case",
       "procCodes": "ICD-10: I86.2/N94.89 (as applicable); Procedure: ovarian/pelvic vein embolization.",
@@ -662,6 +731,42 @@
       },
       "guidelines": [
         {
+          "org": "India (ICRI/IRIA)",
+          "title": "ICRI Sub-specialty Group Guidelines on Bronchial Artery Embolization (BAE)",
+          "url": "https://icri.iria.org.in/wp-content/uploads/2022/03/ICRI_BRONCHIAL_ARTERY_EMBOLIZATION_GUIDELINES_JULY_2020.pdf",
+          "note": "Indian IR procedural guideline for BAE indications, technique, embolic agents, follow-up.",
+          "strength": "National IR society guideline (India)",
+          "year": "2020",
+          "lastVerified": "2027-01-02"
+        },
+        {
+          "org": "India (SCII / IJRI multidisciplinary consensus)",
+          "title": "Society of Chest Imaging and Interventions Consensus Guidelines for the Interventional Radiology Management of Hemoptysis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37362365/",
+          "note": "Indian multidisciplinary consensus (chest imaging, pulmonology, IR) covering etiology, imaging, BAE/embolization technique and management.",
+          "strength": "National society consensus (India, multidisciplinary)",
+          "year": "2023",
+          "lastVerified": "2027-01-02"
+        },
+        {
+          "org": "India (MoHFW Govt of India)",
+          "title": "Standard Treatment Guidelines - Interventional Radiology (incl. Bronchial Artery Embolization in Massive Haemoptysis)",
+          "url": "https://clinicalestablishments.mohfw.gov.in/sites/default/files/standard-treatment-guidelines/2281.pdf",
+          "note": "Government of India IR guideline including BAE for massive hemoptysis; supports IR role in emergency hemorrhage control.",
+          "strength": "National guideline (India)",
+          "year": "2016+ (Govt STG)",
+          "lastVerified": "2027-01-02"
+        },
+        {
+          "org": "India (MoHFW/ICMR STW)",
+          "title": "ICMR/MoHFW Standard Treatment Workflow: Image Guided Management of Haemoptysis (India)",
+          "url": "https://icmr.gov.in/icmrobject/uploads/STWs/1726644027_2_image_guided_management_of_haemoptysis.pdf",
+          "note": "India-specific MDT pathway (pulmonology, diagnostic/interventional radiology, thoracic surgery, ICU). Supports BAE/embolization for massive/non-massive hemoptysis; referral/triage guidance.",
+          "strength": "National STW (India, multidisciplinary)",
+          "year": "2024",
+          "lastVerified": "2027-01-02"
+        },
+        {
           "org": "CIRSE",
           "title": "CIRSE Standards of Practice for the Provision of Emergency IR Care on a 24/7 Basis",
           "url": "https://link.springer.com/article/10.1007/s00270-025-04321-2",
@@ -704,7 +809,9 @@
         "CT angio/DSA findings",
         "Hemoglobin trend",
         "Surgical/endoscopy note if any",
-        "Retrospective emergency justification"
+        "Retrospective emergency justification",
+        "Multidisciplinary note (IR + pulmonology/thoracic surgery/ICU/anesthesia/OBGYN/GI surgery as applicable) and emergency stabilization record",
+        "India context: consider TB/post-TB bronchiectasis/aspergilloma as common etiologies where relevant; document prior bronchoscopy/medical therapy"
       ],
       "icd10": "Verify ICD-10 for this case",
       "procCodes": "ICD-10: cause-specific (K92.2/R04.2/O72.x/S36.x etc.); Procedure: embolization.",
@@ -728,6 +835,15 @@
         "Not necessary": "Biliary obstruction with cholangitis/jaundice is dangerous; drainage is medically necessary to treat/prevent sepsis and enable therapy."
       },
       "guidelines": [
+        {
+          "org": "India (MoHFW/ICMR IR STG context)",
+          "title": "Standard Treatment Guidelines - Interventional Radiology (MoHFW, Govt of India)",
+          "url": "https://clinicalestablishments.mohfw.gov.in/sites/default/files/standard-treatment-guidelines/2281.pdf",
+          "note": "India national IR guideline context; supports image-guided IR procedures including biliary interventions in MDT (gastro/HPB surgery/oncology/IR).",
+          "strength": "National guideline (India)",
+          "year": "2016+ (Govt STG)",
+          "lastVerified": "2027-01-02"
+        },
         {
           "org": "CIRSE",
           "title": "CIRSE Standards of Practice on Percutaneous Transhepatic Cholangiography, Biliary Drainage and Stenting",
@@ -753,7 +869,8 @@
         "USG/CT/MRCP",
         "ERCP report (failed/not possible)",
         "Fever/sepsis notes/cultures",
-        "Oncology plan"
+        "Oncology plan",
+        "Multidisciplinary note (gastroenterology/HPB surgery/oncology/IR) and bilirubin/sepsis status"
       ],
       "icd10": "Verify ICD-10 for this case",
       "procCodes": "ICD-10: K83.1/K80.x/C24.x; Procedure: PTBD/stent.",
@@ -969,6 +1086,15 @@
       },
       "guidelines": [
         {
+          "org": "India (INASL, multidisciplinary)",
+          "title": "INASL 2023 (Puri III) HCC consensus - locoregional/portal interventions context (PVE/TIPS/bridging) in MDT",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38107186/",
+          "note": "India MDT framework for HCC/portal interventions selection (hepatology/HPB surgery/IR). Use procedure-specific evidence alongside.",
+          "strength": "National society guideline (India, multidisciplinary)",
+          "year": "2023",
+          "lastVerified": "2027-01-02"
+        },
+        {
           "org": "CIRSE",
           "title": "CIRSE Standards of Practice on Transjugular Intrahepatic Portosystemic Shunts",
           "url": "https://link.springer.com/article/10.1007/s00270-024-03866-y",
@@ -993,7 +1119,8 @@
         "USG Doppler/CT/MRI",
         "LFTs/MELD",
         "Surgical oncology/HPB plan (PVE)",
-        "GI/hepatology notes"
+        "GI/hepatology notes",
+        "Multidisciplinary hepatology/HPB surgery/IR tumor board note"
       ],
       "icd10": "Verify ICD-10 for this case",
       "procCodes": "ICD-10: K74.x/I85.x/R18.8; Procedure: TIPS/PVE/BRTO.",
@@ -1276,6 +1403,15 @@
       },
       "guidelines": [
         {
+          "org": "India (ISVIR, multidisciplinary consensus)",
+          "title": "Ablation of Benign Thyroid Nodules: Indian Society of Vascular and Interventional Radiology (ISVIR) Consensus Statement",
+          "url": "https://doi.org/10.1055/s-0046-1825976",
+          "note": "India-specific ISVIR consensus (multidisciplinary: IR/endocrinology/endocrine surgery/radiology). Covers indications, pre-procedure eval, technique, follow-up for benign thyroid nodule ablation.",
+          "strength": "National IR society consensus (India, multidisciplinary)",
+          "year": "2026",
+          "lastVerified": "2027-01-02"
+        },
+        {
           "org": "Korean Society of Thyroid Radiology / international consensus",
           "title": "Radiofrequency ablation of benign thyroid nodules and recurrent thyroid cancers: consensus statement/guidelines",
           "url": "https://pubmed.ncbi.nlm.nih.gov/22655038/",
@@ -1302,7 +1438,8 @@
         "FNAC Bethesda benign (2 benign FNAs when indicated)",
         "TFTs",
         "ENT/endocrine note",
-        "Symptom score/photos if compression"
+        "Symptom score/photos if compression",
+        "Multidisciplinary evaluation (endocrinology + endocrine surgery + interventional radiology) and patient preference/shared decision documentation"
       ],
       "codes": "ICD-10: E04.1/E04.2/E05.1 (as applicable); Procedure: Thyroid nodule RFA/MWA (confirm local)"
     },
@@ -1398,7 +1535,8 @@
         "NIHSS",
         "CT/MRI/CTA/CTP",
         "Time of onset/last known well",
-        "Consent/emergency note"
+        "Consent/emergency note",
+        "Multidisciplinary stroke team documentation (neurology/stroke physician + neurointervention/IR + neurosurgery + anesthesia)"
       ],
       "codes": "ICD-10: I63.x, I64; Procedure: Mechanical thrombectomy (cerebral)"
     },
@@ -1665,6 +1803,15 @@
       },
       "guidelines": [
         {
+          "org": "India (IR/MDT practice context)",
+          "title": "ICMR/MoHFW Standard Treatment Guidelines - Interventional Radiology (embolization/IR procedures; MDT referral pathways)",
+          "url": "https://clinicalestablishments.mohfw.gov.in/sites/default/files/standard-treatment-guidelines/2281.pdf",
+          "note": "India government IR STG supporting embolization in appropriate indications within multidisciplinary care; use with tumor-specific evidence.",
+          "strength": "National guideline (India)",
+          "year": "2016+ (Govt STG)",
+          "lastVerified": "2027-01-02"
+        },
+        {
           "org": "SIR/CIRSE context",
           "title": "Embolization practice resources for tumor devascularization",
           "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
@@ -1690,7 +1837,8 @@
         "CT/MRI showing hypervascular tumor",
         "Surgical plan",
         "Hemoglobin/transfusion risk",
-        "Consent/MDT note"
+        "Consent/MDT note",
+        "Multidisciplinary plan (referring surgeon + IR + anesthesiology + oncology) with bleeding-risk assessment"
       ],
       "codes": "ICD-10: Tumor-specific (C64.x/C41.x/D35.x etc.); Procedure: Tumor embolization (pre-op)"
     },
@@ -2125,6 +2273,15 @@
       },
       "guidelines": [
         {
+          "org": "India (INASL, multidisciplinary)",
+          "title": "INASL 2023 (Puri III) - bridging/downstaging for transplant (TACE/TARE/ablation/SBRT)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38107186/",
+          "note": "India-specific MDT guidance for bridging/downstaging within transplant pathway; IR locoregional therapies including ablation/TACE/TARE.",
+          "strength": "National society guideline (India, multidisciplinary)",
+          "year": "2023",
+          "lastVerified": "2027-01-02"
+        },
+        {
           "org": "EASL",
           "title": "EASL HCC guideline (bridge/downstaging)",
           "url": "https://easl.eu/publication/easl-clinical-practice-guidelines-management-of-hepatocellular-carcinoma/",
@@ -2150,7 +2307,8 @@
         "Tumor board note",
         "Transplant listing/status",
         "Imaging",
-        "AFP/LFT/MELD"
+        "AFP/LFT/MELD",
+        "Multidisciplinary transplant tumor board note (transplant surgery/hepatology/IR/medical oncology/radiology)"
       ],
       "codes": "ICD-10: C22.0; Procedure: Ablation/TACE as bridge (specify)"
     },
