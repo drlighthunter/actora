@@ -1,7 +1,7 @@
 {
-  "version": "2.0.1",
-  "updated": "2026-12-27",
-  "lastVerified": "2026-12-27",
+  "version": "2.0.2",
+  "updated": "2027-01-01",
+  "lastVerified": "2027-01-01",
   "count": 43,
   "procedures": [
     {
@@ -30,7 +30,7 @@
         {
           "org": "CIRSE",
           "title": "CIRSE Standards of Practice on Prostatic Artery Embolisation",
-          "url": "https://www.cirse.org/wp-content/uploads/2022/03/CIRSE_SOP_Prostatic_Artery_Embolisation.pdf",
+          "url": "https://link.springer.com/article/10.1007/s00270-019-02379-3",
           "note": "Indications, technique, outcomes, safety.",
           "strength": "CIRSE standard of practice",
           "year": "2020",
@@ -192,7 +192,7 @@
         {
           "org": "EASL",
           "title": "EASL Clinical Practice Guidelines: Management of HCC",
-          "url": "https://easl.eu/publication/management-of-hepatocellular-carcinoma/",
+          "url": "https://easl.eu/publication/easl-clinical-practice-guidelines-management-of-hepatocellular-carcinoma/",
           "note": "Locoregional therapy role including TACE.",
           "strength": "EASL clinical practice guideline",
           "year": "2018",
@@ -210,7 +210,7 @@
         {
           "org": "BCLC",
           "title": "BCLC Strategy for Prognosis Prediction and Treatment Recommendation",
-          "url": "https://www.bclc-network.com/",
+          "url": "https://bclc.cat/",
           "note": "Stage-based treatment selection.",
           "strength": "BCLC staging/treatment framework",
           "year": "2022 update",
@@ -263,7 +263,7 @@
         {
           "org": "BCLC",
           "title": "BCLC strategy for prognosis prediction and treatment recommendation (HCC)",
-          "url": "https://bclc-network.com/",
+          "url": "https://bclc.cat/",
           "note": "Use current BCLC stage/treatment context.",
           "strength": "Treatment framework",
           "year": "2022 update",
@@ -272,7 +272,7 @@
         {
           "org": "SIR",
           "title": "Y-90 radioembolization / TARE appeal resources (SIR)",
-          "url": "https://www.sirweb.org/practice-resources/toolkits/yttrium-90/",
+          "url": "https://www.sirweb.org/practice-resources/toolkits/",
           "note": "Appeal/coverage support; attach payer-specific letter if available.",
           "strength": "SIR practice/appeal resource",
           "year": "current",
@@ -564,7 +564,7 @@
         {
           "org": "SIR",
           "title": "SIR PAD resources",
-          "url": "https://www.sirweb.org/practice-resources/clinical-practice/",
+          "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
           "note": "Use as supporting society resource; attach procedure-specific SOP/guideline where available.",
           "strength": "SIR practice resources",
           "year": "current",
@@ -615,7 +615,7 @@
         {
           "org": "SIR",
           "title": "SIR venous thromboembolism resources",
-          "url": "https://www.sirweb.org/practice-resources/clinical-practice/",
+          "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
           "note": "Use as supporting society resource; attach procedure-specific SOP/guideline where available.",
           "strength": "SIR practice resources",
           "year": "current",
@@ -740,7 +740,7 @@
         {
           "org": "SIR",
           "title": "SIR biliary interventions resources",
-          "url": "https://www.sirweb.org/practice-resources/clinical-practice/",
+          "url": "https://www.sirweb.org/in-practice/guidelines-and-statements/",
           "note": "Use as supporting society resource; attach procedure-specific SOP/guideline where available.",
           "strength": "SIR QI/practice resources",
           "year": "current",
@@ -2127,7 +2127,7 @@
         {
           "org": "EASL",
           "title": "EASL HCC guideline (bridge/downstaging)",
-          "url": "https://easl.eu/publication/management-of-hepatocellular-carcinoma/",
+          "url": "https://easl.eu/publication/easl-clinical-practice-guidelines-management-of-hepatocellular-carcinoma/",
           "note": "Bridge/downstaging role.",
           "strength": "EASL guideline",
           "year": "2018",
